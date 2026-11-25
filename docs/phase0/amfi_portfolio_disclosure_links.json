@@ -1,0 +1,269 @@
+{
+ "360 ONE Mutual Fund": {
+  "Monthly": "https://www.360.one/asset/mutual-funds/downloads/",
+  "Fortnightly": "https://www.360.one/asset/mutual-funds/downloads/",
+  "Half": "https://www.360.one/asset-management/mutualfund/downloads/disclosures/"
+ },
+ "Abakkus Mutual Fund": {
+  "Monthly": "https://www.abakkusmf.com/statutory-disclosures.html",
+  "Fortnightly": "https://www.abakkusmf.com/statutory-disclosures.html",
+  "Half": "https://www.abakkusmf.com/statutory-disclosures.html"
+ },
+ "Aditya Birla Sun Life Mutual Fund": {
+  "Monthly": "https://mutualfund.adityabirlacapital.com/forms-and-downloads/portfolio",
+  "Fortnightly": "https://mutualfund.adityabirlacapital.com/forms-and-downloads/portfolio",
+  "Half": "https://mutualfund.adityabirlacapital.com/forms-and-downloads/portfolio"
+ },
+ "AlphaGrep Mutual Fund": {
+  "Monthly": "https://www.alphagrepmf.ai/disclosures"
+ },
+ "Angel One Mutual Fund": {
+  "Monthly": "https://www.angelonemf.com/downloads",
+  "Half": "https://www.angelonemf.com/downloads"
+ },
+ "ASK MUTUAL FUND": {
+  "Monthly": "https://www.askmutualfund.com/",
+  "Fortnightly": "https://www.askmutualfund.com/"
+ },
+ "Axis Mutual Fund": {
+  "Monthly": "https://www.axismf.com/statutory-disclosures",
+  "Fortnightly": "https://www.axismf.com/statutory-disclosures",
+  "Half": "https://www.axismf.com/about-us"
+ },
+ "Bajaj Finserv Mutual Fund": {
+  "Monthly": "https://www.bajajamc.com/downloads?statutory-disclosures=",
+  "Fortnightly": "https://www.bajajamc.com/downloads?statutory-disclosures=",
+  "Half": "https://www.bajajamc.com/downloads?statutory-disclosures="
+ },
+ "Bandhan Mutual Fund": {
+  "Monthly": "https://bandhanmutual.com/downloads/disclosures",
+  "Fortnightly": "https://bandhanmutual.com/downloads/disclosures",
+  "Half": "https://bandhanmutual.com/downloads/disclosures"
+ },
+ "Bank of India Mutual Fund": {
+  "Monthly": "https://www.boimf.in/investor-corner",
+  "Fortnightly": "https://www.boimf.in/regulatory-reports",
+  "Half": "https://www.boimf.in/regulatory-reports/financials"
+ },
+ "Baroda BNP Paribas Mutual Fund": {
+  "Monthly": "https://www.barodabnpparibasmf.in/downloads/monthly-portfolio-scheme",
+  "Fortnightly": "https://www.barodabnpparibasmf.in/downloads/midmonth-portfolio-scheme",
+  "Half": "https://www.barodabnpparibasmf.in/downloads/scheme-financials"
+ },
+ "Canara Robeco Mutual Fund": {
+  "Monthly": "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/",
+  "Fortnightly": "https://www.canararobeco.com/documents/statutory-disclosures/fortnightly-portfolio-disclosure-debt/",
+  "Half": "https://www.canararobeco.com/documents/forms-downloads/forms-information-documents/information-documents/half-yearly-portfolio/"
+ },
+ "Capitalmind Mutual Fund": {
+  "Monthly": "https://capitalmindmf.com/statutory-disclosures.html",
+  "Fortnightly": "https://capitalmindmf.com/statutory-disclosures.html",
+  "Half": "https://capitalmindmf.com/statutory-disclosures.html"
+ },
+ "Carnelian Mutual Fund": {
+  "Monthly": "https://carnelianmf.com/statutory-disclosures",
+  "Fortnightly": "https://carnelianmf.com/statutory-disclosures"
+ },
+ "Choice Mutual Fund": {
+  "Monthly": "https://choicemf.com/disclosures/monthly-portfolio",
+  "Fortnightly": "https://www.choicemf.com/disclosures/fortnight-portfolio",
+  "Half": "https://www.choicemf.com/disclosures?category=regulatory-compliance"
+ },
+ "DSP Mutual Fund": {
+  "Monthly": "https://www.dspim.com/about-us/mandatory-disclosure/portfolio-disclosures",
+  "Fortnightly": "https://www.dspim.com/mandatory-disclosures/portfolio-disclosures",
+  "Half": "https://www.dspim.com/about-us/mandatory-disclosure/portfolio-disclosures"
+ },
+ "Edelweiss Mutual Fund": {
+  "Monthly": "https://www.edelweissmf.com/statutory",
+  "Fortnightly": "https://www.edelweissmf.com/statutory",
+  "Half": "https://www.edelweissmf.com/statutory"
+ },
+ "Franklin Templeton Mutual Fund": {
+  "Monthly": "https://www.franklintempletonindia.com/investor/reports?firstFilter-12",
+  "Fortnightly": "https://www.franklintempletonindia.com/investor/reports?firstFilter-10",
+  "Half": "https://www.franklintempletonindia.com/investor/reports?firstFilter-5"
+ },
+ "Groww Mutual Fund": {
+  "Monthly": "https://growwmf.in/statutory-disclosure/portfolio",
+  "Fortnightly": "https://growwmf.in/statutory-disclosure/portfolio",
+  "Half": "https://www.growwmf.in/financials/half-yearly-unaudited"
+ },
+ "HDFC Mutual Fund": {
+  "Monthly": "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio",
+  "Fortnightly": "https://www.hdfcfund.com/statutory-disclosure/portfolio/fortnightly-portfolio",
+  "Half": "https://www.hdfcfund.com/statutory-disclosure/scheme-financials"
+ },
+ "Helios Mutual Fund": {
+  "Monthly": "https://www.heliosmf.in/portfolio-disclosure/",
+  "Fortnightly": "https://www.heliosmf.in/portfolio-disclosure/",
+  "Half": "https://www.heliosmf.in/portfolio-disclosure/"
+ },
+ "HSBC Mutual Fund": {
+  "Monthly": "https://www.assetmanagement.hsbc.co.in/en/mutual-funds/investor-resources/information-library",
+  "Fortnightly": "https://www.assetmanagement.hsbc.co.in/en/mutual-funds/investor-resources/information-library",
+  "Half": "https://www.assetmanagement.hsbc.co.in/en/mutual-funds/investor-resources/information-library"
+ },
+ "ICICI Prudential Mutual Fund": {
+  "Monthly": "https://www.icicipruamc.com/news-and-media/downloads?currentTabFilter=Disclosures&&subCatTabFilter=MonthlyPortfolioDisclosures",
+  "Fortnightly": "https://www.icicipruamc.com/media-center/downloads?currentTabFilter=OtherSchemeDisclosures&&subCatTabFilter=FortnightlyPortfolioDisclosures",
+  "Half": "https://www.icicipruamc.com/news-and-media/downloads?currentTabFilter=OtherSchemeDisclosures&&subCatTabFilter=Half%20Yearly%20Portfolio%20Statement"
+ },
+ "IL&FS Mutual Fund (IDF)": {
+  "Monthly": "http://www.ilfsinfrafund.com/other.php",
+  "Fortnightly": "http://www.ilfsinfrafund.com/other.php",
+  "Half": "http://ilfsinfrafund.com/other.php"
+ },
+ "Invesco Mutual Fund": {
+  "Monthly": "https://invescomutualfund.com/literature-and-form?tab=Complete",
+  "Fortnightly": "https://www.invescomutualfund.com/literature-and-form?tab=Fortnightly",
+  "Half": "https://invescomutualfund.com/literature-and-form?tab=HalfYearlyHoldings"
+ },
+ "ITI Mutual Fund": {
+  "Monthly": "https://www.itiamc.com/statuory-disclosure",
+  "Fortnightly": "https://www.itiamc.com/statuory-disclosure",
+  "Half": "https://www.itiamc.com/statuory-disclosure"
+ },
+ "Jio BlackRock Mutual Fund": {
+  "Monthly": "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure",
+  "Fortnightly": "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/fortnightly-portfolio-disclosure",
+  "Half": "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/half-yearly-portfolio-disclosure"
+ },
+ "JM Financial Mutual Fund": {
+  "Monthly": "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure",
+  "Fortnightly": "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure",
+  "Half": "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure/Half-Yearly-Portfolio-of-Schemes"
+ },
+ "Kotak Mahindra Mutual Fund": {
+  "Monthly": "https://www.kotakmf.com/Information/forms-and-downloads",
+  "Fortnightly": "https://www.kotakmf.com/Information/forms-and-downloads",
+  "Half": "https://www.kotakmf.com/Information/forms-and-downloads"
+ },
+ "LIC Mutual Fund": {
+  "Monthly": "https://www.licmf.com/downloads/monthly-portfolio",
+  "Fortnightly": "https://www.licmf.com/downloads/monthly-portfolio",
+  "Half": "https://www.licmf.com/half-yearly-unaudited-portfolio"
+ },
+ "Mahindra Manulife Mutual Fund": {
+  "Monthly": "https://www.mahindramanulife.com/downloads",
+  "Fortnightly": "https://www.mahindramanulife.com/downloads",
+  "Half": "https://www.mahindramanulife.com/downloads"
+ },
+ "Mirae Asset Mutual Fund": {
+  "Monthly": "https://www.miraeassetmf.co.in/downloads/portfolio",
+  "Fortnightly": "https://www.miraeassetmf.co.in/downloads/portfolio",
+  "Half": "https://www.miraeassetmf.co.in/downloads/portfolio"
+ },
+ "Monarch Mutual Fund": {
+  "Monthly": "https://www.monarchamc.in/forms-downloads/portfolio-holdings/monthly",
+  "Fortnightly": "https://www.monarchamc.in/forms-downloads/statutory/annual-report"
+ },
+ "Motilal Oswal Mutual Fund": {
+  "Monthly": "https://www.motilaloswalmf.com/downloads/scheme-portfolio-details",
+  "Fortnightly": "https://www.motilaloswalmf.com/downloads/scheme-portfolio-details",
+  "Half": "https://www.motilaloswalmf.com/downloads/financials"
+ },
+ "Navi Mutual Fund": {
+  "Monthly": "https://navi.com/mutual-fund/downloads/portfolio",
+  "Fortnightly": "https://navi.com/mutual-fund/downloads/portfolio",
+  "Half": "https://navi.com/mutual-fund/downloads/portfolio"
+ },
+ "Nippon India Mutual Fund": {
+  "Monthly": "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures",
+  "Fortnightly": "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures",
+  "Half": "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures"
+ },
+ "NJ Mutual Fund": {
+  "Monthly": "https://downloads.njmutualfund.com/njmf_download.php?nme=127",
+  "Fortnightly": "https://downloads.njmutualfund.com/njmf_download.php?nme=415",
+  "Half": "https://downloads.njmutualfund.com/njmf_download.php?nme=132"
+ },
+ "Old Bridge Mutual Fund": {
+  "Monthly": "https://oldbridgemf.com/statutory-disclosures.html",
+  "Half": "https://oldbridgemf.com/statutory-disclosures.html"
+ },
+ "PGIM India Mutual Fund": {
+  "Monthly": "https://www.pgimindia.com/mutual-funds/disclosures/Portfolios/Monthly-Portfolio",
+  "Fortnightly": "https://www.pgimindia.com/mutual-funds/disclosures/Portfolios/Fortnightly-portfolio",
+  "Half": "https://www.pgimindia.com/mutual-funds/disclosures/Financial-Statements/Scheme-Financials"
+ },
+ "PPFAS Mutual Fund": {
+  "Monthly": "https://amc.ppfas.com/downloads/portfolio-disclosure/",
+  "Fortnightly": "https://amc.ppfas.com/downloads/portfolio-disclosure/fortnightly-debt-portfolio-disclosure/",
+  "Half": "https://amc.ppfas.com/schemes/scheme-s-financial-half-yearly/"
+ },
+ "quant Mutual Fund": {
+  "Monthly": "https://quantmutual.com/statutory-disclosures",
+  "Fortnightly": "https://quantmutual.com/statutory-disclosures",
+  "Half": "https://quantmutual.com/statutory-disclosures"
+ },
+ "Quantum Mutual Fund": {
+  "Monthly": "https://www.quantumamc.com/portfolio/combined/-1/1/0/0",
+  "Fortnightly": "https://www.quantumamc.com/portfolio/combined/-1/1/0/0",
+  "Half": "https://www.quantumamc.com/regulatory-document/quantum-mutual-fund-half-yearly-portfolio-statement/1955"
+ },
+ "Samco Mutual Fund": {
+  "Monthly": "https://www.samcomf.com/StatutoryDisclosure",
+  "Fortnightly": "https://www.samcomf.com/StatutoryDisclosure",
+  "Half": "https://www.samcomf.com/StatutoryDisclosure"
+ },
+ "SBI Mutual Fund": {
+  "Monthly": "https://www.sbimf.com/portfolios",
+  "Fortnightly": "https://www.sbimf.com/portfolios",
+  "Half": "https://www.sbimf.com/portfolios"
+ },
+ "Shriram Mutual Fund": {
+  "Monthly": "https://www.shriramamc.in/investor-statutory-disclosures",
+  "Fortnightly": "https://www.shriramamc.in/investor-statutory-disclosures",
+  "Half": "https://www.shriramamc.in/investor-statutory-disclosures"
+ },
+ "Sundaram Mutual Fund": {
+  "Monthly": "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios",
+  "Fortnightly": "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios",
+  "Half": "https://www.sundarammutual.com/Halfyearly-Portfolio-Disclosure"
+ },
+ "Tata Mutual Fund": {
+  "Monthly": "https://www.tatamutualfund.com/schemes-related",
+  "Fortnightly": "https://www.tatamutualfund.com/schemes-related",
+  "Half": "https://www.tatamutualfund.com/about-us"
+ },
+ "Taurus Mutual Fund": {
+  "Monthly": "https://taurusmutualfund.com/monthly-portfolio",
+  "Half": "https://www.taurusmutualfund.com/financials/portfolio"
+ },
+ "Trust Mutual Fund": {
+  "Monthly": "https://www.trustmf.com/disclosures?activeTab=portfolio-disclosures",
+  "Fortnightly": "https://www.trustmf.com/disclosures?activeTab=portfolio-disclosures",
+  "Half": "https://www.trustmf.com/disclosures?activeTab=portfolio-disclosures"
+ },
+ "Unifi Mutual Fund": {
+  "Monthly": "https://unifimf.com/statutorydocuments/",
+  "Fortnightly": "https://unifimf.com/statutorydocuments/",
+  "Half": "https://unifimf.com/statutorydocuments/"
+ },
+ "Union Mutual Fund": {
+  "Monthly": "https://www.unionmf.com/about-us/downloads/monthly-portfolio",
+  "Fortnightly": "https://www.unionmf.com/about-us/downloads/fortnightly-portfolio",
+  "Half": "https://www.unionmf.com/about-us/downloads/financials"
+ },
+ "UTI Mutual Fund": {
+  "Monthly": "https://www.utimf.com/downloads/consolidate-all-portfolio-disclosure",
+  "Fortnightly": "https://www.utimf.com/downloads/consolidate-debt-portfolio-disclosure",
+  "Half": "https://www.utimf.com/downloads/consolidate-all-portfolio-disclosure"
+ },
+ "The Wealth Company Mutual Fund": {
+  "Monthly": "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/",
+  "Fortnightly": "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/fortnightly/",
+  "Half": "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/half-yearly/"
+ },
+ "WhiteOak Capital Mutual Fund": {
+  "Monthly": "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios",
+  "Fortnightly": "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios",
+  "Half": "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios"
+ },
+ "Zerodha CASE Mutual Fund": {
+  "Monthly": "https://www.zerodhafundhouse.com/resources/disclosures?source=footer",
+  "Fortnightly": "https://www.zerodhafundhouse.com/resources/disclosures?source=footer",
+  "Half": "https://www.zerodhafundhouse.com/resources/disclosures?source=footer"
+ }
+}

@@ -1,0 +1,103 @@
+Scheme Category,category_canonical,scope_tier,n_plan_codes
+Equity Scheme - Contra Fund,Equity: Contra,A_active_equity,12
+Equity Schemes - Contra Fund,Equity: Contra,A_active_equity,18
+Equity Scheme - Dividend Yield Fund,Equity: Dividend Yield,A_active_equity,38
+Equity Schemes - Dividend Yield Fund,Equity: Dividend Yield,A_active_equity,12
+Equity Scheme - ELSS,Equity: ELSS,A_active_equity,111
+Equity Schemes - ELSS- Tax Saver Fund,Equity: ELSS,A_active_equity,87
+Equity Scheme - Flexi Cap Fund,Equity: Flexi Cap,A_active_equity,128
+Equity Schemes - Flexi Cap Fund,Equity: Flexi Cap,A_active_equity,64
+Equity Scheme - Focused Fund,Equity: Focused,A_active_equity,78
+Equity Schemes - Focused Fund,Equity: Focused,A_active_equity,41
+Equity Scheme - Large & Mid Cap Fund,Equity: Large & Mid Cap,A_active_equity,103
+Equity Schemes - Large & Mid Cap Fund,Equity: Large & Mid Cap,A_active_equity,58
+Equity Scheme - Large Cap Fund,Equity: Large Cap,A_active_equity,112
+Equity Schemes - Large Cap Fund,Equity: Large Cap,A_active_equity,54
+Equity Scheme - Mid Cap Fund,Equity: Mid Cap,A_active_equity,82
+Equity Schemes - Mid Cap Fund,Equity: Mid Cap,A_active_equity,54
+Equity Scheme - Multi Cap Fund,Equity: Multi Cap,A_active_equity,72
+Equity Schemes - Multi Cap Fund,Equity: Multi Cap,A_active_equity,58
+Equity Schemes - Sectoral Fund,Equity: Sectoral,A_active_equity,81
+Equity Scheme - Sectoral/ Thematic,Equity: Sectoral/Thematic (legacy label),A_active_equity,734
+Equity Scheme - Small Cap Fund,Equity: Small Cap,A_active_equity,97
+Equity Schemes - Small Cap Fund,Equity: Small Cap,A_active_equity,51
+Equity Schemes - Thematic Fund,Equity: Thematic,A_active_equity,235
+Equity Scheme - Value Fund,Equity: Value,A_active_equity,62
+Equity Schemes - Value Fund,Equity: Value,A_active_equity,44
+Hybrid Scheme - Aggressive Hybrid Fund,Hybrid: Aggressive,B_hybrid_equity,78
+Hybrid Schemes - Aggressive Hybrid Fund,Hybrid: Aggressive,B_hybrid_equity,123
+Hybrid Scheme - Dynamic Asset Allocation or Balanced Advantage,Hybrid: BAF/DAA,B_hybrid_equity,97
+Hybrid Schemes - Balanced Advantage Fund/ Dynamic Asset Allocation,Hybrid: BAF/DAA,B_hybrid_equity,72
+Hybrid Scheme - Balanced Hybrid Fund,Hybrid: Balanced,B_hybrid_equity,4
+Hybrid Schemes - Balanced Hybrid Fund,Hybrid: Balanced,B_hybrid_equity,16
+Hybrid Scheme - Equity Savings,Hybrid: Equity Savings,B_hybrid_equity,132
+Hybrid Schemes - Equity Savings Fund,Hybrid: Equity Savings,B_hybrid_equity,44
+Hybrid Scheme - Multi Asset Allocation,Hybrid: Multi Asset,B_hybrid_equity,83
+Hybrid Schemes - Multi Asset Allocation Fund,Hybrid: Multi Asset,B_hybrid_equity,71
+Life Cycle Funds - Life Cycle Fund with Maturity of 10 Years,Life Cycle,B_hybrid_equity,3
+Life Cycle Funds - Life Cycle Fund with Maturity of 15 Years,Life Cycle,B_hybrid_equity,3
+Life Cycle Funds - Life Cycle Fund with Maturity of 30 Years,Life Cycle,B_hybrid_equity,6
+Life Cycle Funds - Life Cycle Fund with Maturity of 5 Years,Life Cycle,B_hybrid_equity,3
+Children s Fund - Childrens' Fund,Solution Oriented (discontinued Feb-2026),B_hybrid_equity,8
+Solution Oriented Scheme - Children s Fund,Solution Oriented (discontinued Feb-2026),B_hybrid_equity,32
+Solution Oriented Scheme - Retirement Fund,Solution Oriented (discontinued Feb-2026),B_hybrid_equity,86
+Solution Oriented Schemes ** - Retirement Fund,Solution Oriented (discontinued Feb-2026),B_hybrid_equity,22
+Hybrid Scheme - Arbitrage Fund,Hybrid: Arbitrage,C_hedged_or_low_equity,124
+Hybrid Schemes - Arbitrage Fund,Hybrid: Arbitrage,C_hedged_or_low_equity,85
+Hybrid Scheme - Conservative Hybrid Fund,Hybrid: Conservative,C_hedged_or_low_equity,80
+Hybrid Schemes - Conservative Hybrid Fund,Hybrid: Conservative,C_hedged_or_low_equity,76
+Exchange Traded Funds (ETFs) - Equity ETF,Passive: Equity Index/ETF,P_passive_equity,96
+Index Funds - Equity Funds,Passive: Equity Index/ETF,P_passive_equity,285
+Exchange Traded Funds (ETFs) - Other ETF,"Passive: Index/ETF (legacy label, asset class unknown)",P_passive_mixed,27
+Other Scheme - Index Funds,"Passive: Index/ETF (legacy label, asset class unknown)",P_passive_mixed,1053
+Other Scheme - Other  ETFs,"Passive: Index/ETF (legacy label, asset class unknown)",P_passive_mixed,206
+Balanced,,X_out_of_scope,4
+Debt Scheme - Banking and PSU Fund,,X_out_of_scope,17
+Debt Scheme - Corporate Bond Fund,,X_out_of_scope,140
+Debt Scheme - Credit Risk Fund,,X_out_of_scope,139
+Debt Scheme - Dynamic Bond,,X_out_of_scope,34
+Debt Scheme - Gilt Fund,,X_out_of_scope,114
+Debt Scheme - Liquid Fund,,X_out_of_scope,327
+Debt Scheme - Long Duration Fund,,X_out_of_scope,2
+Debt Scheme - Low Duration Fund,,X_out_of_scope,18
+Debt Scheme - Medium Duration Fund,,X_out_of_scope,60
+Debt Scheme - Medium to Long Duration Fund,,X_out_of_scope,8
+Debt Scheme - Money Market Fund,,X_out_of_scope,163
+Debt Scheme - Overnight Fund,,X_out_of_scope,207
+Debt Scheme - Short Duration Fund,,X_out_of_scope,104
+Debt Scheme - Ultra Short Duration Fund,,X_out_of_scope,82
+ELSS,,X_out_of_scope,4
+Exchange Traded Funds (ETFs) - Debt ETF,,X_out_of_scope,13
+Exchange Traded Funds (ETFs) - ETFs investing overseas,,X_out_of_scope,2
+Exchange Traded Funds (ETFs) - Gold ETF,,X_out_of_scope,11
+Exchange Traded Funds (ETFs) - Hybrid ETF,,X_out_of_scope,1
+Exchange Traded Funds (ETFs) - Silver ETF,,X_out_of_scope,10
+Fund of Funds Scheme (Domestic) - Fund of Funds Scheme (Domestic),,X_out_of_scope,281
+Gilt,,X_out_of_scope,15
+Growth,,X_out_of_scope,71
+Income,,X_out_of_scope,259
+Income/Debt Oriented Schemes - 10-year Constant Maturity Gilt Fund,,X_out_of_scope,42
+Income/Debt Oriented Schemes - Banking and PSU Debt Fund,,X_out_of_scope,167
+Income/Debt Oriented Schemes - Corporate Bond Fund,,X_out_of_scope,101
+Income/Debt Oriented Schemes - Credit Risk Fund,,X_out_of_scope,37
+Income/Debt Oriented Schemes - Dynamic Term Fund,,X_out_of_scope,179
+Income/Debt Oriented Schemes - Floating Interest Rates Fund,,X_out_of_scope,123
+Income/Debt Oriented Schemes - Gilt Fund,,X_out_of_scope,76
+Income/Debt Oriented Schemes - Liquid Fund,,X_out_of_scope,217
+Income/Debt Oriented Schemes - Long Term Fund,,X_out_of_scope,70
+Income/Debt Oriented Schemes - Medium Term Fund,,X_out_of_scope,120
+Income/Debt Oriented Schemes - Medium to Long Term Fund,,X_out_of_scope,132
+Income/Debt Oriented Schemes - Money Market Fund,,X_out_of_scope,98
+Income/Debt Oriented Schemes - Overnight Fund,,X_out_of_scope,122
+Income/Debt Oriented Schemes - Sectoral Fund,,X_out_of_scope,22
+Income/Debt Oriented Schemes - Short Term Fund,,X_out_of_scope,212
+Income/Debt Oriented Schemes - Ultra Short Term Fund,,X_out_of_scope,240
+Income/Debt Oriented Schemes - Ultra Short to Short Term Fund,,X_out_of_scope,267
+Index Funds - Debt Funds,,X_out_of_scope,81
+Index Funds - Hybrid Fund,,X_out_of_scope,11
+Liquid,,X_out_of_scope,21
+Money Market,,X_out_of_scope,1
+Other Scheme - FoF Domestic,,X_out_of_scope,332
+Other Scheme - FoF Overseas,,X_out_of_scope,122
+Other Scheme - Gold ETF,,X_out_of_scope,14
+Overseas Fund of Funds - Fund of Funds investing overseas,,X_out_of_scope,72
