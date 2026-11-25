@@ -19,7 +19,7 @@ def hunt(code):
                     fs = RX.findall(b)
                     if fs: hits.append({"m": r.request.method, "url": r.url[:200], "post": (r.request.post_data or "")[:300], "n": len(fs), "ex": fs[:4]})
             pg.on("response", on)
-            pg.goto(url, wait_until="domcontentloaded", timeout=70000)
+            pg.goto(url, wait_until="domcontentloaded", timeout=45000)
             try: pg.wait_for_load_state("networkidle", timeout=15000)
             except Exception: pass
             for c in CLICKS:
@@ -34,8 +34,13 @@ def hunt(code):
 
 if __name__ == "__main__":
     res = {}
-    with ProcessPoolExecutor(max_workers=6) as ex:
+    with ProcessPoolExecutor(max_workers=4) as ex:
         for f in as_completed([ex.submit(hunt, c) for c in sys.argv[1:]]):
-            c, r = f.result(); res[c] = r
+            try:
+                c, r = f.result(timeout=400)
+            except Exception as e:
+                continue
+            res[c] = r
+            json.dump(res, open("/tmp/claude-0/-home-user-PrakharTibrewala/c1d1bbf4-e0f7-5278-9006-8b71c6074a77/scratchpad/api_hunt.json", "w"), indent=1)
             print(c, "api:", len(r.get("api_hits", [])), "dom:", r.get("n_dom"), r.get("error", "")[:60], flush=True)
     json.dump(res, open("/tmp/claude-0/-home-user-PrakharTibrewala/c1d1bbf4-e0f7-5278-9006-8b71c6074a77/scratchpad/api_hunt.json", "w"), indent=1)
