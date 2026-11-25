@@ -1,0 +1,979 @@
+{
+ "alphagrep": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "ask": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "abakkus": {
+  "refs": 54,
+  "window_months": 6,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-07-31"
+  ],
+  "sample": {
+   "2026-09-30": [
+    "https://www.abakkusmf.com/uploads/Disclosure_of_AUM_by_Geography_September_05d4b8a8e0.xlsb"
+   ],
+   "2026-10-31": [
+    "https://www.abakkusmf.com/uploads/Abakkus_MF_Scheme_Dashboard_Oct_2026_ce50a996b9.xlsx",
+    "https://www.abakkusmf.com/uploads/Abakkus_Small_Cap_Fund_October_2026_5561131d51.xlsx"
+   ]
+  },
+  "hosts": [
+   "www.abakkusmf.com"
+  ]
+ },
+ "angelone": {
+  "refs": 189,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://cms.angelonemf.com/amc-cms/wp-content/uploads/formidable/20/Monthly-AAUM-September-2026.xlsx",
+    "https://cms.angelonemf.com/amc-cms/wp-content/uploads/formidable/20/Monthly-Portfolio-September-2026-Angel-One-Nifty-1D-Rate-Liquid-ETF-GROWTH-1-2.xlsx"
+   ],
+   "2026-10-31": [
+    "https://cms.angelonemf.com/amc-cms/wp-content/uploads/formidable/20/Monthly-AAUM-October-2026.xlsx",
+    "https://cms.angelonemf.com/amc-cms/wp-content/uploads/formidable/20/Monthly-Portfolio-October-2026-Angel-One-Gold-ETF-FOF.xlsx"
+   ]
+  }
+ },
+ "bandhan": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "360one": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "boi": {
+  "refs": 512,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://www.boimf.in/docs/default-source/investorcorner/monthly-portfolio/monthly-portfolio---30-sep-2026.xlsx?sfvrsn=8dbd0a0e_3\\",
+    "https://www.boimf.in/docs/default-source/investorcorner/monthly-portfolio/monthly-portfolio---30-sep-2026.xlsx?sfvrsn=8dbd0a0e_3"
+   ],
+   "2026-10-31": [
+    "https://www.boimf.in/docs/default-source/investorcorner/monthly-portfolio/monthly-portfolio---31-october-2026.xlsx?sfvrsn=3af3c327_3\\",
+    "https://www.boimf.in/docs/default-source/investorcorner/monthly-portfolio/monthly-portfolio---31-october-2026.xlsx?sfvrsn=3af3c327_3"
+   ]
+  },
+  "hosts": [
+   "www.boimf.in"
+  ]
+ },
+ "bajaj": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "axis": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "barodabnp": {
+  "refs": 22,
+  "window_months": 1,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30"
+  ],
+  "sample": {
+   "2026-10-31": [
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ]
+  },
+  "hosts": [
+   "www.barodabnpparibasmf.in"
+  ]
+ },
+ "carnelian": {
+  "refs": 25,
+  "window_months": 4,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30"
+  ],
+  "sample": {
+   "2026-09-30": [
+    "https://carnelianmf.com/api/documents/file/AUM_Disclosure(statewise%20%2B%20scheme%20wise)-Sep_2026.xlsx?prefix=documents%2F01a0c7ec-70f3-7059-a143-544f8e604e61",
+    "https://carnelianmf.com/api/documents/file/Disclosure%20of%20investments_SEPT2026.xlsx?prefix=documents%2F01a0c7ec-70f3-7059-a143-544f8e604e61"
+   ],
+   "2026-10-31": [
+    "https://carnelianmf.com/api/documents/file/Carnelian_MF_Scheme_Dashboard_October_2026%20(1).xlsx?prefix=documents%2F01a0c7ec-70f3-7059-a143-544f8e604e61"
+   ]
+  },
+  "hosts": [
+   "carnelianmf.com"
+  ]
+ },
+ "canara": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "capitalmind": {
+  "refs": 48,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://capitalmindmf.com/uploads/CMFLEXI_Monthly_Portfolio_Disclosure_September_2026_2b33248f98.xlsx",
+    "https://capitalmindmf.com/uploads/CMLIQ_Monthly_Portfolio_Disclosure_September_2026_64ce1042aa.xlsx"
+   ],
+   "2026-10-31": [
+    "https://capitalmindmf.com/uploads/CMFLEXI_Monthly_Portfolio_Disclosure_October_2026_d02f06206d.xlsx",
+    "https://capitalmindmf.com/uploads/CMLIQ_Monthly_Portfolio_Disclosure_October_2026_b9cc0c9be0.xlsx"
+   ]
+  }
+ },
+ "edelweiss": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "groww": {
+  "refs": 16,
+  "window_months": 7,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31"
+  ],
+  "sample": {
+   "2026-09-30": [
+    "https://assets-netstorage.growwmf.in/compliance_docs/Statutory%20Disclosure/Portfolio/2026%20-2027/Monthly%20Portfolio-%20Sep%2030%202026.xlsx",
+    "https://assets-netstorage.growwmf.in/compliance_docs/Statutory%20Disclosure/Portfolio/2026%20-2027/Monthly%20Portfolio%20-%20September%2030,%202026.xlsx"
+   ],
+   "2026-10-31": [
+    "https://assets-netstorage.growwmf.in/compliance_docs/Statutory%20Disclosure/Portfolio/2026%20-2027/Monthly%20Portfolio-%20Oct%2031%202026.xlsx"
+   ]
+  },
+  "hosts": [
+   "assets-netstorage.growwmf.in"
+  ]
+ },
+ "franklin": {
+  "refs": 3466,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://www.franklintempletonindia.com/en-in/dsclr-trscns-debt-money-mkt-securities/c87445d8-fd88-4ae7-9faa-b22aa2e31e24/Website_Transactions_Sep_18_2026.xls",
+    "https://www.franklintempletonindia.com/en-in/dsclr-trscns-debt-money-mkt-securities/c661648c-99b8-492f-a135-13a17057d883/Website_Transactions_Sep_17_2026.xls"
+   ],
+   "2026-10-31": [
+    "https://www.franklintempletonindia.com/en-in/dsclr-trscns-debt-money-mkt-securities/4dc1537c-23d9-4535-a82e-8b467cd01705/Website_Transactions_Oct_17_2026.xls",
+    "https://www.franklintempletonindia.com/en-in/dsclr-trscns-debt-money-mkt-securities/6998d7e9-a553-49b6-b9e5-1e2941dc312d/Website_Transactions_Oct_16_2026.xls"
+   ]
+  },
+  "hosts": [
+   "www.franklintempletonindia.com"
+  ]
+ },
+ "choice": {
+  "refs": 27,
+  "window_months": 8,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28"
+  ],
+  "sample": {
+   "2026-09-30": [
+    "https://choicemf.com/1788844088-Choice_Mutual_Fund_Monthly_Portfolio_Report_August_2026_GOLD_ETF.xlsx",
+    "https://choicemf.com/1788844125-Choice_Mutual_Fund_Monthly_Portfolio_Report_August_2026_Nifty_50.xlsx"
+   ],
+   "2026-10-31": [
+    "https://choicemf.com/1794038274-Choice_Mutual_Fund_Monthly_Portfolio_Report_October_2026_GOLD-ETF.xlsx",
+    "https://choicemf.com/1791355041-Choice_Mutual_Fund_Monthly_Portfolio_Report_September_2026_Gold-ETF.xlsx"
+   ]
+  },
+  "hosts": [
+   "choicemf.com"
+  ]
+ },
+ "ilfs": {
+  "error": "Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.ilfsinfrafund.com/other.php\\nCall log:\\n  - navigating to \"http://www.ilfsinfrafund.com/other.php\", waiting until \"domcontentloaded\"\\n')"
+ },
+ "hdfc": {
+  "refs": 333,
+  "window_months": 1,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30"
+  ],
+  "sample": {
+   "2026-10-31": [
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Value%20Fund%20-%2031%20October%202026.xlsx?VersionId=v1e.7sQq_Q2w7xyG._fgsXSISXtg81CQ",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Transportation%20and%20Logistics%20Fund%20-%2031%20October%202026.xlsx?VersionId=wpU0AxFvihPvVc3PHbsxtuIHuHYpIPs."
+   ]
+  },
+  "hosts": [
+   "files.hdfcfund.com"
+  ]
+ },
+ "helios": {
+  "refs": 960,
+  "window_months": 11,
+  "missing": [
+   "2026-02-28"
+  ],
+  "sample": {
+   "2026-09-30": [
+    "https://www.heliosmf.in/wp-content/uploads/2026/10/helios-small-cap-fund-monthly-portfolio-as-on-30st-september-2026.xls",
+    "https://www.heliosmf.in/wp-content/uploads/2026/10/helios-overnight-fund-monthly-portfolio-as-on-30st-september-2026.xls"
+   ],
+   "2026-10-31": [
+    "https://www.heliosmf.in/wp-content/uploads/2026/11/helios-small-cap-fund-monthly-portfolio-as-on-31st-october-2026.xlsx",
+    "https://www.heliosmf.in/wp-content/uploads/2026/11/helios-overnight-fund-monthly-portfolio-as-on-31st-october-2026.xlsx"
+   ]
+  },
+  "hosts": [
+   "www.heliosmf.in"
+  ]
+ },
+ "iti": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "invesco": {
+  "refs": 313,
+  "window_months": 10,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31"
+  ],
+  "sample": {
+   "2026-09-30": [
+    "https://www.invescomutualfund.com/docs/default-source/completes-monthly-holding/invesco-india-elss-tax-saver-fund_sep_2026_equity.xlsx?sfvrsn=b1172bcd_1",
+    "https://www.invescomutualfund.com/docs/default-source/completes-monthly-holding/elss-tax-saver8da0847a-7639-49e1-8e62-9a19204a3a0a.xlsx?sfvrsn=c6ec10cd_1"
+   ],
+   "2026-10-31": [
+    "https://www.invescomutualfund.com/docs/default-source/completes-monthly-holding/elss-tax-saver8da0847a-7639-49e1-8e62-9a19204a3a0a.xlsx?sfvrsn=c6ec10cd_1",
+    "https://www.invescomutualfund.com/docs/default-source/completes-monthly-holding/contra4d15b0c3-6827-4177-a6fe-3cd494c1d24c.xlsx?sfvrsn=b51611cd_1"
+   ]
+  },
+  "hosts": [
+   "www.invescomutualfund.com"
+  ]
+ },
+ "jm": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "jioblackrock": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "mahindra": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "mirae": {
+  "refs": 180,
+  "window_months": 1,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30"
+  ],
+  "sample": {
+   "2026-10-31": [
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/alphafof_oct2026.xlsx",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/hybif_oct2026.xlsx"
+   ]
+  },
+  "hosts": [
+   "www.miraeassetmf.co.in"
+  ]
+ },
+ "lic": {
+  "refs": 8,
+  "window_months": 1,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30"
+  ],
+  "sample": {
+   "2026-10-31": [
+    "https://www.licmf.com/assets/pdf/statuary_disclosure_new/33/1794483936-LIC-MF-Dashboard-as-on-31-October-2026.xlsx"
+   ]
+  },
+  "hosts": [
+   "www.licmf.com"
+  ]
+ },
+ "icici": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "nippon": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "nj": {
+  "refs": 76,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NJOVERFD-September-2026-20261008113408.xlsx",
+    "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NJMOF-September-2026-20261008113208.xlsx"
+   ],
+   "2026-10-31": [
+    "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NJOVERFD-October-2026-20261109050849.XLS",
+    "https://downloads.njmutualfund.com/viewfile.php?file=NJ-MF-Monthly-Portfolio-NJMOF-October-2026-20261109050823.XLS"
+   ]
+  }
+ },
+ "kotak": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "oldbridge": {
+  "refs": 103,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://oldbridgemf.com/uploads/OBMF_Flexi_Cap_Portfolio_Sept_26_0cfdd46aac.xlsx",
+    "https://oldbridgemf.com/uploads/OBMF_Arbitrage_Portfolio_Sept_26_05ec97d1b0.xlsx"
+   ],
+   "2026-10-31": [
+    "https://oldbridgemf.com/uploads/OBMF_Flexi_Cap_Portfolio_Oct_26_394d44fbd0.xlsx",
+    "https://oldbridgemf.com/uploads/OBMF_Arbitrage_Portfolio_Oct_26_d1c0c846d3.xlsx"
+   ]
+  }
+ },
+ "monarch": {
+  "refs": 2,
+  "window_months": 2,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31"
+  ],
+  "sample": {
+   "2026-09-30": [
+    "https://www.monarchamc.in/uploads/Monthly_Portfolio_Monarch_Overnight_Fund_30_September_2026_8d5f63f3c7.xls"
+   ],
+   "2026-10-31": [
+    "https://www.monarchamc.in/uploads/Monthly_Portfolio_Monarch_Overnight_Fund_31_October_2026_fd2ba7cda3.xls"
+   ]
+  },
+  "hosts": [
+   "www.monarchamc.in"
+  ]
+ },
+ "pgim": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "quant": {
+  "refs": 22,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://quantmutual.com/Admin/disclouser/Monthly_portfolio_sept_30092026.xlsx"
+   ],
+   "2026-10-31": [
+    "https://quantmutual.com/Admin/disclouser/Monthly_Portfolio_30102026.xlsx"
+   ]
+  },
+  "hosts": [
+   "quantmutual.com"
+  ]
+ },
+ "navi": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "quantum": {
+  "refs": 20,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://www.quantumamc.com/FileCDN/FactSheet/18650bf5-c7b8-47b1-a725-78a86416c1a5.xlsx"
+   ],
+   "2026-10-31": [
+    "https://www.quantumamc.com/FileCDN/FactSheet/6ff21268-af57-4c89-9a67-476a7db6ff50.xlsx"
+   ]
+  },
+  "hosts": [
+   "www.quantumamc.com"
+  ]
+ },
+ "shriram": {
+  "refs": 11,
+  "window_months": 7,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31"
+  ],
+  "sample": {
+   "2026-09-30": [
+    "https://cdn.shriramamc.in/uploads/Statutory-disclosure/Monthly--Fortnightly--Weekly-Portfolio-of-Scheme(s)/Monthly-Portfolio-for-the-Financial-Year/2026-2027/Monthly-Portfolio-Shriram-Mutual-Fund-September-2026.xls",
+    "https://cdn.shriramamc.in/uploads/Statutory-disclosure/Scheme-Category-wise-AAUM/Scheme-category-wise-AAUM-Sept-30-2026.xls"
+   ],
+   "2026-10-31": [
+    "https://cdn.shriramamc.in/uploads/Statutory-disclosure/Monthly--Fortnightly--Weekly-Portfolio-of-Scheme(s)/Monthly-Portfolio-for-the-Financial-Year/2026-2027/Monthly-Portfolio-Shriram-Mutual-Fund-October-2026.xls"
+   ]
+  },
+  "hosts": [
+   "cdn.shriramamc.in"
+  ]
+ },
+ "sundaram": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "samco": {
+  "refs": 1432,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://www.samcomf.com/amc-document-download/IN_MF_MONTHLY_PORTFOLIO_September_2026_SamcoMultiCapFund_1791537560.xlsx",
+    "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_September_2026_SamcoMultiCapFund_1791537560.xlsx"
+   ],
+   "2026-10-31": [
+    "https://www.samcomf.com/amc-document-download/IN_MF_MONTHLY_PORTFOLIO_October_2026_Samco_Special_Opportunities_Fund_1794226838.xlsx",
+    "https://media.samcomf.com/scomamc/amc_documents/IN_MF_MONTHLY_PORTFOLIO_October_2026_Samco_Special_Opportunities_Fund_1794226838.xlsx"
+   ]
+  }
+ },
+ "tata": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "trust": {
+  "refs": 121,
+  "window_months": 3,
+  "missing": [
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {
+   "2025-12-31": [
+    "https://www.trustmf.com/trustmfsys/wp-content/uploads/2026/01/TRUSTMF-Monthly-Portfolio-Report-as-on-31.12.2025.xls",
+    "https://trustmf.com/content/2026/01/TRUSTMF-Monthly-Portfolio-Report-as-on-31.12.2025.xls"
+   ],
+   "2026-01-31": [
+    "https://www.trustmf.com/trustmfsys/wp-content/uploads/2026/02/TRUSTMF-Monthly-Portfolio-Report-as-on-31.01.2026.xls",
+    "https://trustmf.com/content/2026/02/TRUSTMF-Monthly-Portfolio-Report-as-on-31.01.2026.xls"
+   ]
+  },
+  "hosts": [
+   "trustmf.com",
+   "www.trustmf.com"
+  ]
+ },
+ "taurus": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "unifi": {
+  "refs": 40,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://unifimf.com/wp-content/uploads/fund-sheets/Scheme-Dashboard_September_2026.xlsx"
+   ],
+   "2026-10-31": [
+    "https://unifimf.com/wp-content/uploads/fund-sheets/Scheme-Dashboard_October_2026.xlsx"
+   ]
+  }
+ },
+ "zerodha": {
+  "error": "Error('Page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.zerodhafundhouse.com/resources/disclosures?source=footer\\nCall log:\\n  - navigating to \"https://www.zerodhafundhouse.com/resources/disclosures?source=footer\", waiting until \"domcontentloaded\"\\n')"
+ },
+ "uti": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "whiteoak": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "union": {
+  "error": "Error('Page.goto: net::ERR_CONNECTION_RESET at https://www.unionmf.com/about-us/downloads/monthly-portfolio\\nCall log:\\n  - navigating to \"https://www.unionmf.com/about-us/downloads/monthly-portfolio\", waiting until \"domcontentloaded\"\\n')"
+ },
+ "hsbc": {
+  "refs": 806,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://www.assetmanagement.hsbc.co.in/-/media/Files/attachments/india/mutual-funds/closed-matured-scheme-portfolio/hsbc-fmp-series-xiv-sep-30-2026.xlsx",
+    "https://www.assetmanagement.hsbc.co.in/-/media/Files/attachments/india/mutual-funds/closed-matured-scheme-portfolio/hsbc-fmp-series-xiv-sep-15-2026.xlsx"
+   ],
+   "2026-10-31": [
+    "https://www.assetmanagement.hsbc.co.in/-/media/Files/attachments/india/mutual-funds/closed-matured-scheme-portfolio/hsbc-fmp-series-xiv-october-30-2026.xlsx",
+    "https://www.assetmanagement.hsbc.co.in/-/media/Files/attachments/india/mutual-funds/closed-matured-scheme-portfolio/hsbc-fmp-series-xiv-oct-15-2026.xlsx"
+   ]
+  },
+  "hosts": [
+   "www.assetmanagement.hsbc.co.in"
+  ]
+ },
+ "wealthco": {
+  "refs": 0,
+  "window_months": 0,
+  "missing": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31"
+  ],
+  "sample": {},
+  "hosts": []
+ },
+ "motilal": {
+  "refs": 40,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://www.motilaloswalmf.com/content/dam/motilal-mf/downloads/mf/month-end-portfolio/2026/oct/Scheme%20Portfolio%20Details%20September%202026.xlsx"
+   ],
+   "2026-10-31": [
+    "https://www.motilaloswalmf.com/content/dam/motilal-mf/downloads/mf/month-end-portfolio/2026/nov/Scheme%20Portfolio%20Details%20October%202026.xlsx"
+   ]
+  },
+  "hosts": [
+   "www.motilaloswalmf.com"
+  ]
+ }
+}

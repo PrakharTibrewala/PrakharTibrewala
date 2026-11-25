@@ -40,7 +40,45 @@ The AMFI master uses two category vocabularies. They are mapped to one canonical
 new **Sectoral** and **Thematic** categories (which matters for the 50% overlap rule and the single-issuer exemption) will use
 the SID or the AMFI sector/theme list, never guessing.
 
-## OPEN, needing your decision before Phase 1
+## Phase 1 decisions (your instructions of 25-Nov-2026: "add all AMCs, Postgres, any easy scheme id, save files on Desktop")
+
+**D-6 · DONE · Postgres** (16 in the dev container). Schema in `mflens/migrations/*.sql`, kept portable apart from JSONB.
+
+**D-3 · DONE · `scheme_id` = the scheme's lowest AMFI plan code.** It's easy to recognise and needs no extra
+sequence. `scheme_plan` maps every plan code. Renamed schemes keep their id, because AMFI keeps the codes.
+
+**D-7 · DONE (interim) · Raw archive on your Desktop.** `MFLENS_RAW_DIR` defaults to `~/Desktop/mflens_raw` when a Desktop
+folder exists. Files are content-addressed and made read-only. In the cloud container (no Desktop) they go to
+`data/raw_store/`. The cloud session could not attach your computer (no Remote Control folder is shared), so the Desktop copy
+happens when you run it locally or share a folder.
+
+**D-9 · DONE · Network allowlist widened** to every AMC disclosure site plus the file/API hosts found while building adapters
+(about 90 hosts in all, including the generic `s3.ap-south-1.amazonaws.com` that 360 ONE uses).
+
+**D-12 · DONE · One generic Format-4C parser, many thin adapters.** Every AMC file seen so far follows SEBI Format 4C, so
+parsing is shared. AMC differences are confined to *finding* files (adapters/config.py) plus a few API adapters.
+
+**D-13 · DONE · Units are detected, never assumed.** % NAV percent-vs-fraction is decided per sheet from the printed grand
+total (or the row sum) and recorded. The ₹ unit is read from the header. If either can't be decided, the value is stored
+NULL and a QA issue is raised.
+
+**D-14 · DONE · Derivative convention.** AMCs differ on whether futures and option legs are inside the printed 100% (DSP
+excludes them, Motilal includes them). Reconciliation computes both sums and records which convention the sheet follows.
+Nothing is adjusted.
+
+**D-15 · DONE · Scheme mapping is conservative.**
+- Sheet titles are matched to AMFI names within the AMC.
+- Fuzzy matches require ≥0.90 similarity, identical numbers (Series 60 ≠ 61, 2027 ≠ 2029) and identical discriminator words
+  (Nifty 50 ≠ Nifty Next 50, ETF ≠ FoF).
+- Renamed schemes are linked by the AMC's sheet code **plus** ≥60% portfolio overlap with a mapped month, recorded as
+  `sheet_code+overlap` with the overlap as the score.
+- Anything else goes to QA (`scheme_unmapped`) for a one-time manual alias.
+
+**D-16 · DONE · AMC-level blocks are recorded, not worked around.** ICICI Prudential (its API host resets the connection),
+Kotak (Radware bot check), Union (connection reset) and Navi (403) refuse this cloud IP. Their adapters are disabled with the
+reason, and every month is in QA as `month_missing`. The fix is to run from an Indian office or home IP (D-8).
+
+## OPEN
 
 **D-6 · OPEN · Database.** The choice is DuckDB (single file, zero ops, fast analytics, fine for one analyst) or
 Postgres (multi-user, needed if the MCP server and your XBRL platform will share the security master over a network).

@@ -10,7 +10,7 @@ from __future__ import annotations
 import logging, re
 from dataclasses import dataclass, field
 from datetime import date
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from .. import browser, fetch
 from ..dates import find_month
 
@@ -18,7 +18,7 @@ log = logging.getLogger(__name__)
 FILE_RX = r"\.(xlsx?|xlsb|xlsm|zip)(\?|#|$)"
 DEFAULT_INCLUDE = r"portfolio|holding|monthly|month[\s_-]*end|disclosure|scheme"
 DEFAULT_EXCLUDE = (r"fortnight|half[\s_-]*year|semi[\s_-]*annual|\bannual|factsheet|riskometer|risk[\s_-]*o[\s_-]*meter|"
-                   r"performance|\bter\b|expense|dividend|\bidcw\b|\bnav\b|investor|commission|voting|\baum\b|\bsip\b|"
+                   r"performance|\bter\b|expense|dividend|\bidcw\b|\bnav\b|investor[\s_-]*(charter|awareness|complaint|grievance)|commission|voting|\baum\b|\bsip\b|"
                    r"overlap|stress[\s_-]*test|liquidity|potential[\s_-]*risk|\bprc\b|valuation|trustee|\bforms?\b|"
                    r"\bkim\b|\bsid\b|\bsai\b|segregat|unclaimed|tracking[\s_-]*(error|difference)|brokerage|"
                    r"related[\s_-]*party|ytm[\s_-]*report|scheme[\s_-]*summary")
@@ -77,21 +77,84 @@ class LinkPageAdapter(Adapter):
         return out
 
     def _links_browser(self, url: str) -> list[tuple[str, str]]:
-        with browser.page() as pg:
-            pg.goto(url, wait_until="domcontentloaded", timeout=90000)
+        """Render, perform configured interactions, and collect (label, url) from the DOM *and* from JSON/XHR
+        responses (many SPA sites deliver file URLs only via their API).
+
+        cfg: clicks [selector...]                   click every match once (tabs, year buttons, 'load more')
+             iterate_selects [{selector, match}]    for each option of select #1 (matching regex), and for each option
+                                                     of select #2 ..., select it, run 'after' clicks, collect links
+             after [selector...]                     clicks after each select change (e.g. a Submit/Go button)
+             capture_xhr (bool)                      harvest file URLs from XHR/fetch response bodies
+        """
+        found: list[tuple[str, str]] = []
+        api_rx = re.compile(r"""((?:https?:)?//[^"'\s<>]+?\.(?:xlsx?|xlsb|zip)(?:\?[^"'\s<>]*)?|/[^"'\s<>]+?\.(?:xlsx?|xlsb|zip))""", re.I)
+
+        def harvest_json(resp):
             try:
-                pg.wait_for_load_state("networkidle", timeout=25000)
+                if resp.request.resource_type not in ("xhr", "fetch"):
+                    return
+                body = resp.text()
             except Exception:
-                pass
+                return
+            for m in api_rx.finditer(body):
+                ctx = body[max(0, m.start() - 250): m.start()]
+                href = urljoin(resp.url, m.group(1).replace("\\/", "/"))
+                found.append((re.sub(r"[\"{}\[\]\\]+", " ", ctx)[-160:], href))
+
+        with browser.page() as pg:
+            if self.cfg.get("capture_xhr"):
+                pg.on("response", harvest_json)
+            pg.goto(url, wait_until="domcontentloaded", timeout=90000)
+            self._settle(pg)
             for sel in self.cfg.get("clicks", []):
                 for el in pg.locator(sel).all()[:60]:
                     try:
-                        el.click(timeout=3000); pg.wait_for_timeout(600)
+                        el.click(timeout=3000); pg.wait_for_timeout(self.cfg.get("click_wait_ms", 900))
+                        found.extend(browser.links(pg, r"."))
                     except Exception:
                         pass
+            if self.cfg.get("iterate_selects"):
+                self._iterate(pg, self.cfg["iterate_selects"], found)
             for _ in range(4):
-                pg.mouse.wheel(0, 4000); pg.wait_for_timeout(500)
-            return browser.links(pg, r".")
+                pg.mouse.wheel(0, 4000); pg.wait_for_timeout(400)
+            found.extend(browser.links(pg, r"."))
+        return found
+
+    @staticmethod
+    def _settle(pg, ms=20000):
+        try:
+            pg.wait_for_load_state("networkidle", timeout=ms)
+        except Exception:
+            pass
+
+    def _iterate(self, pg, specs: list[dict], found: list, depth: int = 0):
+        spec = specs[depth]
+        sel = pg.locator(spec["selector"]).first
+        try:
+            opts = sel.evaluate("s => [...s.options].map(o => [o.value, o.text.trim()])")
+        except Exception:
+            return
+        rx = re.compile(spec.get("match", r"."), re.I)
+        opts = [o for o in opts if o[0] and rx.search(o[1])][: spec.get("max", 24)]
+        for value, text in opts:
+            try:
+                sel.select_option(value=value, timeout=3000)
+            except Exception:       # hidden/custom-styled <select>: set value + fire change in JS
+                try:
+                    sel.evaluate("(s, v) => { s.value = v; s.dispatchEvent(new Event('change', {bubbles: true})); }", value)
+                except Exception:
+                    continue
+            pg.wait_for_timeout(spec.get("wait_ms", 1200))
+            if depth + 1 < len(specs):
+                self._iterate(pg, specs, found, depth + 1)
+                continue
+            for a in self.cfg.get("after", []):
+                try:
+                    pg.locator(a).first.click(timeout=4000); pg.wait_for_timeout(1500)
+                except Exception:
+                    pass
+            self._settle(pg, 8000)
+            found.extend(browser.links(pg, r"."))
 
     def discover(self) -> list[FileRef]:
         inc = re.compile(self.cfg.get("include", DEFAULT_INCLUDE), re.I)
@@ -104,13 +167,14 @@ class LinkPageAdapter(Adapter):
             for text, href in links:
                 if not file_rx.search(href):
                     continue
-                blob = f"{text} {urlparse(href).path}"
+                path = unquote(urlparse(href).path)
+                fname = path.rsplit("/", 1)[-1]
+                blob = f"{text} {path}"
                 if not inc.search(blob) and not self.cfg.get("include_all"):
                     continue
-                if exc.search(blob):
+                if exc.search(f"{text[-120:]} {fname}"):      # exclusions look at link text + file name, not folders
                     continue
                 src = self.cfg.get("month_from", "both")
-                fname = urlparse(href).path.rsplit("/", 1)[-1]
                 m = (find_month(fname) if src == "filename" else None) or \
                     (find_month(text) if src in ("label", "both") else None) or \
                     (find_month(urlparse(href).path) if src in ("url", "both") else None)

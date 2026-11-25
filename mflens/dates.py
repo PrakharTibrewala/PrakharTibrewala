@@ -39,7 +39,8 @@ def find_month(*texts: str) -> date | None:
         m = re.search(r"(?<!\d)(20\d\d)\s?(\d{2})\s?(\d{2})(?!\d)", t)       # 2026-10-31 / 20261031
         if m and 1 <= int(m.group(2)) <= 12 and 28 <= int(m.group(3)) <= 31:
             return month_end(int(m.group(1)), int(m.group(2)))
-        m = re.search(r"(?<!\d)(\d{1,2})\s(\d{1,2})\s(20\d\d)(?!\d)", t)     # 31 10 2026
+        m = re.search(r"(?<!\d)(\d{1,2})\s(\d{1,2})\s(20\d\d|\d\d)(?!\d)", t)     # 31 10 2026 / 31 03 26
         if m and 1 <= int(m.group(2)) <= 12 and 28 <= int(m.group(1)) <= 31:
-            return month_end(int(m.group(3)), int(m.group(2)))
+            y = int(m.group(3)); y = y + 2000 if y < 100 else y
+            return month_end(y, int(m.group(2)))
     return None

@@ -1,0 +1,4582 @@
+{
+ "alphagrep": {
+  "url": "https://www.alphagrepmf.ai/disclosures",
+  "status": 500,
+  "title": "The URL you requested has been blocked",
+  "n_links": 0,
+  "file_links": [],
+  "portfolio_links": [],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [],
+  "xhr": [],
+  "text": "block Web Page Blocked! The page cannot be displayed. Please contact the administrator for additional information. URL: www.alphagrepmf.ai/disclosures Client IP: 160.79.106.224 Attack ID: 20000051 Message ID: 029374759556 Date/Time: 11/25/2026, 10:32:27 AM Email to : soc-admin@camsonline.com"
+ },
+ "bandhan": {
+  "url": "https://bandhanmutual.com/downloads/disclosures",
+  "status": 200,
+  "title": "Bandhan Mutual Fund - Leading Online Mutual Fund Services in India",
+  "n_links": 55,
+  "file_links": [],
+  "portfolio_links": [],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [
+   "Downloads & Forms",
+   "Equity Funds",
+   "Downloads",
+   "Statutory Disclosures"
+  ],
+  "xhr": [
+   "POST https://activegate.bandhanmutual.com/bf/7f2c000c-be06-4744-a64e-ca972436cf39?type=js3&sn=v_4_srv_1_sn_912949709A32D9BE5A36D5153AFDDE2F_perc_100000_ol_0_mul_1_app-3Ad7b8cfa3b5a5217d $a=1%7C1%7C_load_%7C_load_%7C-%7C1795602745385%7C1795602749462%7Cdn%7C573%7Csvtrg%7C1%7Csvm%7Ci1%5Esk0%5Esh0%7Ctvtrg%7C1%7Ctvm%7Ci1%5Esk0%5Esh0%2C2%7C"
+  ],
+  "text": "Skip to main content 1-800-266-6688 / 1-800-3006-6688 / +91-44-3046-3501 (for international calls) Partner Help A + A - A Our Funds Learn & Play Investor Services Downloads & Forms KYC Arudha SIF Login Downloads Quants View Now Forms View Now Factsheet View Now Portfolio Summary View Now SID View Now KIM View Now Statement of Additional Information (SAI) View Now TAT for various payment modes View Now Notices View Now Addendum View Now Weekly Updates View Now Credit Risk Value View Now Miscellaneous View Now About Us Overview Leadership Our Financials Career Privacy Policy Our Funds ELSS Equity Funds Debt Funds Hybrid Funds Index & ETFs Fund Of Funds All Funds Important Links Factsheet Downl"
+ },
+ "ask": {
+  "url": "https://www.askmutualfund.com/",
+  "status": 200,
+  "title": "ASK Mutual Fund - Asset Management Company India",
+  "n_links": 44,
+  "file_links": [
+   [
+    "INVESTOR CHARTER",
+    "https://www.askmutualfund.com/assests/pdf/INVESTOR_CHARTER_FOR_MUTUAL_FUNDS.pdf"
+   ],
+   [
+    "REGISTRATION DETAILS",
+    "https://www.askmutualfund.com/assests/pdf/SEBI_Registered_Entity_and_Registration_a5d456784e.pdf"
+   ]
+  ],
+  "portfolio_links": [],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [
+   "Downloads",
+   "DOWNLOADS"
+  ],
+  "xhr": [
+   "GET https://www.askmutualfund.com/components/header.html ",
+   "GET https://www.askmutualfund.com/components/footer.html ",
+   "GET https://www.askmutualfund.com/pages/home.html ",
+   "GET https://content.askmutualfund.com/v1/public/nav ",
+   "GET https://content.askmutualfund.com/v1/public/dividend "
+  ],
+  "text": "Skip to main content \u2630 \u00d7 Our Funds Our Team About Us Contact Us Downloads Investor Login Distributer Login Empanelment Portal Login Login Accessibility Page not found SEBI Reg. No. : MF/089/26/15 CIN: U66301MH2025PTC448765 QUICK LINKS ABOUT US SPONSOR FAQS MEDIA BLOGS NAV TER IDCW HISTORY EKYC / KYC MODIFICATION UNCLAIMED AMOUNT SEARCH RESOURCES DOWNLOADS MITRA INVESTOR CHARTER PRIVACY POLICY INVESTOR GRIEVANCE DISCLAIMER REFUND AND CANCELLATION POLICY REGISTRATION DETAILS GET IN TOUCH CAREERS OUR LOCATIONS RTA BRANCHES CONTACT US Mutual Fund investments are subject to market risks, read all scheme related documents carefully. \u00a9 2026 ASK Asset Management Private Limited. All rights reserved."
+ },
+ "boi": {
+  "url": "https://www.boimf.in/investor-corner",
+  "status": 200,
+  "title": "Investor Corner| Bank of India Mutual Fund",
+  "n_links": 90,
+  "file_links": [
+   [
+    "Abridged Annual Report",
+    "https://www.boimf.in/docs/default-source/reports/financials/abridged-annual-report-2022-23.pdf?sfvrsn=26151122_6"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "MONTHLY PORTFOLIO",
+    "https://www.boimf.in/investor-corner#t2"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [
+   "EQUITY FUNDS",
+   "MONTHLY PORTFOLIO",
+   "TOTAL EXPENSE RATIO OF MF SCHEMES",
+   "SCHEME SUMMARY DOCUMENT",
+   "SID Related Disclosures"
+  ],
+  "xhr": [],
+  "text": "Our Story Our Products New to Mutual Funds? Investor Corner Payment Method Empanel With Us EQUITY FUNDS HYBRID FUNDS DEBT FUNDS TRANSACT ONLINE INVESTOR CORNER FACTSHEETS MONTHLY PORTFOLIO TRANSACTION RELATED TOTAL EXPENSE RATIO OF MF SCHEMES SERVICE UPDATES INVESTOR CHARTER SCHEME SUMMARY DOCUMENT INVESTOR AWARENESS PROGRAM OTHERS to SEARCH \u2611 Select all rows Sr. No Report Name DOWNLOAD PDF TER NAV IDCW History SID Related Disclosures Goal Planner Abridged Annual Report MF Central Inactive & unclaimed Folios Nominee Updation Information Ratio Link Aadhaar With Pan Careers Privacy Policy T&C Disclaimer Scores Portal SMART ODR Portal Risk Factors FAQs Transfer of SoA Units Shebox Portal DOWNLO"
+ },
+ "360one": {
+  "url": "https://www.360.one/asset/mutual-funds/downloads/",
+  "status": 200,
+  "title": "360 ONE Asset",
+  "n_links": 64,
+  "file_links": [
+   [
+    "KYC Form for Individuals",
+    "https://s3.ap-south-1.amazonaws.com/x-web-s3.360.one/360_ONE_MF_KYC_Form_Individual_Sept23_c0055666d4.pdf"
+   ],
+   [
+    "SIP Form",
+    "https://s3.ap-south-1.amazonaws.com/x-web-s3.360.one/SIP_REGISTRATION_CUM_MANDATE_MULTIPLE_SIP_b99ea0b534.pdf"
+   ],
+   [
+    "STP Form",
+    "https://s3.ap-south-1.amazonaws.com/x-web-s3.360.one/360_ONE_MF_STP_form_25_Aug2023_44734734cc.pdf"
+   ],
+   [
+    "Voting Policy",
+    "https://s3.ap-south-1.amazonaws.com/x-web-s3.360.one/Voting_Policy_July_2026_48a004d6dd.pdf"
+   ],
+   [
+    "KYC Form for Individuals",
+    "https://s3.ap-south-1.amazonaws.com/x-web-s3.360.one/360_ONE_MF_KYC_Form_Individual_Sept23_c0055666d4.pdf"
+   ],
+   [
+    "SIP Form",
+    "https://s3.ap-south-1.amazonaws.com/x-web-s3.360.one/SIP_REGISTRATION_CUM_MANDATE_MULTIPLE_SIP_b99ea0b534.pdf"
+   ],
+   [
+    "STP Form",
+    "https://s3.ap-south-1.amazonaws.com/x-web-s3.360.one/360_ONE_MF_STP_form_25_Aug2023_44734734cc.pdf"
+   ],
+   [
+    "Voting Policy",
+    "https://s3.ap-south-1.amazonaws.com/x-web-s3.360.one/Voting_Policy_July_2026_48a004d6dd.pdf"
+   ]
+  ],
+  "portfolio_links": [],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [
+   "Downloads",
+   "Disclosures (999+)"
+  ],
+  "xhr": [
+   "GET https://www.360.one/asset/mutual-funds/home/?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/mutual-funds/who-we-are/?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/mutual-funds/leadership/?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/mutual-funds/investor-services/?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/mutual-funds/reach-us/?_rsc=15fu9 ",
+   "GET https://www.360.one/?_rsc=15fu9 ",
+   "GET https://www.360.one/about-us?_rsc=15fu9 ",
+   "GET https://www.360.one/leadership?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/careers/?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/reach-us/?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/mutual-funds/archives/?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/home/?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/mutual-funds/privacy-policy/?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/mutual-funds/terms-of-use/?_rsc=15fu9 ",
+   "GET https://www.360.one/asset/mutual-funds/disclaimer/?_rsc=15fu9 ",
+   "GET https://www.360.one/compliance/asset-mutual-funds-esg-framework?_rsc=15fu9 "
+  ],
+  "text": "Investor Distributor Quick Invest Our Funds Who We Are Leadership Investor Services Downloads Reach Us / Investor Services / Downloads Downloads Service Forms (31) Information Documents (22) Disclosures (999+) Factsheets (133) Application Forms (16) ETF Cash Component (2) Select Subcategory KYC For Non-Individuals For Individuals SIP/STP/SWP Forms STP Form SIP Pause/ Pause cancellation Forms SWP Form SIP Cancellation Forms STP & SWP Cancellation Form Declarations Non Individual FATCA,UBO and NPO Form Declaration from Residents of USA Third Party Declarations Common EUIN Declaration Form Others Common Non-Financial Transaction Form Unclaim Form & Procedure Third Party Declarations Change in G"
+ },
+ "bajaj": {
+  "url": "https://www.bajajamc.com/downloads?statutory-disclosures=",
+  "status": 200,
+  "title": "Download Investment Related Documents | Bajaj AMC",
+  "n_links": 870,
+  "file_links": [
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2026/04/Process-of-Voluntary-Lock-in-Debit-freeze-facility-to-Mutual-Fund-folios-1.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2024/07/commission_disclosure_fy_2023_24.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2026/08/Format-for-furnishing-information-to-AMFI-on-Comm-Disc-FY-2025-26.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2025/07/Format_for_furnishing_information_to_AMFI_on_Comm_Disc_FY_2024_25_3158_Distributors.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2026/10/Letter-to-unitholders-seeking-approval-to-amend-the-Trust-Deed.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2023/01/SAI-1.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2023/06/Disclosure-of-Soft-Dollar-Arrangements.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2023/06/AMFI-Code-of-Conduct-for-Intermediaries-of-Mutual-Funds.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2023/06/Redressal-of-investor-grievances-through-SCORES-platform-SEBI-Circular.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2023/06/Link_to_Scores_Website_and_Mobile_Application_0.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2023/07/Corporate-Brochure.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2023/08/SEBI-Circular-Corrigendum-Online-Resolution-of-Disputes-in-the-Indian-Securities-Market-2.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2023/08/roles_and_responsibilities_of_cxo.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2023/09/Disclosure-of-various-payment-options-along-with-their-efficiency-for-the-purpose-of-NAV-applicability_0.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2024/01/SOP-for-Centralized-Demise-information-March-2026.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Portfolio",
+    "https://www.bajajamc.com/downloads?statutory-disclosure=#"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2026/10/Performance-update-_as-a-part-of-portfolio-30th_Sep_2026_Final.xlsx"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2026/10/Performance-update-_as-a-part-of-portfolio-30th_Sep_2026_Final.xlsx"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2026/10/Portfolio-Turnover-Ratio_Equity-Compass.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2025/06/Invest_in_Quality_Portfolio_backed_by_Strong_Fundamentals_Bajaj_Finserv_Large_and_Mid_Cap_Fund.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2025/05/Invest_in_Quality_Portfolio_backed_by_Strong_Fundamentals_Bajaj_Finserv_Large_and_Mid_Cap_Fund-1.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2025/07/Invest_in_Quality_Portfolio_backed_by_Strong_Fundamentals_Bajaj_Finserv_Large_and_Mid_Cap_Fund_July_25.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2025/08/Bajaj_Finserv_Small_Cap_Fund_Portfolio.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2025/08/invest_in_quality_portfolio_backed_by_strong_fundamentals_bajaj_finserv_large_and_mid_cap_fund_aug_25.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2025/09/invest_in_quality_portfolio_backed_by_strong_fundamentals_bajaj_finserv_large_and_mid_cap_fund_sep_25.pdf"
+   ],
+   [
+    "Download",
+    "https://media.bajajamc.com/wp-content/uploads/2025/09/bajaj_finserv_balanced_advantage_fund_portfolio_stance.pdf"
+   ]
+  ],
+  "selects": [
+   {
+    "id": "bd-tab-select",
+    "name": "",
+    "opts": [
+     "Statutory Disclosures",
+     "Policies",
+     "SID/KIM/Products/Forms",
+     "Notice & Addendums",
+     "Portfolio",
+     "Factsheet",
+     "Saarathi",
+     "Factsheet Disclosures",
+     "Debt And Money Market",
+     "TER",
+     "Transmission of MF Units",
+     "One Pager",
+     "Forms",
+     "Daily NAV",
+     "Voting Policy"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Quarter"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Quarter"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Half Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Quarter"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Quarter"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Quarter"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Scheme Category",
+     "Index funds",
+     "Debt Scheme",
+     "Equity Scheme",
+     "Hybrid Scheme",
+     "ETF"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Scheme"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "bd-hnav-scheme-name",
+    "name": "",
+    "opts": [
+     "Select scheme"
+    ]
+   },
+   {
+    "id": "bd-hnav-invest-mode",
+    "name": "",
+    "opts": [
+     "Select mode"
+    ]
+   },
+   {
+    "id": "bd-hnav-scheme-plan",
+    "name": "",
+    "opts": [
+     "Select plan"
+    ]
+   },
+   {
+    "id": "bd-hnav-scheme-option",
+    "name": "",
+    "opts": [
+     "Select option"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Month"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Select Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "January",
+     "February",
+     "March",
+     "April",
+     "May",
+     "June",
+     "July",
+     "August",
+     "September",
+     "October",
+     "November",
+     "December"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016"
+    ]
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Equity Savings Fund",
+   "Downloads",
+   "Open Downloads",
+   "Equity Savings Fund",
+   "Downloads",
+   "Statutory Disclosures",
+   "Portfolio",
+   "Factsheet Disclosures",
+   "Disclosure of Distributor Commission",
+   "Portfolio Overlap Disclosure",
+   "Disclosure of Soft Dollar Arrangements",
+   "Disclosure of various payment options along with t",
+   "Disclosure of Commission for the FY 2023-24",
+   "Disclosure of Commission for the FY 2024-25",
+   "Scheme Dashboard",
+   "Disclosure requirement for AMC pursuant",
+   "Disclosure of scheme wise aggregate compensation p",
+   "Quarterly disclosure of AUM by Asset Class & Geogr",
+   "Disclosure of Risk Parameters \u2013 Small cap",
+   "Annual Disclosure of Riskometer",
+   "List of ARN Holders for Commission Disclosure",
+   "Download Notice & Addendum",
+   "Monthly Portfolio",
+   "Fortnightly Portfolio",
+   "Half Yearly Portfolio",
+   "Download Factsheet",
+   "Download Saarathi",
+   "Additional Information pertaining to Portfolio of ",
+   "Download Debt And Money Market",
+   "Download One Pager"
+  ],
+  "xhr": [],
+  "text": "Skip to content All Funds Open All Funds Calculators Open Calculators SIP Learn Open Learn Partner Centre Support Downloads Open Downloads Open Open Open BAJAJ ASSET MANAGEMENT LIMITED. Home Downloads Downloads Download investment-related documents like Scheme Information Document and Key Information Memorandum. Read policies & addendums, regulatory documents and more. Select what you want to download Selecting an option from the following combobox will display the respective page. Statutory Disclosures Policies SID/KIM/Products/Forms Notice & Addendums Portfolio Factsheet Saarathi Factsheet Disclosures Debt And Money Market TER Transmission of MF Units One Pager Forms Daily NAV Voting Polic"
+ },
+ "canara": {
+  "url": "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/",
+  "status": 200,
+  "title": "Scheme Monthly Portfolio - Canara Robeco",
+  "n_links": 383,
+  "file_links": [
+   [
+    "SOP for operation of accounts in case of an incapacitated in",
+    "https://www.canararobeco.com/wp-content/uploads/2025/09/SOP-for-operation-of-accounts-in-case-of-an-incapacitated-investor.pdf"
+   ],
+   [
+    "Revised Framework for GST on Distributor Commission Payments",
+    "https://www.canararobeco.com/wp-content/uploads/2026/06/Revised-Framework-for-GST-on-Distributor-Commission-Payments.pdf"
+   ],
+   [
+    "IAP Schedule",
+    "https://www.canararobeco.com/wp-content/uploads/2026/11/IAPSchedule32-1.pdf"
+   ],
+   [
+    "SOP for operation of accounts in case of an incapacitated in",
+    "https://www.canararobeco.com/wp-content/uploads/2025/09/SOP-for-operation-of-accounts-in-case-of-an-incapacitated-investor.pdf"
+   ],
+   [
+    "IAP ScheduleInfo on investor awareness events.",
+    "https://www.canararobeco.com/wp-content/uploads/2026/11/IAPSchedule32-1.pdf"
+   ],
+   [
+    "Revised Framework for GST on Distributor Commission Payments",
+    "https://www.canararobeco.com/wp-content/uploads/2026/06/Revised-Framework-for-GST-on-Distributor-Commission-Payments.pdf"
+   ],
+   [
+    "Tax Reckoner",
+    "https://www.canararobeco.com/wp-content/uploads/2026/09/CRMF_TAX-RECKONER_FY-2026-27.pdf"
+   ],
+   [
+    "Investor Charter",
+    "https://www.canararobeco.com/wp-content/uploads/2026/04/CR_Poster_Investor-Charter-for-MF_13w-x-19h_30-Mar-26.pdf"
+   ],
+   [
+    "Policy to Protect the Interests of Investors of Mid-cap and ",
+    "https://www.canararobeco.com/wp-content/uploads/2025/03/policy-to-protect-the-interests-of-investors-of-mid-cap-and-small-cap-schemes.pdf"
+   ],
+   [
+    "Whistle Blower Policy",
+    "https://www.canararobeco.com/wp-content/uploads/2026/08/Whistle-Blower-Policy-1.pdf"
+   ],
+   [
+    "Roles & Responsibilities of CXOs and CXO level officers",
+    "https://www.canararobeco.com/wp-content/uploads/2026/06/Roles-Responsibilities-of-CXOs-and-CXO-level-officers.pdf"
+   ],
+   [
+    "SEBI Circular - Ease of Doing Investments (Nomination)",
+    "https://www.canararobeco.com/wp-content/uploads/2026/06/Ease-of-Doing-Investments-Non-submission-of-%E2%80%98Choice-of-Nomination.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Skip to Main Content",
+    "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/#content"
+   ],
+   [
+    "Fortnightly Portfolio Disclosure Debt",
+    "https://www.canararobeco.com/documents/statutory-disclosures/fortnightly-portfolio-disclosure-debt/"
+   ],
+   [
+    "Declaration of the Hosting of Fortnightly/Monthly Portfolio",
+    "https://www.canararobeco.com/documents/statutory-disclosures/declaration-of-hosting-of-fortnightly-monthly-portfolio/?searchyear=2026-27"
+   ],
+   [
+    "Disclosure of category wise portfolio overlap levels",
+    "https://www.canararobeco.com/documents/statutory-disclosures/disclosure-of-category-wise-portfolio-overlap-levels/"
+   ],
+   [
+    "Disclosure of category wise portfolio overlap levels",
+    "https://www.canararobeco.com/documents/statutory-disclosures/disclosure-of-category-wise-portfolio-overlap-levels/"
+   ],
+   [
+    "Declaration of the Hosting of Fortnightly/Monthly Portfolio",
+    "https://www.canararobeco.com/documents/statutory-disclosures/declaration-of-hosting-of-fortnightly-monthly-portfolio/"
+   ],
+   [
+    "Fortnightly Portfolio Disclosure Debt",
+    "https://www.canararobeco.com/documents/statutory-disclosures/fortnightly-portfolio-disclosure-debt/"
+   ],
+   [
+    "Scheme Monthly Portfolio",
+    "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/"
+   ],
+   [
+    "Scheme Monthly Portfolio",
+    "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/"
+   ],
+   [
+    "Scheme Half Yearly Portfolio",
+    "https://www.canararobeco.com/documents/forms-downloads/forms-information-documents/information-documents/half-yearly-portfolio/"
+   ],
+   [
+    "Delete",
+    "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/#"
+   ]
+  ],
+  "selects": [
+   {
+    "id": "year",
+    "name": "",
+    "opts": [
+     "Select Year",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013"
+    ]
+   },
+   {
+    "id": "month",
+    "name": "",
+    "opts": [
+     "Select Month",
+     "October",
+     "September",
+     "August",
+     "July",
+     "June",
+     "May",
+     "April",
+     "March",
+     "February",
+     "January"
+    ]
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Our Schemes",
+   "Forms & DownloadsAccess essential forms and resour",
+   "Visit Our Scheme's Page",
+   "Forms & Downloads",
+   "Statutory Disclosures",
+   "Key Disclosure",
+   "Total Expense Ratio of MF Schemes",
+   "Disclosure Related To Offer Documents",
+   "Disclosure of Risk adjusted Return - Information R",
+   "Disclosure of Investments made by Schemes of Canar",
+   "Disclosure of AAUM",
+   "Scheme Dashboard",
+   "Disclosure of Distributor Commission",
+   "Disclosure of Stress Test & Liquidity Analysis of ",
+   "Disclosure of Distributor Expenses in line with AM",
+   "Disclosure of Compensation invested in CR Schemes",
+   "AMC investment in MF schemes as per SEBI regulatio",
+   "Fortnightly Portfolio Disclosure Debt",
+   "Declaration of the Hosting of Fortnightly/Monthly ",
+   "Disclosure of Executive Remuneration",
+   "Disclosure of Soft Dollar Arrangements",
+   "Disclosure of category wise portfolio overlap leve",
+   "Monthly Factbook",
+   "Scheme Monthly Portfolio",
+   "Scheme Half Yearly Portfolio",
+   "AUM Disclosures",
+   "Distributor commission disclosure"
+  ],
+  "xhr": [
+   "GET https://www.canararobeco.com/web-api/security/publickey ",
+   "GET https://www.canararobeco.com/web-api/transactions/get-nfo-upcoming-scheme "
+  ],
+  "text": "Skip to Main Content A- A A+ Our Schemes For Investor For Partner For Learner Calculators Company KYC SIP 0 Sign-In Home Statutory Disclosures Scheme Dashboard Scheme Monthly Portfolio STATUTORY DISCLOSURES Disclosure of category wise portfolio overlap levels Declaration of the Hosting of Fortnightly/Monthly Portfolio Disclosure of Soft Dollar Arrangements Report on Investor Complaints Report on Mis-selling cases by MFDs Product Labeling Disclosure of Risk adjusted Return - Information Ratio (IR) Disclosure of Investments made by Schemes of Canara Robeco Mutual Fund Disclosure Of AAUM & AUM Un-audited Half Yearly Financial Results Annual Reports Financial Reports Policies & Reports Scheme Da"
+ },
+ "edelweiss": {
+  "url": "https://www.edelweissmf.com/statutory",
+  "status": 200,
+  "title": "Statutory - Disclosure Documents | Edelweiss Mutual Fund",
+  "n_links": 243,
+  "file_links": [
+   [
+    "Common SOP",
+    "https://www.edelweissmf.com/Files/Common-SOP/Final%20Common%20SOP%20for%20Centralized%20Demise%20information-March%202026.pdf"
+   ],
+   [
+    "Valid UPI Handles",
+    "https://www.edelweissmf.com/Files/Digital/FAQs_Edelweiss-Mutual-Fund_Valudated-UPI-handles.pdf"
+   ],
+   [
+    "Process for Voluntary Lock-in/Debit Freeze",
+    "https://www.edelweissmf.com/Files/Locking%20of%20MF%20folios%20process%20note.pdf"
+   ],
+   [
+    "Common SOP",
+    "https://www.edelweissmf.com/Files/Common-SOP/Final%20Common%20SOP%20for%20Centralized%20Demise%20information-March%202026.pdf"
+   ],
+   [
+    "Valid UPI Handles",
+    "https://www.edelweissmf.com/Files/Digital/FAQs_Edelweiss-Mutual-Fund_Valudated-UPI-handles.pdf"
+   ],
+   [
+    "Process for Voluntary Lock-in/Debit Freeze",
+    "https://www.edelweissmf.com/Files/Locking%20of%20MF%20folios%20process%20note.pdf"
+   ],
+   [
+    "INVESTMENT POLICY",
+    "https://www.edelweissmf.com/Files/Policy-Edelweiss-Mutual-Fund-January-2025.pdf"
+   ],
+   [
+    "WHISTLEBLOWER POLICY",
+    "https://www.edelweissmf.com/Files/Whistleblower-Policy/Edelweiss-AMC-Whistleblower-Policy.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Statutory",
+    "https://www.edelweissmf.com/statutory/financials-portfolios"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [
+   "",
+   "Select"
+  ],
+  "buttons": [
+   "Equity Funds Equity investments to grow your money",
+   "Hybrid Funds A mix of equity and debt in one produ",
+   "Equity Index Funds/ETFs Low-cost investments desig",
+   "Equity Index Funds Explore top Indian equity indic",
+   "Equity ETFs Explore top Indian equity indices and ",
+   "Co-branding (MF Store) Download and co-brand all m",
+   "Equity Funds",
+   "Equity Index Funds/ETFs",
+   "Equity Index Funds",
+   "Equity ETFs",
+   "Other Disclosures",
+   "Scheme Information Document",
+   "Scheme Summary Document",
+   "What is Equity Mutual Fund?",
+   "Equity Funds",
+   "Equity Index Funds/ETFs",
+   "Equity Index Funds",
+   "Equity ETFs",
+   "Other Disclosures",
+   "Downloads",
+   "Scheme Information Document",
+   "Scheme Summary Document",
+   "What is Equity Mutual Fund?"
+  ],
+  "xhr": [
+   "GET https://www.edelweissmf.com/assets/metatags/MFJSON.json "
+  ],
+  "text": "Skip to main content INVESTORS PARTNERS 0 Search our Funds Entering text in this field will trigger a list of options that match what you type. Use the up and down arrows to review, and enter to select. QUICK INVEST NEW NEW INVESTOR LOG IN BETA Ellie Home Statutory Disclosure Documents Disclosure Documents You should read important information and make an informed investment decision. MUTUAL FUND INVESTMENTS ARE SUBJECT TO MARKET RISKS, READ ALL SCHEME RELATED DOCUMENTS CAREFULLY. Solutions for you Equity Funds Hybrid Funds Debt Funds Equity Index Funds/ETFs Debt Index Funds/ETFs Target Maturity Funds Precious Metals SIP/STP & More World of Passives Equity Index Funds Equity ETFs Target Matu"
+ },
+ "axis": {
+  "url": "https://www.axismf.com/statutory-disclosures",
+  "status": 200,
+  "title": "Statutory Disclosures & Policies | Axis MF",
+  "n_links": 132,
+  "file_links": [
+   [
+    "Guidelines on Standard Process for Transfer of Units held in",
+    "https://www.axismf.com/1/5/464/2841/process-for-transfer-of-mutual-fund-units-held-in-SoA-mode.pdf"
+   ],
+   [
+    "Our services",
+    "https://www.axismf.com/1/5/2839/2840/Axis_Digital_Guide_BROCHURE_6_Sep23.pdf"
+   ],
+   [
+    "SOP for dealing with incapacitated investor",
+    "https://www.axismf.com/1/5/2839/2840/SOP_for_Incapacitated_investor.pdf"
+   ],
+   [
+    "SOP and FAQs Voluntary Lock Debit Freeze Mutual Fund Folios",
+    "https://www.axismf.com/1/5/2839/2840/SOP_and_FAQs_Voluntary_Lock_Debit_Freeze_Mutual_Fund_Folios.pdf"
+   ],
+   [
+    "SOP for transmission",
+    "https://www.axismf.com/1/5/2839/2840/SOP_for_Transmission_2255f83ad5.pdf"
+   ]
+  ],
+  "portfolio_links": [],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [],
+  "xhr": [
+   "POST https://www.axismf.com/cms/error-messages ",
+   "POST https://www.axismf.com/cms/token {}",
+   "POST https://www.axismf.com/cms/popup-list ",
+   "POST https://www.axismf.com/cms/server-time ",
+   "GET https://www.axismf.com/corporate-investments?_rsc=hXSV81oU_n3VraqB ",
+   "GET https://www.axismf.com/downloads?_rsc=hXSV81oU_n3VraqB ",
+   "GET https://www.axismf.com/mutual-funds?_rsc=hXSV81oU_n3VraqB ",
+   "GET https://www.axismf.com/mutual-funds/equity-funds?_rsc=hXSV81oU_n3VraqB ",
+   "POST https://www.axismf.com/cms/trending-scheme ",
+   "POST https://www.axismf.com/cms/login/config {}",
+   "POST https://www.axismf.com/init-services/api/v1/public-key {}",
+   "POST https://www.axismf.com/cms/public-monthyear ",
+   "GET https://www.axismf.com/mutual-funds/debt-funds?_rsc=hXSV81oU_n3VraqB ",
+   "GET https://www.axismf.com/campaign/house-of-index?_rsc=hXSV81oU_n3VraqB ",
+   "GET https://www.axismf.com/mutual-funds/solution-oriented-funds/axis-retirement-fund-dynamic-plan/rd-dg/direct?_rsc=hXSV81oU_n3VraqB ",
+   "GET https://www.axismf.com/mutual-funds/solution-oriented-funds/axis-childrens-fund-compulsory-lock-in/cg-dg/direct?_rsc=hXSV81oU_n3VraqB ",
+   "POST https://www.axismf.com/cms/public-statement {\"year\":2026,\"month\":\"January\"}",
+   "POST https://www.axismf.com/init-services/api/v2/init-service {\"encryptedData\":\"wlWR+I+/E+HF4yeqzyj5DE8/KhSFWaboGNGLQpLVh00wbilKUfKOyQbSVN7jH8ahdLfnTHBZXbUu7vz9+ZtAClNc2nx5J/N/R0I2bLCZOdVNChiyTm0TBYclHJFY8hh8w/xj",
+   "GET https://www.axismf.com/calculators/sip-calculator?_rsc=hXSV81oU_n3VraqB ",
+   "GET https://www.axismf.com/calculators/wealth-calculator?_rsc=hXSV81oU_n3VraqB ",
+   "GET https://www.axismf.com/calculators/elss-calculator?_rsc=hXSV81oU_n3VraqB ",
+   "GET https://www.axismf.com/calculators?_rsc=hXSV81oU_n3VraqB ",
+   "POST https://www.axismf.com/cms/public-statement {\"year\":null,\"month\":\"\"}",
+   "POST https://www.axismf.com/cart-services/api/v1/trending-quick-pay {\"encryptedData\":\"K+A8dcZB5I5eXiJ6I2x9LUZDB/cW3nT4XPrDqg==\"}",
+   "GET https://www.axismf.com/goals?_rsc=hXSV81oU_n3VraqB "
+  ],
+  "text": "Corporate/MSME Investment Distributors Alternates HNI NRI Downloads Explore Funds Goals & Calculator Investor Services Search for Mutual Funds.... Quick Invest Login Statutory Disclosures 1. Statement of Additional Information 2. Scheme Information Documents 3. Key Information Memorandum & Application Form 4. Various Information pertaining to Scheme Information Documents / Key Information Memorandums 5. Scheme Summary Document 6. Addendums & Notices 7. Stock Exchange Disclosures 8. Portfolios 9. Disclosure of AUM 10. Policies 11. Disclosure of Commission & Expenses paid to Distributors 12. Investor Complaint 13. Debt & Money Market Securities Transaction Report 14. Scheme dashboard 15. Other"
+ },
+ "franklin": {
+  "url": "https://www.franklintempletonindia.com/investor/reports?firstFilter-12",
+  "status": 200,
+  "title": "Fund Documents",
+  "n_links": 385,
+  "file_links": [
+   [
+    "SEPTEMBER 2026",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/932d1e28-7b61-4d09-9ec3-a5dc1451bb8b/DISCLOSURE_AAUM_JULY_01_2026_TO_SEPTEMBER_30_2026.pdf"
+   ],
+   [
+    "",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/932d1e28-7b61-4d09-9ec3-a5dc1451bb8b/DISCLOSURE_AAUM_JULY_01_2026_TO_SEPTEMBER_30_2026.pdf"
+   ],
+   [
+    "JUNE 2026",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/53fcdd90-0f6e-4fb3-8620-1e9144b26be2/DISCLOSURE_AAUM_APRIL_01_2026_TO_JUNE_30_2026.pdf"
+   ],
+   [
+    "",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/53fcdd90-0f6e-4fb3-8620-1e9144b26be2/DISCLOSURE_AAUM_APRIL_01_2026_TO_JUNE_30_2026.pdf"
+   ],
+   [
+    "MARCH 2026",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/06a838a9-80b7-42dc-bd0f-02cb70b80f0f/DISCLOSURE_AAUM_JANUARY_01_2026_TO_MARCH_31_2026.pdf"
+   ],
+   [
+    "",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/06a838a9-80b7-42dc-bd0f-02cb70b80f0f/DISCLOSURE_AAUM_JANUARY_01_2026_TO_MARCH_31_2026.pdf"
+   ],
+   [
+    "DECEMBER 2025",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/c8c02fab-fca6-496f-9234-57c09629fecc/DISCLOSURE_AAUM_OCTOBER_01_2025_TO_DECEMBER_31_2025.pdf"
+   ],
+   [
+    "",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/c8c02fab-fca6-496f-9234-57c09629fecc/DISCLOSURE_AAUM_OCTOBER_01_2025_TO_DECEMBER_31_2025.pdf"
+   ],
+   [
+    "SEPTEMBER 2025",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/b126c89e-d47c-44da-a3ef-b224a9f21332/DISCLOSURE_AAUM_JULY_01_2025_TO_SEPTEMBER_30_2025.pdf"
+   ],
+   [
+    "",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/b126c89e-d47c-44da-a3ef-b224a9f21332/DISCLOSURE_AAUM_JULY_01_2025_TO_SEPTEMBER_30_2025.pdf"
+   ],
+   [
+    "JUNE 2025",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/22f90234-cd9a-494f-a1ce-796365891154/DISCLOSURE_AAUM_APRIL_01_2025_TO_JUNE_30_2025.pdf"
+   ],
+   [
+    "",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/22f90234-cd9a-494f-a1ce-796365891154/DISCLOSURE_AAUM_APRIL_01_2025_TO_JUNE_30_2025.pdf"
+   ],
+   [
+    "MARCH 2025",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/20eb346a-b6d5-4c68-b508-cb4cb26b7974/DISCLOSURE_AAUM_JANUARY%2001_2025_TO_MARCH_31_2025.pdf"
+   ],
+   [
+    "",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/20eb346a-b6d5-4c68-b508-cb4cb26b7974/DISCLOSURE_AAUM_JANUARY%2001_2025_TO_MARCH_31_2025.pdf"
+   ],
+   [
+    "DECEMBER 2024",
+    "https://www.franklintempletonindia.com/download/en-in/dsclr-of-aum-by-geo/9fa71d2c-a69b-4d5c-80f5-4f4c50e74193/DISCLOSURE_AAUM_OCTOBER_01_2024_TO_DECEMBER_31_2024.pdf"
+   ]
+  ],
+  "portfolio_links": [],
+  "selects": [
+   {
+    "id": "city",
+    "name": "",
+    "opts": [
+     "Select City *"
+    ]
+   },
+   {
+    "id": "city",
+    "name": "",
+    "opts": [
+     "Select City *"
+    ]
+   },
+   {
+    "id": "date-picker-popover-2-day",
+    "name": "selectedDate",
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ]
+   },
+   {
+    "id": "date-picker-popover-2-month",
+    "name": "selectedMonth",
+    "opts": [
+     "JAN",
+     "FEB",
+     "MAR",
+     "APR",
+     "MAY",
+     "JUN",
+     "JUL",
+     "AUG",
+     "SEP",
+     "OCT",
+     "NOV",
+     "DEC"
+    ]
+   },
+   {
+    "id": "date-picker-popover-2-year",
+    "name": "selectedYear",
+    "opts": [
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013",
+     "2012"
+    ]
+   },
+   {
+    "id": "date-picker-popover-3-day",
+    "name": "selectedDate",
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ]
+   },
+   {
+    "id": "date-picker-popover-3-month",
+    "name": "selectedMonth",
+    "opts": [
+     "JAN",
+     "FEB",
+     "MAR",
+     "APR",
+     "MAY",
+     "JUN",
+     "JUL",
+     "AUG",
+     "SEP",
+     "OCT",
+     "NOV",
+     "DEC"
+    ]
+   },
+   {
+    "id": "date-picker-popover-3-year",
+    "name": "selectedYear",
+    "opts": [
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013",
+     "2012"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Disclosure of AUM by Geography",
+     "Investor Complaint Reports",
+     "Voting Policy",
+     "Valuation Policy",
+     "Mutual Fund Reports",
+     "Annual Reports",
+     "Abridged Annual Reports",
+     "Distributors",
+     "Disclosure of Transactions in Debt and Money Market Securities",
+     "Fortnightly Portfolios of Debt Schemes",
+     "AMC Reports & Policies",
+     "Monthly Portfolio Disclosure",
+     "Monthly Average Assets under Management",
+     "Monthly Dashboard",
+     "Total Expense Ratio of schemes"
+    ]
+   },
+   {
+    "id": "date-picker-popover-0-day",
+    "name": "selectedDate",
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ]
+   },
+   {
+    "id": "date-picker-popover-0-month",
+    "name": "selectedMonth",
+    "opts": [
+     "JAN",
+     "FEB",
+     "MAR",
+     "APR",
+     "MAY",
+     "JUN",
+     "JUL",
+     "AUG",
+     "SEP",
+     "OCT",
+     "NOV",
+     "DEC"
+    ]
+   },
+   {
+    "id": "date-picker-popover-0-year",
+    "name": "selectedYear",
+    "opts": [
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013",
+     "2012"
+    ]
+   },
+   {
+    "id": "date-picker-popover-1-day",
+    "name": "selectedDate",
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ]
+   },
+   {
+    "id": "date-picker-popover-1-month",
+    "name": "selectedMonth",
+    "opts": [
+     "JAN",
+     "FEB",
+     "MAR",
+     "APR",
+     "MAY",
+     "JUN",
+     "JUL",
+     "AUG",
+     "SEP",
+     "OCT",
+     "NOV",
+     "DEC"
+    ]
+   },
+   {
+    "id": "date-picker-popover-1-year",
+    "name": "selectedYear",
+    "opts": [
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013",
+     "2012"
+    ]
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Downloads",
+   "Disclosure Document",
+   "Equity Funds",
+   "Winding Up of Specific Schemes",
+   "Forms and Downloads",
+   "Forms & Downloads",
+   "Disclosure of AUM by Geography",
+   "Disclosure of Transactions in Debt and Money Marke",
+   "Fortnightly Portfolios of Debt Schemes",
+   "Monthly Portfolio Disclosure",
+   "Monthly Average Assets under Management",
+   "Monthly Dashboard",
+   "Total Expense Ratio of schemes",
+   "Disclosures for Passive Fund(s)",
+   "Disclosure of Scheme category-wise AUM_AAUM",
+   "Disclosure of Risk Parameters",
+   "Quarterly disclosure of Distributor related expens",
+   "Portfolio Overlap Reports",
+   "Equity Funds",
+   "Winding Up of Specific Schemes",
+   "Equity Funds",
+   "Winding Up of Specific Schemes",
+   "Forms & Downloads",
+   "Disclosure Of Votes Exercised"
+  ],
+  "xhr": [
+   "GET https://www.franklintempletonindia.com/resourceapi/reports?first-load=true&segment=investor ",
+   "GET https://api01.frk.com/v2/ide/services/mobileAppVersion ",
+   "GET https://www.franklintempletonindia.com/api/literature/v1/responseLitJson?type=report "
+  ],
+  "text": "Investor Distributor Theme selection Light theme Dark theme A- A A+ About Us Downloads Reports Feedback Explore Funds Plan Investments Knowledge Centre Investor Services Login / Invest Fund Documents Home Reports Reports Search reports. Typing text will show a list of suggestions. Filter by Date Filter by Date From date To date Apply Disclosure of AUM by Geography Investor Complaint Reports Voting Policy Valuation Policy Mutual Fund Reports Annual Reports Abridged Annual Reports Distributors Disclosure of Transactions in Debt and Money Market Securities Fortnightly Portfolios of Debt Schemes AMC Reports & Policies Monthly Portfolio Disclosure Monthly Average Assets under Management Monthly D"
+ },
+ "choice": {
+  "url": "https://choicemf.com/disclosures/monthly-portfolio",
+  "status": 200,
+  "title": "Disclosures | Choice Mutual Fund",
+  "n_links": 34,
+  "file_links": [
+   [
+    "CAMS Branches",
+    "https://choicemf.com/CAMS-Branches.xlsx"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Skip to main content",
+    "https://choicemf.com/disclosures/monthly-portfolio#main-content"
+   ],
+   [
+    "Notice for Fortnightly & Monthly Portfolio",
+    "https://choicemf.com/information/notice-fortnightly-monthly-portfolios"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [
+   "2026-27",
+   "October 2026"
+  ],
+  "buttons": [],
+  "xhr": [
+   "GET https://choicemf.com/sip-calculator?mode=sip&_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/disclosures/kim?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/disclosures/sid?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/investor-services/grievance-redressal?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/whatsapp-assistant?_rsc=MYcwR2sryFC10Iu6 ",
+   "POST https://choicemf.com/api/monthly-portfolio-report/portfolio-website-list {}",
+   "GET https://choicemf.com/investor-services/transaction-forms?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/daily-nav?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/daily-idcw?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/daily-ter?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/mitra-link?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/information/notice-fortnightly-monthly-portfolios?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/privacy-policy?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/terms-of-use?_rsc=MYcwR2sryFC10Iu6 ",
+   "GET https://choicemf.com/chatbot-and-whatsapp-terms-of-use?_rsc=MYcwR2sryFC10Iu6 "
+  ],
+  "text": "Skip to main content Home About Us Our Funds Investor Hub Disclosures Contact Distributor Investor Login Home > Disclosures > Monthly Portfolio Monthly Portfolio Monthly portfolio holdings and asset allocation reports Select Year 2026-27 Select Year Select Month October 2026 Select Month Choice Nifty Next 50 Index Fund Choice Overnight Fund Choice Gold ETF Choice Nifty 50 Index Fund Investor Education CAMS Branches Follow Us Calculators SIP & Lumpsum Calculator Downloads Key Information Memorandum (KIM) Scheme Information Document (SID) Application Forms Daily NAV Daily IDCW Daily TER Contact Us Choice AMC Pvt Ltd 1st floor, Sunil Patodia Tower, J.B. Nagar, Andheri (East), Mumbai City - 4000"
+ },
+ "iti": {
+  "url": "https://www.itiamc.com/statuory-disclosure",
+  "status": 200,
+  "title": "ITI Mutual Fund",
+  "n_links": 50,
+  "file_links": [],
+  "portfolio_links": [],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [
+   "Statutory Disclosure",
+   "Downloads",
+   "Distributor Empanelment Disclosure"
+  ],
+  "xhr": [
+   "GET https://itiamc.com/jeeth/api/v1/catalog/getLatestNav ",
+   "POST https://itiamc.com/jeeth/api/v1/catalog/getFundDetails {\"eData\":\"WDIod9eoSe+MZJ81BLPZqxRSsq0lww9gJUkos6Uvl+3CDiFxHF4lsaJCm5winjZt6xMRHtgcYMIZIsYO8nCNCvOtzPOcBK7pFLajYZiE/N0=\"}",
+   "POST https://itiamc.com/jeeth/api/v1/catalog/getPartnerDocumentByType {\"eData\":\"jhu2cor7/KsQiw/OVkIj9D3PDQS5P/oA41PyeC7VNeihZ5LhOHX9B5FwOboh6r8t38F6CSoZRcOGPKBlZOKUlPHk24t5w1/kyeE+DVqpzyCzZZzd9wJckTEBRSK/9045\"}"
+  ],
+  "text": "Skip to main content Pause mfassist@itiorg.com 1800-266-9603 Products NAV & IDCW Investors Partners CIO's Desk Forms & Downloads Investor Education Invest Online REQUEST A CALLBACK WRITE TO US LOCATE US Home > Statutory Disclosure Statutory Disclosure Please wait... Let us help you Key Policies Risk Factors Disclaimer Privacy Policy Cookie Policy Terms of Use Quick links Account Statements Statutory Disclosure Downloads NAV & IDCW FAQs Digital KYC ARN Hardcoded Link MITRA Platform Update KYC Distributor Empanelment Disclosure Electronic Dematerialization for NSDL External Links SEBI AMFI RBI Help Careers Request call back Write to us Locate us KFintech Branches ITI AMC Branches Accessibility"
+ },
+ "jm": {
+  "url": "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure",
+  "status": 200,
+  "title": "Monthly Factsheet Download | Access Latest Fund Performance Data | JM Financial Mutual Fund",
+  "n_links": 131,
+  "file_links": [
+   [
+    "Corporate Presentation",
+    "https://www.jmfinancialmf.com/static/media/Corporate%20Presentation%20April%202026.be9567bc1bd817882c47.pdf"
+   ],
+   [
+    "Alternative Investment Funds",
+    "https://www.jmfinancialmf.com/static/media/Alternative%20Investment%20Funds.a93d96c66d1eb2fdf340.pdf"
+   ],
+   [
+    "Methodology of Computation of NAV",
+    "https://www.jmfinancialmf.com/static/media/Methodology%20of%20NAV%20compuation%20of%20Mutual%20Fund%20Scheme.283e8a876b51f87d15ce.pdf"
+   ],
+   [
+    "Ready Reckoner for Mutual Fund Distributors",
+    "https://www.jmfinancialmf.com/static/media/Final%20Ready%20Reckoner%20for%20MFDs%20shared%20with%20AMCs%20(10-Feb-25).bec2c8a9f6b7a61f37c4.pdf"
+   ],
+   [
+    "AMFI Investor Education PPT",
+    "https://www.jmfinancialmf.com/CMS/downloads/Investor%20Awareness%20Program/AMFI%20Presentation/InvestorsAwarenessProgrampresentation.pdf"
+   ],
+   [
+    "IAP Schedule",
+    "https://www.jmfinancialmf.com/CMS/downloads/Investor%20Awareness%20Program/IAP%20Schedule/IAPSchedule16.xlsx"
+   ],
+   [
+    "(SOP) for dealing with Incapacitated Investors",
+    "https://www.jmfinancialmf.com/static/media/Form%20of%20Incapacitated%20Investor.91e5a194c17f0cee9d71.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Portfolio Disclosure",
+    "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure"
+   ]
+  ],
+  "selects": [
+   {
+    "id": "category-select",
+    "name": "fund",
+    "opts": [
+     "Select Category"
+    ]
+   },
+   {
+    "id": "subcategory-select",
+    "name": "fund",
+    "opts": [
+     "Select Sub Category"
+    ]
+   },
+   {
+    "id": "financial-year-select",
+    "name": "fund",
+    "opts": [
+     "All Year"
+    ]
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Downloads",
+   "Downloads",
+   "Scheme Related Documents",
+   "Portfolio Disclosure",
+   "Statutory Disclosure",
+   "Scheme Financials",
+   "SMS code for scheme",
+   "Equity",
+   "Scheme Expense Ratio",
+   "SID Related Disclosures",
+   "Factsheets Disclosures"
+  ],
+  "xhr": [
+   "POST https://jmmfapi.jmfinancialmf.com/api/Getmiscellaneous {\"IVSubCategoryName\":\"Application Forms\"}",
+   "POST https://jmmfapi.jmfinancialmf.com/api/GetCompactSearchFund {}",
+   "POST https://jmmfapi.jmfinancialmf.com/api/GetFundSearch {\"IVsearch\":\"\"}",
+   "POST https://jmmfapi.jmfinancialmf.com/api/GetDownloadNew {\"IICategoryID\":\"0\",\"IISubCategoryID\":\"37\",\"IVsearch\":\"\"}",
+   "POST https://jmmfapi.jmfinancialmf.com/api/GetDownloadDrop {\"IICategoryID\":\"0\"}",
+   "POST https://jmmfapi.jmfinancialmf.com/api/Getmiscellaneous {\"IVSubCategoryName\":\"Scheme Expense Ratio\"}",
+   "POST https://jmmfapi.jmfinancialmf.com/api/GetDownloadNew {\"IICategoryID\":\"2\",\"IISubCategoryID\":\"0\",\"IVsearch\":\"\"}",
+   "POST https://jmmfapi.jmfinancialmf.com/api/GetDownloadDrop {\"IICategoryID\":\"2\"}"
+  ],
+  "text": "Skip to main content A- A A+ Services Service Request Form Account Statement Capital Gain Statement Application Form Factsheet Nominee Registration Contact Details Updation OTM/eNACH Registration FATCA Registration Link Your Aadhar with PAN FAQ'sReach Us Investor Partner Products Insights Downloads Reach Us About Us KYC Status Login Downloads Select category Select Category Select sub category Select Sub Category Downloads FY Financial Year All Year Please Wait... About Us JM Financial AMC Corporate Presentation Teams Trustee Board The AMC Board Sponsor Auditors of the Fund Custodian Registrar Alternative Investment Funds Registration Details Downloads Factsheet Product Literature Scheme Rel"
+ },
+ "mahindra": {
+  "url": "https://www.mahindramanulife.com/downloads",
+  "status": 200,
+  "title": "Downloads | Mahindra Manulife Mutual Fund",
+  "n_links": 87,
+  "file_links": [
+   [
+    "Samvaad",
+    "https://www.mahindramanulife.com/assets/samvaad_jan_2026-BMIHzpO9.pdf"
+   ],
+   [
+    "Whistle Blower Policy",
+    "https://www.mahindramanulife.com/assets/whistle_blower_policy-DEtXqXP8.pdf"
+   ],
+   [
+    "Whistle Blower Policy",
+    "https://www.mahindramanulife.com/assets/whistle_blower_policy-DEtXqXP8.pdf"
+   ],
+   [
+    "Samvaad",
+    "https://www.mahindramanulife.com/assets/samvaad_jan_2026-BMIHzpO9.pdf"
+   ]
+  ],
+  "portfolio_links": [],
+  "selects": [],
+  "comboboxes": [
+   "Search funds, tools, calculators",
+   "Search"
+  ],
+  "buttons": [
+   "OUR SCHEMES",
+   "DOWNLOADS",
+   "Our Schemes",
+   "Downloads",
+   "Scheme Performance",
+   "Downloads",
+   "ARN Embedded Scheme",
+   "Our Schemes",
+   "Equity",
+   "Equity",
+   "Scheme Performance",
+   "Downloads",
+   "ARN Embedded Scheme"
+  ],
+  "xhr": [
+   "POST https://investorapi.mahindramanulife.com/api/v1/web/fetch-all-funds {\"payload\":\"JHJIAKWRwwiQ0PPRmUVdzFYnc7rwM5Wuae3JWdBZYcM=\"}",
+   "GET https://investorapi.mahindramanulife.com/api/v1/web/preLogin/footer-links ",
+   "POST https://investorapi.mahindramanulife.com/api/v1/web/fetch-all-funds {\"payload\":\"KlZe/zsrkzPj0gyI4aXPrENnff6EV6rl1eO2QzRr/Zc=\"}"
+  ],
+  "text": "Skip to main content Skip to navigation Skip to footer 022 6632 7900 / 1800 419 6244 MON TO FRI : (9:00 AM TO 6:00 PM) MSIF DISTRIBUTORCORNER HOME OUR SCHEMES LOGIN / REGISTER ABOUT US SYSTEMATIC CORNER NAV & IDCW INVESTOR AWARENESS KYC CORNER DOWNLOADS MF CENTRAL MITRA CONTACT US HOME / DOWNLOADS Downloads Company About Us Key People Sponsor Trustees Our Schemes All Featured Equity Hybrid Debt FOF Fund Information Nav & IDCW Digital Factsheet Digital One Pager Fund Factsheet Scheme Performance Total Expense Ratio Help & Contact Request A Callback Contact Us KYC Modification Investor Awareness Investor Charter Unclaimed IDCW / Redemption Policies & Legal Sitemap Data Privacy Policy Disclaime"
+ },
+ "jioblackrock": {
+  "url": "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure",
+  "status": 200,
+  "title": "JioBlackRock Mutual Fund",
+  "n_links": 31,
+  "file_links": [],
+  "portfolio_links": [
+   [
+    "Skip to main content",
+    "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure#main-content"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [
+   "",
+   ""
+  ],
+  "buttons": [
+   "Statutory Disclosure",
+   "Disclosure"
+  ],
+  "xhr": [
+   "POST https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure []",
+   "POST https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure [\"monthly-portfolio-disclosure\",{\"year\":\"FI2026-2027\",\"month\":\"November\",\"date\":\"$undefined\"},\"MF\"]",
+   "POST https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure [\"status\"]",
+   "POST https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure [\"statusSif\"]",
+   "POST https://service.jioblackrockamc.com/v1/jiobr/api/auth/generateInvestorSession {\"jwtToken\":null,\"env\":null,\"resendOtp\":false,\"mobile\":\"\",\"loginType\":\"WEB\",\"email\":null}"
+  ],
+  "text": "Investor Partner Skip to main content Home Explore Funds JioBLK ProFolios Prism SIF GIFT City NFO Log in Start Investing JioBlackRock Home Statutory Disclosure Monthly Portfolio Disclosure Monthly Portfolio Disclosure View by fiscal year 2026-2027 View by month November No documents found. Try a different search or category. We\u2019re invested in you. Company About Us Board and Trustees Learn Disclosure NAV TER Support FAQ Investor Services SEBI Smart ODR Contact Us Download the app Connect with us JioBlackRock refers to Jio BlackRock Mutual Fund. Jio Finance/Jio Financial Services/Jio refers to Jio Financial Services Limited. BlackRock refers to BlackRock Financial Management Inc. Jio BlackRock"
+ },
+ "nippon": {
+  "url": "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures",
+  "status": 200,
+  "title": "MF Factsheets | Fundamentals & Monthly Portfolios - Nippon India Mutual Fund",
+  "n_links": 974,
+  "file_links": [
+   [
+    "Calculation Methodology",
+    "https://mf.nipponindiaim.com/InvestorServices/Documents/Calculation_Methodology_Formulae_Terminology.pdf"
+   ],
+   [
+    "Statement of Additional Information",
+    "https://mf.nipponindiaim.com/InvestorServices/StatementOfAdditionalInfo/SAI.pdf"
+   ],
+   [
+    "Disclosure On Soft Dollar Agreements",
+    "https://mf.nipponindiaim.com/InvestorServices/DisclosureonSoftDollarArrangements/Disclosures-Soft-Dollar-Arrangements.pdf"
+   ],
+   [
+    "Policy on intraday borrowing facility",
+    "https://mf.nipponindiaim.com/InvestorServices/Disclosures/Policy%20on%20Intraday%20Borrowing.pdf"
+   ],
+   [
+    "D\u200bownload",
+    "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/RiskParameter-Oct-2026.xls"
+   ],
+   [
+    "D\u200bownload",
+    "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-FORTNIGHTLY-PORTFOLIO-15-Nov-26.xls"
+   ],
+   [
+    "D\u200bownload",
+    "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-FORTNIGHTLY-PORTFOLIO-31-Oct-26.xls"
+   ],
+   [
+    "D\u200bownload",
+    "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-FORTNIGHTLY-PORTFOLIO-15-Oct-26.xls"
+   ],
+   [
+    "Download",
+    "https://mf.nipponindiaim.com/InvestorServices/FactSheetsDocuments/Nippon-FS-November-2026.pdf"
+   ],
+   [
+    "Download",
+    "https://mf.nipponindiaim.com/InvestorServices/FactSheetsDocuments/Nippon-FS-October-2026.pdf"
+   ],
+   [
+    "D\u200bownload",
+    "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/Risk-Parameter-Sep-2026.xls"
+   ],
+   [
+    "D\u200bownload",
+    "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-MONTHLY-PORTFOLIO-31-Oct-26.xls"
+   ],
+   [
+    "D\u200bownload",
+    "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-MONTHLY-PORTFOLIO-30-Sep-26.xls"
+   ],
+   [
+    "D\u200bownload",
+    "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-FORTNIGHTLY-PORTFOLIO-30-Sep-26.xls"
+   ],
+   [
+    "Download",
+    "https://mf.nipponindiaim.com/InvestorServices/FactSheetsDocuments/Nippon-FS-September-2026.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Sign In",
+    "https://mf.nipponindiaim.com/InvestorServices/_layouts/15/Authenticate.aspx?Source=%2Finvestor%2Dservice%2Fdownloads%2Ffactsheet%2Dportfolio%2Dand%2Dother%2Ddisclosures"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "Factsheet Portfolio and Other Disclosures",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures"
+   ],
+   [
+    "Portfolio Overlap",
+    "https://mf.nipponindiaim.com/investor-service/downloads/portfolio-overlap"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ],
+   [
+    "",
+    "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures#cd-primary-nav"
+   ]
+  ],
+  "selects": [
+   {
+    "id": "ddlLanguage",
+    "name": "contactedBy",
+    "opts": [
+     "English",
+     "Hindi",
+     "Tamil",
+     "Telugu",
+     "Bengali",
+     "Marathi"
+    ]
+   },
+   {
+    "id": "FundamentalMonth",
+    "name": "",
+    "opts": [
+     "Month & Year",
+     "Nov-2026",
+     "Oct-2026",
+     "Sep-2026",
+     "Aug-2026",
+     "Jul-2026",
+     "Jun-2026",
+     "May-2026",
+     "Apr-2026",
+     "Mar-2026",
+     "Feb-2026",
+     "Jan-2026",
+     "Dec-2025",
+     "Nov-2025",
+     "Oct-2025"
+    ]
+   },
+   {
+    "id": "portfolioType",
+    "name": "",
+    "opts": [
+     "Type of Portfolio",
+     "Monthly",
+     "Fortnightly (Debt)"
+    ]
+   },
+   {
+    "id": "portfolioMonth",
+    "name": "",
+    "opts": [
+     "Month & Year"
+    ]
+   }
+  ],
+  "comboboxes": [
+   ""
+  ],
+  "buttons": [
+   "Equity Funds",
+   "Downloads",
+   "Downloads",
+   "Factsheet Portfolio and Other Disclosures",
+   "Scheme Information Document",
+   "Scheme Summary Document",
+   "Disclosure requirement for AMC pursuant to SEBI Ci",
+   "Distributor Disclosures",
+   "Portfolio Overlap",
+   "Investor charter and Disclosure of complaints",
+   "Disclosures",
+   "Disclosures",
+   "Disclosure On Soft Dollar Agreements",
+   "Quarterly disclosure in terms of AMFI Mem. Cor. 35",
+   "DOWNLOADS",
+   "FACTSHEET PORTFOLIO AND OTHER DISCLOSURES",
+   "Download",
+   "Download",
+   "Download",
+   "Download",
+   "Download",
+   "Download",
+   "Download",
+   "Download",
+   "Download",
+   "Download",
+   "Download",
+   "Download",
+   "Download",
+   "Download"
+  ],
+  "xhr": [
+   "GET https://mf.nipponindiaim.com/_layouts/15/1033/styles/Themable/corev15.css?rev=UP2nlZLed9gOy%2BMP38oz0A%3D%3DTAG0 ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/NewWebsiteCSS/bootstrap.min.css ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/NewWebsiteCSS/MenuStyle.min.css?v=3.0 ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/NewWebsiteCSS/font-awesome.css ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/NewWebsiteCSS/RMFAnimate.css ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/CSS/owl.carousel.css ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/CSS/owl.theme.min.css ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/CSS/owl.transitions.min.css ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/CSS/Old_reset.css?v=1 ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/CSS/jquery.jscrollpane.css ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/NewWebsiteCSS/MainStyles.css?v=7 ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/NewWebsiteCSS/newcustomv1.css?v=1 ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/NewWebsiteCSS/Media-Styles.css?v=1.3 ",
+   "GET https://mf.nipponindiaim.com/Style%20Library/Reliance.MF.Resources/NewWebsiteCSS/cake-style.css?v=2 ",
+   "GET https://mf.nipponindiaim.com/InvestorServices/_api/SP.Web.GetContextWebThemeData?lcid=1033 ",
+   "POST https://mf.nipponindiaim.com/cdn-cgi/challenge-platform/h/b/jsd/oneshot/f8df4d4a0cd6/0.48521977744729716:1795599631:m2gN5UN0HL08mKrweb6WP4OSMPYvc75EmoldlBDQ9DA/a5fffdb2cd17f273 X7iE-7ughynh$rKYmFL1a2FP7R$R-o8JnnwFn1$WxvpsE9ryIrafY8CrtNifPSmYxsmpEarmtCfq6WSPZ29OCFg-GSRr9dbp4g9fSjcQdaVO$T+ppsZDRg7vkqgP9FqC4T0yNtSlC-$nYK0eluXeIf"
+  ],
+  "text": "Individual Investor From Monday to Saturday between 8 am to 9 pm 1860 266 0111 022 69259696 (Call Charges Applicable) Media Home Our Products Knowledge Center Investor Service Passives MITRA Login Quick Invest Register HOMEINVESTOR SERVICEDOWNLOADSFACTSHEET PORTFOLIO AND OTHER DISCLOSURES New to Mutual Fund Factsheets? Watch this 5-minute guide to understand key factsheet parameters such as AUM, portfolio allocation, riskometer, performance data, and fund characteristics before reviewing scheme factsheets. \ud83d\udcd8 Investor Education Video (5 mins 30 secs) \u25b6 Watch Guide 5:30 Learn how to interpret a mutual fund factsheet and understand the key metrics presented before making investment decisions. F"
+ },
+ "pgim": {
+  "url": "https://www.pgimindia.com/mutual-funds/disclosures/Portfolios/Monthly-Portfolio",
+  "status": 200,
+  "title": "PGIM India Mutual Fund: Invest in Mutual Funds Online",
+  "n_links": 48,
+  "file_links": [
+   [
+    "AMFI Master Circular for Distributors",
+    "https://www.amfiindia.com/uploads/AMFI_Master_Cicular_for_MF_Ds_3c7f5ee44f.pdf"
+   ],
+   [
+    "AMFI Ready Reckoner",
+    "https://www.pgimindia.com/mutual-funds/assets/pdf/Readyrecknoner.pdf"
+   ],
+   [
+    "AMFI-Revised Commission Payout Framework & FAQs",
+    "https://www.pgimindia.com/mutual-funds/assets/pdf/AMFI-RevisedCommissionPayoutFramework&FAQs.pdf"
+   ],
+   [
+    "Guide to upload GST Invoice",
+    "https://www.pgimindia.com/mutual-funds/assets/pdf/Guide%20to%20GST%20Invoice%20upload%20V3.pdf"
+   ]
+  ],
+  "portfolio_links": [],
+  "selects": [],
+  "comboboxes": [
+   ""
+  ],
+  "buttons": [
+   "Daily Portfolio",
+   "Fortnightly portfolio",
+   "Monthly Portfolio",
+   "Portfolio Overlap",
+   "Equity",
+   "Prior to June 2021",
+   "Equity Funds",
+   "Disclosures"
+  ],
+  "xhr": [
+   "GET https://www.pgimindia.com/mutual-funds/assets/images/icons/other_error.png ",
+   "GET https://www.pgimindia.com/api/v1/brochure/get/ticker ",
+   "GET https://www.pgimindia.com/api/v1/brochure/get/file ",
+   "GET https://www.pgimindia.com/api/v1/brochure/disclosure/section ",
+   "POST https://www.pgimindia.com/api/v1/insights/section/details {\"portal\":\"BROCHURE\",\"insightsType\":\"ALL\",\"source\":\"W\",\"branchCode\":null}",
+   "POST https://www.pgimindia.com/api/v1/brochure/published/disclosure {\"headerId\":2,\"sectionId\":\"SECTION_747960037\",\"source\":\"W\",\"branchCode\":null}"
+  ],
+  "text": "Skip to main content OUR FUNDS RESOURCES INSIGHTS OUR BUSINESS MONEY & ME MONEYAVATAR RETIREMANTRA ABOUT US INVESTOR PARTNER QUICK INVEST Home > Disclosures > Portfolios PORTFOLIOS Back Daily Portfolio Fortnightly portfolio Monthly Portfolio Daily Information Ratio (IR) Portfolio Overlap Equity Debt Fund of Funds Prior to June 2021 2026 October PGIM INDIA SMALL CAP FUND Oct 2026 PGIM INDIA RETIREMENT FUND Oct 2026 PGIM INDIA MULTI CAP FUND Oct 2026 PGIM INDIA MULTI ASSET ALLOCATION FUND Oct 2026 PGIM INDIA MIDCAP FUND Oct 2026 PGIM INDIA LARGE CAP FUND Oct 2026 PGIM INDIA LARGE AND MIDCAP FUND Oct 2026 PGIM INDIA HEALTHCARE FUND Oct 2026 PGIM INDIA FLEXI CAP FUND Oct 2026 PGIM INDIA EQUITY S"
+ },
+ "quant": {
+  "url": "https://quantmutual.com/statutory-disclosures",
+  "status": 200,
+  "title": "Mutual Funds India - Quant Fund, Quant Investments, Quant AMC",
+  "n_links": 183,
+  "file_links": [
+   [
+    "Ready Reckoner for MFDs",
+    "https://quantmutual.com/Pdf/Ready_Reckoner_for_MFDs_shared_with_AMCs_(10-Feb-25).pdf"
+   ],
+   [
+    "Ready Reckoner for MFDs",
+    "https://quantmutual.com/Pdf/Ready_Reckoner_for_MFDs_shared_with_AMCs_(10-Feb-25).pdf"
+   ],
+   [
+    "Ready Reckoner for MFDs",
+    "https://quantmutual.com/Pdf/Ready_Reckoner_for_MFDs_shared_with_AMCs_(10-Feb-25).pdf"
+   ],
+   [
+    "Ready Reckoner for MFDs",
+    "https://quantmutual.com/Pdf/Ready_Reckoner_for_MFDs_shared_with_AMCs_(10-Feb-25).pdf"
+   ],
+   [
+    "Click here",
+    "https://quantmutual.com/pdf/Unclaimed-amount-claim-form.pdf"
+   ],
+   [
+    "Disclosure of Commission Paid to the Distributor FY 2024-202",
+    "https://quantmutual.com/Admin/disclouser/Disclosure_of_commission_paid_to_Distributor_FY_24-25.xlsx"
+   ],
+   [
+    "Disclosure of Commission Paid to the Distributor FY 2023-202",
+    "https://quantmutual.com/Admin/disclouser/Disclosure_of_Commission_Paid_to_the_Distributor_for_F_Y_2023-2024.xlsx"
+   ],
+   [
+    "Disclosure of Commission Paid to the Distributor FY 2018-201",
+    "https://quantmutual.com/Admin/disclouser/qMF_Data_on_Commission_2018_19.xls"
+   ],
+   [
+    "Disclosure of Commission Paid to the Distributor FY 2017-201",
+    "https://quantmutual.com/Admin/disclouser/QMF_Data_on_Commission_FY_2017-18.xlsx"
+   ],
+   [
+    "Disclosure of Commission Paid to the Distributor FY 2025-202",
+    "https://quantmutual.com/Admin/disclouser/Quant_Disclosure_of_Commission_to_MFD_FY_2025-26.xlsx"
+   ],
+   [
+    "Disclosure of Commission Paid to the Distributor FY 2020-202",
+    "https://quantmutual.com/Admin/disclouser/quantMF_Comission_Disclosure_for_FY_2020-21_final.xlsx"
+   ],
+   [
+    "Disclosure of Commission Paid to the Distributor FY 2019-202",
+    "https://quantmutual.com/Admin/disclouser/quantMF_Commission_Disclosure_2019-20.xlsx"
+   ],
+   [
+    "Disclosure of Commission Paid to the Distributor FY 2021-202",
+    "https://quantmutual.com/Admin/disclouser/quantMF_Disclosure_of_Commission_paid_to_Distributors_for_FY_2021-22_Upload.xlsx"
+   ],
+   [
+    "Disclosure of Commission Paid to the Distributor FY 2022-202",
+    "https://quantmutual.com/Admin/disclouser/quantMF_Disclosure_of_Commission_paid_to_Distributors_for_FY_2022-23_Upload.xlsx"
+   ],
+   [
+    "Debt Scheme Reckoner",
+    "https://quantmutual.com/Admin/disclouser/quant-Debt-Scheme-Reckoner.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Notice of Monthly & Fortnightly Portfolio",
+    "https://quantmutual.com/downloads/Notice-of-Monthly-Fortnightly-Portfolio.aspx"
+   ],
+   [
+    "Notice of Monthly & Fortnightly Portfolio",
+    "https://quantmutual.com/downloads/Notice-of-Monthly-Fortnightly-Portfolio"
+   ],
+   [
+    "Notice of Monthly & Fortnightly Portfolio",
+    "https://quantmutual.com/downloads/Notice-of-Monthly-Fortnightly-Portfolio"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [
+   "Mutual Fund Schemes",
+   "All Schemes",
+   "Equity Schemes",
+   "Debt Schemes",
+   "Hybrid Schemes",
+   "Download",
+   "Scheme Brochure",
+   "NFO Scheme Brochure",
+   "Scheme Performance",
+   "Notice of Monthly & Fortnightly Portfolio",
+   "Annual Report of Schemes",
+   "Downloads",
+   "Scheme Brochure",
+   "NFO Scheme brochure",
+   "Tracking Disclosure",
+   "Disclosure of Commission Paid to the Distributor F",
+   "Disclosure of Commission Paid to the Distributor F",
+   "Disclosure of Commission Paid to the Distributor F",
+   "Disclosure of Commission Paid to the Distributor F",
+   "Disclosure of Commission Paid to the Distributor F",
+   "Disclosure of Commission Paid to the Distributor F",
+   "Disclosure of Commission Paid to the Distributor F",
+   "Disclosure of Commission Paid to the Distributor F",
+   "Disclosure of Commission Paid to the Distributor F",
+   "Debt Scheme Reckoner",
+   "Disclosure of Dividend Distribution",
+   "MF LITE SID disclosures for Equity ETF and Equity ",
+   "SchemeDashboard",
+   "Statutory Disclosures |"
+  ],
+  "xhr": [
+   "POST https://quantmutual.com/statutorydisclosures.aspx/displaydisclouser {id:'2019',cat:'Expense Ratio'}",
+   "POST https://quantmutual.com/statutorydisclosures.aspx/displaydisfundname {id:'2019',cat:'Expense Ratio'}"
+  ],
+  "text": "022-6295-5000 / 022-3105-5000 help.investor@quant.in|help.distributor@quant.in A+ A- Skip to main content TRANSACTION & SERVICE PORTAL About Us Mutual Fund Schemes quant Global Research (qGR) Investor Hub Learn to invest Distributor Hub ETF (A)+ (A) (A)- Home > Total Expense Ratio Statutory Disclosures TOTAL EXPENSE RATIO MONTHLY PORTFOLIO - FUND - WISE COMMISSION PAID TO THE DISTRIBUTOR DEBT SCHEME RECKONER ANNUAL DISCLOSURE OF RISKOMETERS ANNUAL REPORT ANNUAL RETURN CERTIFICATE OF REGISTRATION CSR DISCLOSURE OF DEBT & MONEY MARKET SECURITIES DISCLOSURE OF DIVIDEND DISTRIBUTION DISCLOSURE OF INVESTMENTS IN SECURITIES OF ENTITIES THAT ARE EXCLUDED FROM THE DEFINITION OF ASSOCIATES DISCLOSURE"
+ },
+ "quantum": {
+  "url": "https://www.quantumamc.com/portfolio/combined/-1/1/0/0",
+  "status": 200,
+  "title": "Fund Portfolio Combined Portfolio - Quantum Mutual Fund",
+  "n_links": 154,
+  "file_links": [
+   [
+    "Click Here",
+    "https://www.quantumamc.com/FileCDN/PDF/Lumpsum.pdf"
+   ],
+   [
+    "Click Here",
+    "https://www.quantumamc.com/FileCDN/PDF/SIP.pdf"
+   ],
+   [
+    "Click here",
+    "https://www.quantumamc.com/FileCDN/Downloads/pdfs/2022/PAN-PEKRN-related-intimation.pdf"
+   ],
+   [
+    "October 2026 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/6ff21268-af57-4c89-9a67-476a7db6ff50.xlsx"
+   ],
+   [
+    "September 2026 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/18650bf5-c7b8-47b1-a725-78a86416c1a5.xlsx"
+   ],
+   [
+    "August 2026 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/f616b3fb-f263-439d-81da-d4663a287aed.xlsx"
+   ],
+   [
+    "July 2026 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/d701fe6a-e00f-4291-a9f3-47e40f4946da.xlsx"
+   ],
+   [
+    "June 2026 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/83d3ddb2-d731-4039-9884-8159ee1976ff.xlsx"
+   ],
+   [
+    "May 2026 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/cb50090a-93af-4863-a4cb-18ef81c6b14c.xlsx"
+   ],
+   [
+    "April 2026 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/67126745-1c42-42c8-967f-87bf24b05981.xlsx"
+   ],
+   [
+    "March 2026 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/3ef1f1c6-99f0-4251-97aa-4e6f770bf6f2.xlsx"
+   ],
+   [
+    "February 2026 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/62cd6b26-9cea-480d-8de1-bd331661c6b9.xlsx"
+   ],
+   [
+    "January 2026 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/b6f73754-008a-48df-98cf-7e387bd02e47.xlsx"
+   ],
+   [
+    "December 2025 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/d3cb2692-3209-4fe9-8ee6-078502b2828f.xlsx"
+   ],
+   [
+    "November 2025 - All Funds",
+    "https://www.quantumamc.com/FileCDN/FactSheet/0ea2bc67-bfa9-4672-8acb-4a57ab794212.xlsx"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "SIP Corner New",
+    "https://www.quantumamc.com/portfolio/combined/-1/1/0/0#"
+   ],
+   [
+    "",
+    "https://www.quantumamc.com/portfolio/combined/-1/1/0/0#"
+   ],
+   [
+    "Portfolio",
+    "https://www.quantumamc.com/Download-document#funds-sec"
+   ],
+   [
+    "Customercare@QuantumAMC.com",
+    "https://www.quantumamc.com/portfolio/combined/-1/1/0/Customercare@QuantumAMC.com"
+   ],
+   [
+    "Next \u2192",
+    "https://www.quantumamc.com/portfolio/combined/-1/1/0/0#"
+   ],
+   [
+    "",
+    "https://www.quantumamc.com/portfolio/combined/-1/1/0/0#"
+   ],
+   [
+    "Portfolio",
+    "https://www.quantumamc.com/portfolio/combined/-1/1/0/0"
+   ],
+   [
+    "",
+    "https://www.quantumamc.com/portfolio/combined/-1/1/0/0#"
+   ],
+   [
+    "",
+    "https://www.quantumamc.com/portfolio/combined/-1/1/0/0#"
+   ]
+  ],
+  "selects": [
+   {
+    "id": "ddlProductScheme",
+    "name": "ProductSchemeList",
+    "opts": [
+     "Select Scheme",
+     "All Funds",
+     "Quantum Diversified Equity All Cap Active FOF",
+     "Quantum Dynamic Term Fund",
+     "Quantum ELSS Tax Saver Fund",
+     "Quantum ESG Best In Class Strategy Fund",
+     "Quantum Ethical Fund",
+     "Quantum Flexi Cap Fund",
+     "Quantum Gold ETF",
+     "Quantum Gold ETF FOF",
+     "Quantum Liquid Fund",
+     "Quantum Multi Asset Active FOF",
+     "Quantum Multi Asset Allocation Fund",
+     "Quantum Nifty 50 ETF",
+     "Quantum Nifty 50 ETF FOF"
+    ]
+   },
+   {
+    "id": "ddlYear",
+    "name": "YearList",
+    "opts": [
+     "Select Year",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013"
+    ]
+   },
+   {
+    "id": "ddlMonth",
+    "name": "MonthList",
+    "opts": [
+     "Select Month",
+     "January",
+     "February",
+     "March",
+     "April",
+     "May",
+     "June",
+     "July",
+     "August",
+     "September",
+     "October",
+     "November",
+     "December"
+    ]
+   },
+   {
+    "id": "ddlPageList",
+    "name": "ddlPageList",
+    "opts": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ]
+   },
+   {
+    "id": "Scheme-Name",
+    "name": "Scheme",
+    "opts": []
+   },
+   {
+    "id": "Scheme-Plan",
+    "name": "SchemePlan",
+    "opts": []
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Quantum Diversified Equity All Cap Active FOF",
+   "Multi Scheme SIP",
+   "Quantum Diversified Equity All Cap Active FOF",
+   "Multi Scheme SIP",
+   "Scheme Information Document",
+   "Portfolio",
+   "October 2026 - All Funds",
+   "September 2026 - All Funds",
+   "August 2026 - All Funds",
+   "July 2026 - All Funds",
+   "June 2026 - All Funds",
+   "May 2026 - All Funds",
+   "April 2026 - All Funds",
+   "March 2026 - All Funds",
+   "February 2026 - All Funds",
+   "January 2026 - All Funds",
+   "December 2025 - All Funds",
+   "November 2025 - All Funds",
+   "October 2025 - All Funds",
+   "September 2025 - All Funds",
+   "August 2025 - All Funds",
+   "July 2025 - All Funds",
+   "June 2025 - All Funds",
+   "May 2025 - All Funds",
+   "April 2025 - All Funds",
+   "March 2025 - All Funds",
+   "Portfolio",
+   "Quantum Diversified Equity All Cap Active FOF"
+  ],
+  "xhr": [
+   "GET https://www.quantumamc.com/common/GetLeadCaptcha "
+  ],
+  "text": "Skip Content Why Quantum Investment Solutions Partner Corner Learning Lab New SIP Corner Invest Overview of QuantumAMC Portfolio Disclosure : The latest Portfolios (Monthly & Fortnightly) for all Schemes of Quantum Asset Management Company Private Limited is available on the Quantum Mutual Fund website www.QuantumAMC.com and the Association of Mutual Funds in India (AMFI) website www.amfiindia.com. Unitholders may also submit a request for electronic or physical copy of the portfolio statements through the following modes : \u2022 Telephone: 1800-22-3863 / 1800-209-3863 \u2022 Email: Customercare@QuantumAMC.com \u2022 Written Request: : Submit a letter at any of the official point of acceptance. Mutual Fun"
+ },
+ "tata": {
+  "url": "https://www.tatamutualfund.com/schemes-related",
+  "status": 200,
+  "title": "Scheme Factsheet Search - Tata Mutual Fund",
+  "n_links": 218,
+  "file_links": [
+   [
+    "Tata Aggressive Hybrid Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20Aggressive%20Hybrid%20Fund_1.pdf"
+   ],
+   [
+    "Tata Arbitrage Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20Arbitrage%20Fund_1.pdf"
+   ],
+   [
+    "Tata Balanced Advantage Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20Balanced%20Advantage%20Fund_1.pdf"
+   ],
+   [
+    "Tata Banking & Financial Services Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20Banking%20%26%20Financial%20Services%20Fund_0.pdf"
+   ],
+   [
+    "Tata BSE Multicap Consumption 50:30:20 Index Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20BSE%20Multicap%20Consumption%20503020%20Index%20Fund_1.pdf"
+   ],
+   [
+    "Tata BSE Quality Index Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20BSE%20Quality%20Index%20Fund_1.pdf"
+   ],
+   [
+    "Tata BSE Select Business Groups Index Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20BSE%20Select%20Business%20Groups%20Index%20Fund_1.pdf"
+   ],
+   [
+    "Tata BSE Sensex Index Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20BSE%20Sensex%20Index%20Fund_1.pdf"
+   ],
+   [
+    "Tata Business Cycle Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20Business%20Cycle%20Fund_1.pdf"
+   ],
+   [
+    "Tata Children's Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20Childrens%20Fund_0.pdf"
+   ],
+   [
+    "Tata Corporate Bond Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20Corporate%20Bond%20Fund_1.pdf"
+   ],
+   [
+    "Tata CRISIL-IBX Financial Services 3-6 Months Debt Index Fun",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20CRISIL-IBX%20Financial%20Services%203-6%20Months%20Debt%20Index%20Fund_0.pdf"
+   ],
+   [
+    "Tata Digital India Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20Digital%20India%20Fund_1.pdf"
+   ],
+   [
+    "Tata Dividend Yield Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20Dividend%20Yield%20Fund_1.pdf"
+   ],
+   [
+    "Tata ELSS Tax Saver Fund",
+    "https://www.tatamutualfund.com/system/files/2026-11/Tata%20ELSS%20-%20Tax%20Saver%20Fund_0.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Portfolio",
+    "https://www.tatamutualfund.com/schemes-related/portfolio"
+   ],
+   [
+    "Press Release to create a segregated portfolio in 3 schemes",
+    "https://www.tatamutualfund.com/system/files/2023-06/dhfl_update_press_release_07062019.pdf"
+   ],
+   [
+    "Portfolios",
+    "https://www.tatamutualfund.com/schemes-related/portfolio"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [
+   "Scheme Factsheet"
+  ],
+  "buttons": [
+   "Scheme Factsheet",
+   "Scheme Summary",
+   "Portfolio",
+   "ISIN All Schemes",
+   "Other Disclosures",
+   "Press Release to create a segregated portfolio in ",
+   "Geography-wise AUM as on 30/09/2026",
+   "Disclosure of Compensation mandatorily invested in",
+   "Forms & Downloads",
+   "Portfolios",
+   "Equity",
+   "Statutory Disclosures"
+  ],
+  "xhr": [
+   "GET https://www.tatamutualfund.com/?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/distributor-corner?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/schemes-related/scheme-summary?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/schemes-related/portfolio?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/schemes-related/sip-one-page?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/schemes-related/leaflet?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/system/files/2026-11/Tata%20Aggressive%20Hybrid%20Fund_1.pdf?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/system/files/2026-11/Tata%20Arbitrage%20Fund_1.pdf?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/system/files/2026-11/Tata%20Balanced%20Advantage%20Fund_1.pdf?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/system/files/2026-11/Tata%20Banking%20%26%20Financial%20Services%20Fund_0.pdf?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/system/files/2026-11/Tata%20BSE%20Multicap%20Consumption%20503020%20Index%20Fund_1.pdf?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/system/files/2026-11/Tata%20BSE%20Quality%20Index%20Fund_1.pdf?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/system/files/2026-11/Tata%20BSE%20Select%20Business%20Groups%20Index%20Fund_1.pdf?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/system/files/2026-11/Tata%20BSE%20Sensex%20Index%20Fund_1.pdf?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/system/files/2026-11/Tata%20Business%20Cycle%20Fund_1.pdf?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/invest/explore?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/mutual-funds/equity-funds?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/mutual-funds/debt-funds?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/mutual-funds/hybrid-funds?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/mutual-funds/index-funds?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/mutual-funds/etf-exchange-traded-funds?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/mutual-funds/liquid-funds?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/mutual-funds/overnight-funds?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/mutual-funds/investment-solutions-funds?_rsc=95m2o ",
+   "GET https://www.tatamutualfund.com/mutual-funds/tax-savings-mutual-funds?_rsc=95m2o "
+  ],
+  "text": "Skip to main content Invest Index Funds Learn Tools and Services Connect POPULAR RESULTS Tata Aggressive Hybrid Fund Tata Large & Mid Cap Fund Tata Ethical Fund Tata Infrastructure Fund RECENT SEARCH You have no recent searches. Partner Login Home>Schemes Related Schemes Related Scheme Factsheet Scheme Summary Portfolio SIP 1-Pager Leaflet Scheme Factsheet How to read factsheet ? (opens video) SCHEMES Tata Aggressive Hybrid Fund Tata Arbitrage Fund Tata Balanced Advantage Fund Tata Banking & Financial Services Fund Tata BSE Multicap Consumption 50:30:20 Index Fund Tata BSE Quality Index Fund Tata BSE Select Business Groups Index Fund Tata BSE Sensex Index Fund Tata Business Cycle Fund Tata C"
+ },
+ "sundaram": {
+  "url": "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios",
+  "status": 200,
+  "title": "Sundaram Mutual Fund - Mutual Fund India, Mutual Funds Investment Online",
+  "n_links": 240,
+  "file_links": [
+   [
+    "NPCI Bank List for OTM",
+    "https://www.sundarammutual.com/pdf2/2024/LIVE_BANK_LIST_UPDATED_Aug_2024.xlsx"
+   ],
+   [
+    "NPCI Bank List for OTM",
+    "https://www.sundarammutual.com/pdf2/2024/LIVE_BANK_LIST_UPDATED_Aug_2024.xlsx"
+   ],
+   [
+    "NPCI Bank List for OTM",
+    "https://www.sundarammutual.com/pdf2/2024/LIVE_BANK_LIST_UPDATED_Aug_2024.xlsx"
+   ],
+   [
+    "NPCI Bank List for OTM",
+    "https://www.sundarammutual.com/pdf2/2024/LIVE_BANK_LIST_UPDATED_Aug_2024.xlsx"
+   ],
+   [
+    "Investor Charter",
+    "https://www.sundarammutual.com/pdf2/2026/Investor_Charter_V1.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "About Us",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Products",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Funds by Type",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Funds by Category",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "For Investors",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "For Distributors",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Tools & Resources",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Investor",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Distributor",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Calculators",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Others",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Equity Funds",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Thematic Funds",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Passive Funds",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ],
+   [
+    "Hybrid Funds",
+    "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios#"
+   ]
+  ],
+  "selects": [
+   {
+    "id": "Cbx_Category",
+    "name": "",
+    "opts": [
+     "Select category",
+     "Monthly Portfolio",
+     "Fortnightly Portfoilo",
+     "Ad Hoc Portfolios"
+    ]
+   },
+   {
+    "id": "SL_State",
+    "name": "",
+    "opts": [
+     "",
+     "Andaman & Nicobar",
+     "Andhra Pradesh",
+     "Arunachal Pradesh",
+     "Assam",
+     "Bihar",
+     "Chandigarh",
+     "Chhattisgarh",
+     "Dadra & Nagar Haveli and Daman & Diu",
+     "Delhi",
+     "Goa",
+     "Gujarat",
+     "Haryana",
+     "Himachal Pradesh",
+     "Jammu & Kashmir"
+    ]
+   },
+   {
+    "id": "SL_City",
+    "name": "",
+    "opts": [
+     ""
+    ]
+   },
+   {
+    "id": "SL_Comments",
+    "name": "",
+    "opts": [
+     "",
+     "I would like to know more, please call",
+     "I am interested in receiving more details about this product",
+     "Others"
+    ]
+   },
+   {
+    "id": "SL_DistRequestType",
+    "name": "",
+    "opts": [
+     "Scheme Information"
+    ]
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Equity Savings Fund",
+   "All Schemes",
+   "Equity Funds",
+   "Equity Savings Fund",
+   "All Schemes",
+   "Equity Funds",
+   "Forms & Downloads",
+   "Equity Funds",
+   "Equity Funds",
+   "Sundaram Equity Savings Fund",
+   "Disclosure",
+   "Portfolio Report"
+  ],
+  "xhr": [
+   "GET https://www.sundarammutual.com/Upload/JSON/State.json?_=1795602776188 "
+  ],
+  "text": "Home Blog Contact Us Specialized Investment Funds Distributor Login Investor Login A+ A A- About Us Products For Investors For Distributors Tools & Resources Request Callback Locate Us WhatsApp Download App Goal Planning Home Disclosure Portfolio Report Portfolio Report Select category Monthly Portfolio Fortnightly Portfoilo Ad Hoc Portfolios Category View STATUTORY DISCLOSURES Disclosures Legal Trustees SEBI Categorization Voting Policy Valuation Policy Acquisition of Principal Mutual Fund Investor Charter Principal Mutual Fund Archive Scheme Summary Document QUICK LINKS Sundaram Finance Ltd Sundaram AMC - GIFT city Sundaram Alternate Assets Ltd. Sundaram Asset Management Singapore Pte. Ltd"
+ },
+ "icici": {
+  "url": "https://www.icicipruamc.com/news-and-media/downloads?currentTabFilter=Disclosures&&subCatTabFilter=MonthlyPortfolioDisclosures",
+  "status": 200,
+  "title": "",
+  "n_links": 3,
+  "file_links": [],
+  "portfolio_links": [
+   [
+    "Skip to main content",
+    "https://www.icicipruamc.com/media-center/downloads?currentTabFilter=Disclosures&&subCatTabFilter=MonthlyPortfolioDisclosures#main-content"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [],
+  "xhr": [
+   "POST https://apimf.icicipruamc.com/otel {\"resourceSpans\":[{\"resource\":{\"attributes\":[{\"key\":\"service.name\",\"value\":{\"stringValue\":\"frontend-react\"}},{\"key\":\"telemetry.sdk.language\",\"value\":{",
+   "GET https://apimf.icicipruamc.com/fs/v1/funds/transaction ",
+   "GET https://apimf.icicipruamc.com/promotional-banner?userType=Investor ",
+   "GET https://apimf.icicipruamc.com/risko-meter ",
+   "GET https://apimf.icicipruamc.com/header ",
+   "GET https://apimf.icicipruamc.com/footer ",
+   "GET https://apimf.icicipruamc.com/customer-care ",
+   "GET https://apimf.icicipruamc.com/metatags ",
+   "POST https://apimf.icicipruamc.com/ts/v1/transaction/cart-last-transaction {}",
+   "GET https://apimf.icicipruamc.com/nms/v1/downloads/categories?userType=Investor ",
+   "POST https://apimf.icicipruamc.com/otel {\"resourceSpans\":[{\"resource\":{\"attributes\":[{\"key\":\"service.name\",\"value\":{\"stringValue\":\"cms API\"}},{\"key\":\"telemetry.sdk.language\",\"value\":{\"string",
+   "POST https://apimf.icicipruamc.com/auth/v1/pre-login {\"browserId\":\"16a13521-cf7b-4219-9d60-0739cf33b293\",\"rsaKey\":\"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkaJ0S8xiAMwhsDm0DSJintL+ja++4y4PEmWqURZo86EX",
+   "GET https://apimf.icicipruamc.com/master/v1/country/city?iso3code=IND ",
+   "GET https://apimf.icicipruamc.com/fls/v1/config/fatca-details ",
+   "GET https://apimf.icicipruamc.com/ms/v1/banks/account-types ",
+   "GET https://apimf.icicipruamc.com/ms/v1/banks ",
+   "GET https://apimf.icicipruamc.com/master/v1/country ",
+   "GET https://apimf.icicipruamc.com/master/v1/states ",
+   "GET https://apimf.icicipruamc.com/term-condition?userType=Investor ",
+   "GET https://apimf.icicipruamc.com/privacy-policy?userType=Investor ",
+   "GET https://apimf.icicipruamc.com/privacy-policy?userType=Investor&type=CSR ",
+   "GET https://apimf.icicipruamc.com/fls/v1/folio/family-declaration ",
+   "GET https://apimf.icicipruamc.com/banner?userType=Investor ",
+   "GET https://apimf.icicipruamc.com/master/v1/fatca/country ",
+   "GET https://apimf.icicipruamc.com/master/v1/fatca/tin-type "
+  ],
+  "text": "Loading... Skip to main content INVESTOR SIGN IN MEDIA CENTER DOWNLOADS BACK Downloads \u200b SEARCH Loading... Knowledge Centre Access our Monthly Market reports, Factsheets and a wealth of other documents here EXPLORE"
+ },
+ "trust": {
+  "url": "https://www.trustmf.com/disclosures?activeTab=portfolio-disclosures",
+  "status": 200,
+  "title": "Disclosures | Trust Mutual Fund India - Investment Info | Trust Mutual Fund",
+  "n_links": 55,
+  "file_links": [
+   [
+    "Offline",
+    "https://www.trustmf.com/content/2024/03/Distributor-Empanelment-Form-REV.pdf"
+   ],
+   [
+    "Disclaimer",
+    "https://www.trustmf.com/content/2024/03/Disclaimers_Social-Media-Post.pdf"
+   ],
+   [
+    "Privacy Policy",
+    "https://www.trustmf.com/content/2024/01/TRUSTMF_Privacy-Policy_docx_March-2024.pdf"
+   ],
+   [
+    "Code of Conduct for Intermediaries of Mutual Funds",
+    "https://www.trustmf.com/content/2024/03/RevisedCodeofConductforMutualFundDistributors-April2022-1.pdf"
+   ],
+   [
+    "Investor Charter for Mutual Funds",
+    "https://www.trustmf.com/Content/2026/8/Investor%20Cha_20260818141811.pdf"
+   ],
+   [
+    "SIP Cancellation - Offline",
+    "https://www.trustmf.com/content/2024/01/TRUSTMF-SIP-Cancellation-Form.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Skip to main content",
+    "https://www.trustmf.com/disclosures?activeTab=portfolio-disclosures#main-content"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [
+   "Downloads",
+   "Downloads",
+   "Portfolio Disclosures",
+   "Scheme Dashboard",
+   "Non-Business Day Disclosure",
+   "Other Disclosures",
+   "Scheme Summary Documents",
+   "Top 10 Portfolio Holdings of the Schemes",
+   "Details of Scheme Differentiation",
+   "Disclosures for Small Cap & Mid Cap Equity Scheme",
+   "Daily Scheme Performance and Information Ratio",
+   "Disclosure of Distributor Commission",
+   "Disclosure of Empanelment Details of Mutual Fund D",
+   "Portfolio Overlap Disclosure",
+   "Fortnightly Disclosure",
+   "Monthly Disclosure",
+   "Quarterly Disclosure",
+   "Half-Yearly Disclosure",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as ",
+   "Download: TRUSTMF Fortnightly Portfolio Report as "
+  ],
+  "xhr": [
+   "GET https://www.trustmf.com/config.json ",
+   "POST https://www.trustmf.com/api/api/Trust/GetData {\"systemQueryFileName\":\"nfoweb.xml\",\"tagName\":\"GetAllNFOWeb\",\"searchField\":\"\",\"searchValue\":\"\",\"sortField\":\"\",\"sortDirection\":\"\"}",
+   "POST https://www.trustmf.com/api/api/Trust/GetData {\"systemQueryFileName\":\"disclosuresweb.xml\",\"tagName\":\"GetAllDisclosureTypesWeb\",\"searchField\":\"\",\"searchValue\":\"\",\"sortField\":\"customorder\",\"sortDire",
+   "POST https://www.trustmf.com/api/api/Trust/GetData {\"systemQueryFileName\":\"footersocial.xml\",\"tagName\":\"GetFooterSocialWeb\",\"searchField\":\"\",\"searchValue\":\"\",\"sortField\":\"1\",\"sortDirection\":\"ASC\"}",
+   "POST https://www.trustmf.com/api/api/Trust/GetData {\"systemQueryFileName\":\"seoweb.xml\",\"tagName\":\"GetAllSEO\",\"searchField\":\"\",\"searchValue\":\"\",\"sortField\":\"1\",\"sortDirection\":\"ASC\"}",
+   "POST https://www.trustmf.com/api/api/Trust/GetData {\"systemQueryFileName\":\"disclosuresweb.xml\",\"tagName\":\"GetDisclosureByType\",\"searchField\":\"\",\"searchValue\":\"\",\"sortField\":\"uploaddate\",\"sortDirection\""
+  ],
+  "text": "Skip to main content Text size: A-- A- A A+ A++ Theme: \u2600 TRUSTMF Balanced Advantage Fund NFO starts in Days 5 Hours 13 Minutes 26 Seconds 54 Know More Invest Now Menu Our Philosophy Why TRUST Us? Our Products Downloads Contact Us Update KYC Our Philosophy Why TRUST Us? Our Products Downloads Contact Us Update KYC Distributor Corner Investor Login Disclosures Portfolio Disclosures Assets Under Management (AUM) Scheme Dashboard List of Group Companies Non-Business Day Disclosure Debt and Money Market Transaction Reports Other Disclosures Financials Data on Investor Complaints Scheme Summary Documents Total Expense Ratio Unclaimed Redemption/ Dividend Amount & List of Schemes Distributors Train"
+ },
+ "whiteoak": {
+  "url": "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios",
+  "status": 200,
+  "title": "Mutual Fund Scheme Portfolios | WhiteOak Capital",
+  "n_links": 83,
+  "file_links": [
+   [
+    "Market Perspective",
+    "https://content.whiteoakamc.com/Market_Perspective_November_2026_f79f6765c5.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Skip to main content",
+    "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios#main-content"
+   ],
+   [
+    "Investor",
+    "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios"
+   ],
+   [
+    "Distributor",
+    "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios"
+   ],
+   [
+    "Investor",
+    "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios"
+   ],
+   [
+    "Distributor",
+    "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios"
+   ],
+   [
+    "Scheme Portfolio",
+    "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [
+   "Equity Funds",
+   "Downloads",
+   "Regulatory Disclosure",
+   "Scheme Portfolio",
+   "Scheme Summary Document",
+   "WhiteOak Capital Mutual Fund Scheme Unaudited Half",
+   "WhiteOak Capital Quality Equity Fund",
+   "WhiteOak Capital Equity Savings Fund",
+   "WhiteOak Capital Diversified Equity Small Cap Acti",
+   "Monthly",
+   "Equity Funds",
+   "Disclosures",
+   "Downloads"
+  ],
+  "xhr": [
+   "GET https://cms.whiteoakamc.com/api/scheme-portfolios?pagination%5Bpage%5D=1&pagination%5BpageSize%5D=10&sort%5B0%5D=published_date:desc&sort%5B1%5D=id:desc&populate=* ",
+   "GET https://mf.whiteoakamc.com/?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/regulatory-disclosures?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/regulatory-disclosures/unclaimed-amount?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/regulatory-disclosures/scheme-summary-document?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/regulatory-disclosures/total-expense-ratio?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/regulatory-disclosures/transmission?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/about-us?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/scheme-list/all-funds?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/scheme-list/equity?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/scheme-list/hybrid?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/scheme-list/debt?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/scheme-list/fof?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/faq?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/faq?faq_category=Quick+Help+On+SIP&_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/faq?faq_category=How+To+Invest&_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/faq?faq_category=&_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/faq?faq_category=KYC&_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/resources?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/resources/downloads/product-documents?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/resources/downloads/forms?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/resources/downloads/updates-and-insights?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/resources/downloads/factsheet?_rsc=5naqy ",
+   "GET https://mf.whiteoakamc.com/resources/downloads/sid-kim-sai?_rsc=5naqy "
+  ],
+  "text": "Skip to main content MF Investor Distributor About Us Our Products Quick Tips Content Contact Us Login Light Mode Home Regulatory Disclosure Disclosures Regulatory Disclosure Unclaimed-Redemption & Dividend Scheme Portfolio Scheme Summary Document Total Expense Ratio Transmission Portfolio Filter by Category WhiteOak Capital Overnight Fund WhiteOak Capital Liquid Fund WhiteOak Capital Ultra Short Term Fund (*Earlier WhiteOak Capital Ultra Short Duration Fund) WhiteOak Capital Large Cap Fund WhiteOak Capital Flexi Cap Fund WhiteOak Capital Mid Cap Fund WhiteOak Capital ELSS Tax Saver Fund WhiteOak Capital Balanced Advantage Fund WhiteOak Capital Multi Asset Allocation Fund WhiteOak Capital Mu"
+ },
+ "taurus": {
+  "url": "https://taurusmutualfund.com/monthly-portfolio",
+  "status": 200,
+  "title": "Monthly Portfolio | Taurus",
+  "n_links": 170,
+  "file_links": [
+   [
+    "Statement Of Additional Info",
+    "https://taurusmutualfund.com/sites/default/files/downloads/SAI.pdf"
+   ],
+   [
+    "Schemes One Pagers",
+    "https://taurusmutualfund.com/sites/default/files/downloads/taurus_one_pager.pdf"
+   ],
+   [
+    "Product Labelling Sheet",
+    "https://taurusmutualfund.com/sites/default/files/downloads/Schemes_Labelling.pdf"
+   ],
+   [
+    "Saa\u20b9thi 2.0 - SEBI's Mobile App",
+    "https://taurusmutualfund.com/sites/default/files/downloads/Saarthi_2_0_SEBIs_Mobile_App.pdf"
+   ],
+   [
+    "SEBI Master Circular for MF",
+    "https://taurusmutualfund.com/sites/default/files/downloads/SEBI_Master_Circular.pdf"
+   ],
+   [
+    "PAN / PEKRN related intimation",
+    "https://www.taurusmutualfund.com/sites/default/files/PAN_PEKRN_related_intimation.pdf"
+   ],
+   [
+    "From CIO Desk",
+    "https://taurusmutualfund.com/sites/default/files/downloads/from_CIO_desk.pdf"
+   ],
+   [
+    "Common SOP for Centralized Demise Information",
+    "https://taurusmutualfund.com/sites/default/files/downloads/Common_SOP_for_Centralized_Demise_Information.pdf"
+   ],
+   [
+    "Unclaimed Redemption and Dividend",
+    "https://taurusmutualfund.com/sites/default/files/downloads/Unclaimed_Redemption_and_Dividend.pdf"
+   ],
+   [
+    "FAQs on KYC process changes",
+    "https://taurusmutualfund.com/sites/default/files/downloads/FAQs_on_Non_Aadhaar_Deemed_OVD.pdf"
+   ],
+   [
+    "FAQs on Uniformity in SIP cancellation",
+    "https://taurusmutualfund.com/sites/default/files/downloads/FAQs_on_Uniform_SIP_cancellation.pdf"
+   ],
+   [
+    "Valid UPI FAQs",
+    "https://taurusmutualfund.com/sites/default/files/downloads/Valid_UPI_FAQs.pdf"
+   ],
+   [
+    "FAQs on Voluntary Lock-In Facility of MF Units",
+    "https://taurusmutualfund.com/sites/default/files/downloads/FAQs_on_Voluntary_Lock_in_Facility_of_MF_Units.pdf"
+   ],
+   [
+    "MF Central",
+    "https://taurusmutualfund.com/sites/default/files/downloads/mf_central.pdf"
+   ],
+   [
+    "Disclosure of Empanelment Details",
+    "https://taurusmutualfund.com/sites/default/files/downloads/disclosure_of_empanelment_details.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Skip to main content",
+    "https://taurusmutualfund.com/monthly-portfolio#main-content"
+   ]
+  ],
+  "selects": [
+   {
+    "id": "edit-field-monthly-portfolio-target-id",
+    "name": "field_monthly_portfolio_target_id",
+    "opts": [
+     "Select Year",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013"
+    ]
+   },
+   {
+    "id": "edit-field-month-target-id",
+    "name": "field_month_target_id",
+    "opts": [
+     "Select Month",
+     "January",
+     "February",
+     "March",
+     "April",
+     "May",
+     "June",
+     "July",
+     "August",
+     "September",
+     "October",
+     "November",
+     "December"
+    ]
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Equity Schemes",
+   "DOWNLOADS",
+   "Scheme Summary Document",
+   "Scheme Information Document",
+   "Schemes One Pagers",
+   "Disclosure of Empanelment Details",
+   "Equity Schemes",
+   "DOWNLOADS",
+   "Scheme Summary Document",
+   "Scheme Information Document",
+   "Schemes One Pagers",
+   "Disclosure of Empanelment Details",
+   "Statutory Disclosures"
+  ],
+  "xhr": [],
+  "text": "Skip to main content quickmenu header Investor Login Distributor Login Distributor Empanelment 1800 108 1111 Toggle navigation OUR FUNDS Equity Schemes ELSS NAV'S IDCW DOWNLOADS Scheme Summary Document Statement Of Additional Info Scheme Information Document Key Information Memorandum Forms Addendum / Notices Factsheet Schemes One Pagers Financials Dashboard Product Labelling Sheet Taurus Weekly Report Videos KNOWLEDGE CENTER SEBI Investor Education Initiative CUSTOMER CORNER From CIO Desk E-Statement Request Update Contact Details FATCA/UBO Update PAN/PEKRN Common SOP for Centralized Demise Information Unclaimed Redemption and Dividend FAQs on KYC process changes FAQs on Uniformity in SIP c"
+ },
+ "kotak": {
+  "url": "https://www.kotakmf.com/Information/forms-and-downloads",
+  "status": 200,
+  "title": "Forms and Download | Investor Documents",
+  "n_links": 115,
+  "file_links": [],
+  "portfolio_links": [],
+  "selects": [
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "Application Forms",
+     "SIP Forms",
+     "STP Forms",
+     "SWP Forms",
+     "Banking Forms",
+     "Nomination Forms",
+     "Minor Forms",
+     "Transaction Forms",
+     "Change Of Details Form",
+     "KYC Forms",
+     "MF Utility",
+     "Pledge Of Units",
+     "Other Forms",
+     "Third Party Payments"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "Consolidated & Fortnightly Portfolio",
+     "CI Global Alpha Innovators Corporate Class",
+     "CI Emerging Markets Fund",
+     "iShares NASDAQ 100 UCITS ETF USD",
+     "Wellington Global Innovation Fund",
+     "Top 10 Holdings",
+     "Kotak International REIT Overseas Equity Omni FoF \u2013 Underlying fund factsheet",
+     "Geninnov Global Master Fund",
+     "kotak quality overseas equity omni fof Underlying Top 10 Portfolio",
+     "Portfolio Overlap"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "iShares NASDAQ 100 UCITS ETF USD",
+     "Kotak Nifty SDL Apr 2032 Top 12 Eq Wt Index Fund",
+     "Kotak Nifty SDL Apr 2027 Top 12 Eq Wt Index Fund",
+     "Nifty SDL Plus AAA PSU Bond Jul 2028 60:40 Index Fund",
+     "Nifty SDL Plus AAA PSU Bond Jul 2033 60:40 Index Fund",
+     "Kotak Nifty SDL Jul 2026 Index Fund",
+     "Nifty SDL Jul 2033 Index Fund",
+     "Nifty SDL Jul 2028 Index Fund",
+     "Nifty G-sec Jul-2033 Index fund",
+     "Nifty AAA Bond Jun 2025 HTM Index Fund",
+     "CRISIL-IBX AAA Financial Services Index \u2013 Sep 2027",
+     "CRISIL-IBX AAA Financial Services Index \u2013 Dec 2026",
+     "CRISIL- IBX Financial Services 3-6 Months Debt Index",
+     "Nifty AAA Financial Services Bond Mar 2028 Index"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "NIFTY Fixed Income Indices Methodology"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "Scheme Information Document-SID",
+     "Key Information Memorandum-KIM",
+     "Matured Schemes - Scheme Information Document-SID"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013",
+     "2012",
+     "2011",
+     "2010"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "1970"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "PDF",
+     "Excel",
+     "XML"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "FY 2021-2022",
+     "FY 2022 - 2023",
+     "FY 2023-2024",
+     "FY 2024-2025",
+     "FY 2025-2026",
+     "FY 2026-2027"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "FY 2022-2023",
+     "FY 2023-2024",
+     "FY 2024-2025",
+     "FY 2025-2026",
+     "FY 2026-2027"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "Harsha Upadhyaya",
+     "Devendra Singhal",
+     "Anshul Saigal",
+     "Mandar Pawar",
+     "Pankaj Tibrewal",
+     "Dhananjay Tikariha",
+     "Samit Churi",
+     "Biraja Tripathy",
+     "Lakshmi Iyer",
+     "Abhishek Bisen",
+     "Manish Mehta",
+     "R Krishnan",
+     "Shibani Kurian",
+     "Ashish Kedia"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "FY 2023-2024",
+     "FY 2024-2025",
+     "FY 2025-2026",
+     "FY 2026-2027"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2024"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2025"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "FY 2023-2024",
+     "FY 2024-2025"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2024"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2025"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2025"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "Stewardship Policy",
+     "Report on Implementation of Stewardship Principles"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "FY 2021-2022",
+     "FY 2020-2021",
+     "FY 2019-2020",
+     "FY 2018-2019",
+     "FY 2017-2018",
+     "FY 2016-2017",
+     "FY 2015-2016",
+     "FY 2014-2015",
+     "FY 2022-2023",
+     "FY 2023-2024",
+     "FY 2024-2025",
+     "FY 2025-2026",
+     "FY 2026-2027"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "Scrutinizer's Certification on the Voting Reports",
+     "Summary of Votes Cast",
+     "Voting Details (Annually)",
+     "FY 2022-2023",
+     "FY 2023-2024",
+     "FY 2024-2025",
+     "FY 2025-2026"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "FY 2021-2022",
+     "FY 2022-2023",
+     "FY 2023-2024",
+     "FY 2024-2025",
+     "FY 2025-2026",
+     "FY 2026-2027"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014",
+     "2013"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2023",
+     "2022",
+     "2021",
+     "2020",
+     "2019",
+     "2018",
+     "2017",
+     "2016",
+     "2015",
+     "2014"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "Rationale"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2023"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2023"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2026",
+     "2025",
+     "2024",
+     "2023",
+     "2022",
+     "2021"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2022"
+    ]
+   },
+   {
+    "id": "",
+    "name": "",
+    "opts": [
+     "Please select",
+     "2025"
+    ]
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Equity Funds",
+   "Forms and Downloads",
+   "Equity Fund Updates",
+   "Net Equity Level",
+   "Forms And Downloads",
+   "Forms and Downloads",
+   "Statutory Disclosure",
+   "Equity Mutual Funds"
+  ],
+  "xhr": [
+   "POST https://www.kotakmf.com/c99a4269-161c-4242-a3f0-28d44fa6ce24? cid=cslh&uzl=XemI/YuUKSJka6jepxT54xt5ukqQYcpWt25q0Cm18Jw=&uzmx=7fc00053fd6d67-15f5-45b8-9268-6e28d850dded1-17956027659820-00f15eba23e271d563f10&dync=u",
+   "POST https://www.kotakmf.com/c99a4269-161c-4242-a3f0-28d44fa6ce24? cid=cslh&et=82&uzmx=7fc00053fd6d67-15f5-45b8-9268-6e28d850dded1-17956027659820-00f15eba23e271d563f10&dync=uzmx&JSinfo=%7B%22j66%22%3A%22Webkit%22%2C%2",
+   "POST https://www.kotakmf.com/rb_bf04618xpi?sc=0&ty=js&pv=4&ai=457eb3c660d88c82&en=rc6i4p23&cr=1794996082322&av=1.349.3&cy=event&bc=3908998822&co=snappy&si=v_4_srv_3_sn_FAABCE0759BFBC1BD \ufffd\ufffd\u0005D{\"data_version\":2,\u0005\u0011\ufffd\":{\"updates\":{},\"events\":[{\"visibility.state\":\"foreground\",\"browser.tab.instance_id\":\"f43f71d4dda4f19f\",\"start_time\":17956027",
+   "GET https://validate.perfdrive.com/?ssa=db62d0d6-4446-4a82-a83f-6507c844e64e&ssb=96900244336&ssc=https%3A%2F%2Fwww.kotakmf.com%2Frb_bf04618xpi%3Fsc%3D0%26ty%3Djs%26pv%3D4%26ai%3D457eb3 ",
+   "GET https://www.kotakmf.com/rb_bf04618xpi?ty=js&pv=4&ai=457eb3c660d88c82&en=rc6i4p23&cr=1794996082322&av=1.349.3&si=v_4_srv_3_sn_FAABCE0759BFBC1BD7C59F35ACBD1243_perc_100000_ol_0_mul_1 ",
+   "POST https://www.kotakmf.com/rb_bf04618xpi?type=js3&sn=v_4_srv_3_sn_FAABCE0759BFBC1BD7C59F35ACBD1243_perc_100000_ol_0_mul_1_app-3A457eb3c660d88c82_1_rcs-3Acss_0&svrid=3&flavor=post&vi=C $a=1%7C2%7C_event_%7C1795602766497%7C_nosr_%7Cr%7Cno%2C1%7C3%7C_event_%7C1795602766498%7C_sr_%7Ctype%7Cinit%7Cfh%7CICA15789NPQRTUVXfhqrux%2C1%7C4%7C_e",
+   "GET https://validate.perfdrive.com/?ssa=849e7ab2-8db8-49fb-9056-f9788437d3b6&ssb=96900244336&ssc=https%3A%2F%2Fwww.kotakmf.com%2Frb_bf04618xpi%3Ftype%3Djs3%26sn%3Dv_4_srv_3_sn_FAABCE07 ",
+   "GET https://validate.perfdrive.com/?ssa=6b6d023e-9769-44a0-a791-7c31c8f891da&ssb=96900244336&ssc=https%3A%2F%2Fwww.kotakmf.com%2Frb_bf04618xpi%3Fty%3Djs%26pv%3D4%26ai%3D457eb3c660d88c8 ",
+   "POST https://www.kotakmf.com/rb_bf04618xpi?type=js3&sn=v_4_srv_3_sn_FAABCE0759BFBC1BD7C59F35ACBD1243_perc_100000_ol_0_mul_1_app-3A457eb3c660d88c82_1_rcs-3Acss_0&svrid=3&flavor=post&vi=C $a=1%7C1%7C_load_%7C_load_%7C-%7C1795602765207%7C1795602768057%7Cdn%7C2302%7Csvtrg%7C1%7Csvm%7Ci1%5Esk0%5Esh0%7Ctvtrg%7C1%7Ctvm%7Ci1%5Esk0%5Esh0%2C2%7",
+   "POST https://www.kotakmf.com/rb_bf04618xpi?sc=5&ty=js&pv=4&ai=457eb3c660d88c82&en=rc6i4p23&cr=1794996082322&av=1.349.3&cy=event&bc=1753271127&co=snappy&si=v_4_srv_3_sn_FAABCE0759BFBC1BD \u04c7\u0003D{\"data_version\":2,\u0005\u0011\ufffd\ufffd\":{\"updates\":{},\"events\":[{\"visibility.state\":\"foreground\",\"browser.tab.instance_id\":\"f43f71d4dda4f19f\",\"start_time\":17956027",
+   "GET https://validate.perfdrive.com/?ssa=c1019651-1e4d-4d8c-958e-656254a2a132&ssb=36429250177&ssc=https%3A%2F%2Fwww.kotakmf.com%2Frb_bf04618xpi%3Ftype%3Djs3%26sn%3Dv_4_srv_3_sn_FAABCE07 ",
+   "GET https://validate.perfdrive.com/?ssa=6c935be6-871c-4658-8c4b-9a915e547edf&ssb=58622293218&ssc=https%3A%2F%2Fwww.kotakmf.com%2Frb_bf04618xpi%3Fsc%3D5%26ty%3Djs%26pv%3D4%26ai%3D457eb3 ",
+   "GET https://validate.perfdrive.com/?ssa=51ac96f6-25ba-437b-bbc2-1dd73d151e12&ssb=58622293218&ssc=https%3A%2F%2Fwww.kotakmf.com%2Frb_bf04618xpi%3Fty%3Djs%26pv%3D4%26ai%3D457eb3c660d88c8 ",
+   "POST https://www.kotakmf.com/rb_bf04618xpi?type=js3&sn=v_4_srv_3_sn_FAABCE0759BFBC1BD7C59F35ACBD1243_perc_100000_ol_0_mul_1_app-3A457eb3c660d88c82_1_rcs-3Acss_0&svrid=3&flavor=post&vi=C $tvn=%2FInformation%2Fforms-and-downloads$tvt=1795602765207$tvm=i1%3Bk0%3Bh0$tvtrg=1$w=1400$h=1000$sw=1400$sh=1000$ni=4g|1.3$egf=1589PRTUX$rt=1-179560",
+   "GET https://validate.perfdrive.com/?ssa=3d5fd176-2722-4f8c-9468-903a86c86bf7&ssb=38644299155&ssc=https%3A%2F%2Fwww.kotakmf.com%2Frb_bf04618xpi%3Ftype%3Djs3%26sn%3Dv_4_srv_3_sn_FAABCE07 "
+  ],
+  "text": "Forms and Download | Investor Documents \u2193 Our Funds Learn Plan Now Resources Calculators Invest Now Login/Register Home /Information /Forms And Downloads Forms And Downloads Information Forms Please select Application Forms SIP Forms STP Forms SWP Forms Banking Forms Nomination Forms Minor Forms Transaction Forms Change Of Details Form KYC Forms MF Utility Pledge Of Units Other Forms Third Party Payments Empanelment Form Change Of Bank Details Form for Brokerage EUIN Declaration Form Distributor Transfer Of Assets Form NFO Switch Form Change of broker Form Transmission Forms Factsheet Please select 2026 2025 2024 2023 2022 2021 2020 2019 2018 2017 2016 2015 2014 2013 2012 2011 2010 2009 2008"
+ },
+ "navi": {
+  "url": "https://navi.com/mutual-fund/downloads/portfolio",
+  "status": 403,
+  "title": "Just a moment...",
+  "n_links": 2,
+  "file_links": [],
+  "portfolio_links": [],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [],
+  "xhr": [
+   "POST https://navi.com/cdn-cgi/challenge-platform/h/b/fo/2032967352:1795599621:7qmaeLz4YXINe-Zn-FqIBNolxpuG3Tfc2p0SddQuqMM/a5fffdcf7a6a5f0a/TuefxX3YatWLWAQYOFAavUfAP84iBvmao33u3AWgNwo-17 i6QxQl$68ev9Bw9XJrgNGcmMrJUuEJZbmTPY1g5PQ++cnT295HRDTofBIvlMkD84ZIN$mYXZgxijj$+3Yhxj-iBZrl44i3Xpsfjkz$VEcRxUBcUgshXrJDUPCfWpHD6JMO4xjyst8rz0o7egJNcsPB",
+   "POST https://navi.com/cdn-cgi/challenge-platform/h/b/fo/2032967352:1795599621:7qmaeLz4YXINe-Zn-FqIBNolxpuG3Tfc2p0SddQuqMM/a5fffe200c995f0a/HCSDcFlTjiP4o.CvthOrMnYuEwkclIpQFOd6ciTZJdQ-17 V28zugJ8hk6xgJNB1JLXeHs3zQ98aF-8VMiNKNniQgMnwnEAV8fUUVciW5$LMutMWP$TgkL5tw-SQl0iCQjBq1ebSQr09oyzyvt4wbuocDWTK+2MQ2obkDPMw11bNl+RHeLR2mKh4mEDO1GSRbQGPP"
+  ],
+  "text": "navi.com Performing security verification This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot. Incompatible browser extension or network configuration Your browser extensions or network settings have blocked the security verification process required by navi.com. To resolve this, try the following steps: Temporarily disable browser extensions: Go to your browser settings. Locate your browser extensions and temporarily disable them. Once browser extensions are disabled, refresh this page. Check your network settings: Verify if your internet or firewall settings have blocked your device from reaching \u201cchall"
+ },
+ "uti": {
+  "url": "https://www.utimf.com/downloads/consolidate-all-portfolio-disclosure",
+  "status": 200,
+  "title": "UTI Mutual Fund Invest Online",
+  "n_links": 107,
+  "file_links": [
+   [
+    "IMPORTANT ALERT:",
+    "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2025-07/notice_alert_regarding_fake_group_08.07.25.pdf?VersionId=N3m1zXpadEZIPuLH8fX4VCZ4f07Y0J20"
+   ],
+   [
+    "AMFI circular on Voluntary Lock-in facility",
+    "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-05/amfi_best_pratice_guidelines_on_locking_unlocking_mutual_fund_folios.pdf?VersionId=jYuvS3O2yHe4YW0OT1RSh0U4nBu05rTk"
+   ],
+   [
+    "SEBI circular on Voluntary Lock-in facility",
+    "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-05/introduction_of_voluntary_lock-in_debit_freeze_facility_to_mutual.pdf?VersionId=dE7_ToxtE9tebIEt5s5lnIylwGRI0ZN1"
+   ],
+   [
+    "MF Central - Voluntary Lock-in facility (SOP)",
+    "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-06/mf_central_voluntary_lock-in_facility_sop.pdf?VersionId=c3npxJhdrae411V0MtoykeF8JSZE3icE"
+   ],
+   [
+    "FAQ on Validated UPI IDs",
+    "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-06/faqs_on_valid.pdf?VersionId=O9T.QJrU55fyljN3_D4GLUGvYU7ivSYn"
+   ],
+   [
+    "SEBI circular on Norms of ETF",
+    "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-09/sebi_circular_on_norms_of_etf.zip?VersionId=_cH3eOlCyQOM9mLwCs5vRj3BAgKIsCtr"
+   ],
+   [
+    "Related SEBI circulars",
+    "https://doc.utimf.com/uticontainer/ODR%20SEBI%20CIRCULARS20231003-050820.pdf"
+   ],
+   [
+    "UTI Mutual Fund - MF/048/03/01",
+    "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-05/sebi_registered_document.pdf?VersionId=EZ4x5NMa.bO2fOvnbTfeX1UbD1Onpvdi"
+   ],
+   [
+    "UTI Asset Management Company Limited (for PMS) - INP00000086",
+    "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-05/sebi_registered_document.pdf?VersionId=EZ4x5NMa.bO2fOvnbTfeX1UbD1Onpvdi"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Portfolio Management Services",
+    "https://www.utimf.com/other-business/portfolio-management-services"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [
+   "",
+   "",
+   ""
+  ],
+  "buttons": [
+   "Downloads",
+   "Get Portfolio",
+   "Downloads",
+   "National Pension Scheme",
+   "Portfolio Management Services",
+   "AMFI Scheme Wise Annual Report",
+   "Non Business Days 2026",
+   "Disclosure of Executive Remuneration",
+   "Disclosure of Mutual Fund Distributor"
+  ],
+  "xhr": [
+   "GET https://www.utimf.com/api/menu_items/uti-header-menu-for-corporatepor ",
+   "GET https://www.utimf.com/api/header_contact_corporateportal ",
+   "GET https://www.utimf.com/api/page/ticker ",
+   "GET https://www.utimf.com/api/page/search-default-screen ",
+   "GET https://www.utimf.com/api/explore_investment ",
+   "GET https://www.utimf.com/api/menu_items/top-navigation-prelogin-for-corp ",
+   "GET https://www.utimf.com/api/quick-links-icons ",
+   "GET https://www.utimf.com/api/get-alerts-notifications ",
+   "GET https://www.utimf.com/api/seo/on-page-recommendation-rest-export?pathname=/downloads/consolidate-all-portfolio-disclosure ",
+   "GET https://www.utimf.com/api/get_investor_scheme_fund ",
+   "GET https://www.utimf.com/api/page/get-ter-download-page-docs ",
+   "GET https://www.utimf.com/api/page/forms-and-downloads-downloads ",
+   "GET https://www.utimf.com/api/menu_items/footer-for-corporateportal ",
+   "GET https://www.utimf.com/api/get-kyc-documents ",
+   "GET https://www.utimf.com/api/popular_search ",
+   "GET https://www.utimf.com/api/footer-help-desk ",
+   "GET https://www.utimf.com/api/footer-note ",
+   "GET https://www.utimf.com/api/page/get-isi-certificate "
+  ],
+  "text": "Skip to main content INVESTOR DISTRIBUTOR AMC Shareholders/Investors Downloads Forms IMPORTANT ALERT: Important Alert Regarding Fake UTI AMC App and WhatsApp Group. \u25b6 ABOUT US FUNDS PLAN SERVICES LEARN MITRA 1 Quick Invest Login Home/Downloads Downloads Select From the List Select Year Select Month Get Portfolio Disclosure of all possible payment options along with their efficiency Download Statement of Additional Information (SAI) Download ISIN of Schemes Offering Units in Demat Mode Download About Us Overview Board of Directors Our Team Trustees Sponsors Fund Managers Media Our Products Trending Funds ETFs Debt Funds Hybrid Funds Index Funds Solution Oriented Funds Liquid Funds Investment "
+ },
+ "mirae": {
+  "url": "https://www.miraeassetmf.co.in/downloads/portfolio",
+  "status": 200,
+  "title": "Get Mutual Fund Portfolio Details Online | Mirae Asset",
+  "n_links": 549,
+  "file_links": [
+   [
+    "Investor Charter",
+    "https://www.miraeassetmf.co.in/docs/default-source/default-document-library/annexure-b.pdf"
+   ],
+   [
+    "SOP for dealing with incapacitated Investors",
+    "https://www.miraeassetmf.co.in/docs/default-source/default-document-library/sop-for-incapacitated-investor.pdf"
+   ],
+   [
+    "Voluntary Lock-in",
+    "https://www.miraeassetmf.co.in/docs/default-source/default-document-library/voluntary-lockin.pdf"
+   ],
+   [
+    "Ready Reckoner for MFDs",
+    "https://www.miraeassetmf.co.in/docs/default-source/partner-corner/ready-reckoner-for-mfds-shared-with-amcs-(05-feb-25).pdf"
+   ],
+   [
+    "SOP for dealing with incapacitated Investors",
+    "https://www.miraeassetmf.co.in/docs/default-source/default-document-library/sop-for-incapacitated-investor.pdf"
+   ],
+   [
+    "Voluntary Lock-in",
+    "https://www.miraeassetmf.co.in/docs/default-source/default-document-library/voluntary-lockin.pdf"
+   ],
+   [
+    "Ready Reckoner for MFDs",
+    "https://www.miraeassetmf.co.in/docs/default-source/partner-corner/ready-reckoner-for-mfds-shared-with-amcs-(05-feb-25).pdf"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset Ni",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/alphafof_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset Ni",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/hybif_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset BS",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/defenfof_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset Ni",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/tm750_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset BS",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/bseitif_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset Mu",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/mamaaf_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset BS",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/200ewfof_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset Lo",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/maldf_oct2026.xlsx"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Portfolio",
+    "https://www.miraeassetmf.co.in/downloads/portfolio"
+   ],
+   [
+    "Portfolios",
+    "https://www.miraeassetmf.co.in/downloads/portfolio"
+   ],
+   [
+    "Portfolio",
+    "https://www.miraeassetmf.co.in/downloads/portfolio"
+   ],
+   [
+    "Monthly Portfolio",
+    "https://www.miraeassetmf.co.in/#nav-portfolio-tab1"
+   ],
+   [
+    "Fortnightly Portfolio",
+    "https://www.miraeassetmf.co.in/#nav-portfolio-tab3"
+   ],
+   [
+    "Half Year Portfolio",
+    "https://www.miraeassetmf.co.in/#nav-portfolio-tab2"
+   ],
+   [
+    "Additional Disclosure For ETF And Index Schemes",
+    "https://www.miraeassetmf.co.in/#nav-portfolio-tab4"
+   ],
+   [
+    "Portfolio Overlap Report",
+    "https://www.miraeassetmf.co.in/#nav-portfolio-tab5"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset Ni",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/alphafof_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset Ni",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/hybif_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset BS",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/defenfof_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset Ni",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/tm750_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset BS",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/bseitif_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset Mu",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/mamaaf_oct2026.xlsx"
+   ],
+   [
+    "Portfolio Details as on 31st October 2026 for Mirae Asset BS",
+    "https://www.miraeassetmf.co.in/docs/default-source/portfolios/200ewfof_oct2026.xlsx"
+   ]
+  ],
+  "selects": [
+   {
+    "id": "selectfundname",
+    "name": "",
+    "opts": [
+     "New Investment",
+     "Looking for additional investment",
+     "Service Related"
+    ]
+   },
+   {
+    "id": "callbackFund",
+    "name": "",
+    "opts": []
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Mutual Funds Scheme",
+   "Equity Funds",
+   "Executive Remuneration Disclosure",
+   "Downloads",
+   "Portfolio",
+   "Other Disclosures",
+   "Issuer Wise Disclosure",
+   "Mutual Funds Scheme",
+   "Downloads",
+   "Portfolios",
+   "Other Disclosures",
+   "Issuer wise disclosure",
+   "Executive Remuneration Disclosure",
+   "Downloads",
+   "Portfolio",
+   "Statutory Disclosures",
+   "Monthly Portfolio",
+   "Fortnightly Portfolio",
+   "Half Year Portfolio",
+   "Additional Disclosure For ETF And Index Schemes",
+   "Portfolio Overlap Report",
+   "Portfolio Details as on 31st October 2026 for Mira",
+   "Portfolio Details as on 31st October 2026 for Mira",
+   "Portfolio Details as on 31st October 2026 for Mira",
+   "Portfolio Details as on 31st October 2026 for Mira",
+   "Portfolio Details as on 31st October 2026 for Mira",
+   "Portfolio Details as on 31st October 2026 for Mira",
+   "Portfolio Details as on 31st October 2026 for Mira",
+   "Portfolio Details as on 31st October 2026 for Mira",
+   "Portfolio Details as on 31st October 2026 for Mira"
+  ],
+  "xhr": [
+   "POST https://www.miraeassetmf.co.in/AjaxService/GetDownloadsData {\"request\":{\"modulename\":\"portfolio_tab1\",\"pgno\":1,\"pgsize\":10}}"
+  ],
+  "text": "Skip to Main Content ETF Website Invest Now SIF Website Contact Us Global Offices About Us Funds and Facilities Knowledge Centre Investor Hub Partner Corner Downloads PORTFOLIO Home > Downloads > Portfolio Forms Factsheet Portfolio Product Presentations Product Guides Market Insights Statutory Disclosures DOWNLOAD Portfolio Monthly Portfolio Fortnightly Portfolio Half Year Portfolio Additional Disclosure For ETF And Index Schemes Portfolio Overlap Report Portfolio Details as on 31st October 2026 for Mirae Asset Nifty200 Alpha 30 ETF Fund of Fund Portfolio Details as on 31st October 2026 for Mirae Asset Nifty200 Momentum 30 Plus 8-13yr G-Sec 75:25 Index Fund Portfolio Details as on 31st Octob"
+ },
+ "lic": {
+  "url": "https://www.licmf.com/downloads/monthly-portfolio",
+  "status": 200,
+  "title": "Monthly Portfolio / Fortnightly Portfolio - LIC Mutual Fund",
+  "n_links": 180,
+  "file_links": [
+   [
+    "SOP for Voluntary Lock-in / Debit freeze facility to Mutual ",
+    "https://www.licmf.com/assets/pdfs/Introduction_of_Voluntary_Locking_of_Mutual_Fund_Folios.pdf"
+   ],
+   [
+    "Dashboard",
+    "https://www.licmf.com/assets/pdf/statuary_disclosure_new/33/1794483936-LIC-MF-Dashboard-as-on-31-October-2026.xlsx"
+   ],
+   [
+    "Non Transaction Days",
+    "https://www.licmf.com/assets/Investor_services/Non%20Transaction%20Day%20List-%202026%20Revised.pdf"
+   ],
+   [
+    "NRI Corner",
+    "https://www.licmf.com/assets/pdfs/NRI-corner.pdf"
+   ],
+   [
+    "Investor Grievances Mechanism",
+    "https://www.licmf.com/assets/pdf/statuary_disclosure_new/29/1747048524-Investor_Grievance_Policy.pdf"
+   ],
+   [
+    "Investor Awareness Programme",
+    "https://www.licmf.com/assets/pdf/InvestorAwarenessProgramPresentationOct24.pdf"
+   ],
+   [
+    "Payment modes & their efficiency.",
+    "https://www.licmf.com/assets/pdfs/Disclosure%20of%20various%20payment%20options%20along%20with%20their%20efficiency%20for%20the%20purpose%20of%20NAV%20applicability_LIC.pdf"
+   ],
+   [
+    "SOP and FAQ of Unclaimed Funds (in English)",
+    "https://www.licmf.com/assets/pdfs/SOP-and-FAQ-of-Unclaimed-Funds-(English).pdf"
+   ],
+   [
+    "SOP and FAQ of Unclaimed Funds (in Hindi)",
+    "https://www.licmf.com/assets/pdfs/SOP-and-FAQs-of-Unclaimed-Funds-(Hindi).pdf"
+   ],
+   [
+    "Valid UPI ID",
+    "https://www.licmf.com/assets/pdf/FAQs_valid.pdf"
+   ],
+   [
+    "AMC Financials",
+    "https://www.licmf.com/assets/pdf/statuary_disclosure_new/20/1785492058-AMC_Annual-Report_MRF_Revised.pdf"
+   ],
+   [
+    "FAQs on KYC Norms for the Securities Market",
+    "https://www.licmf.com/assets/pdf/SEBI-FAQs%20on%20KYC%20norms%20for%20the%20securities.pdf"
+   ],
+   [
+    "SOP for Voluntary Lock-in / Debit freeze facility to Mutual ",
+    "https://www.licmf.com/assets/pdfs/Introduction_of_Voluntary_Locking_of_Mutual_Fund_Folios.pdf"
+   ],
+   [
+    "Dashboard",
+    "https://www.licmf.com/assets/pdf/statuary_disclosure_new/33/1794483936-LIC-MF-Dashboard-as-on-31-October-2026.xlsx"
+   ],
+   [
+    "Non Transaction Days",
+    "https://www.licmf.com/assets/Investor_services/Non%20Transaction%20Day%20List-%202026%20Revised.pdf"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "",
+    "https://www.licmf.com/downloads/monthly-portfolio#"
+   ],
+   [
+    "The Monthly/Fortnightly statement of Schemes portfolio of LI",
+    "https://www.licmf.com/downloads/monthly-portfolio"
+   ],
+   [
+    "Monthly Portfolio / Fortnightly Portfolio",
+    "https://www.licmf.com/downloads/monthly-portfolio"
+   ],
+   [
+    "Transaction Services",
+    "https://www.licmf.com/downloads/monthly-portfolio#"
+   ],
+   [
+    "Account/Folio related services",
+    "https://www.licmf.com/downloads/monthly-portfolio#"
+   ],
+   [
+    "Information Services",
+    "https://www.licmf.com/downloads/monthly-portfolio#"
+   ],
+   [
+    "Forms",
+    "https://www.licmf.com/downloads/monthly-portfolio#"
+   ],
+   [
+    "Scheme Related",
+    "https://www.licmf.com/downloads/monthly-portfolio#"
+   ],
+   [
+    "Others",
+    "https://www.licmf.com/downloads/monthly-portfolio#"
+   ],
+   [
+    "Monthly Portfolio / Fortnightly Portfolio",
+    "https://www.licmf.com/downloads/monthly-portfolio"
+   ],
+   [
+    "Monthly Portfolio",
+    "https://www.licmf.com/downloads/monthly-portfolio#monthly-tab-content"
+   ],
+   [
+    "Fortnightly Portfolio",
+    "https://www.licmf.com/downloads/monthly-portfolio#fortnightly-tab-content"
+   ],
+   [
+    "Consolidated Portfolio",
+    "https://www.licmf.com/downloads/monthly-portfolio#consolidated-tab-content"
+   ],
+   [
+    "Other Portfolio",
+    "https://www.licmf.com/downloads/monthly-portfolio#other-portfolio-content"
+   ],
+   [
+    "",
+    "https://www.licmf.com/downloads/monthly-portfolio#"
+   ]
+  ],
+  "selects": [
+   {
+    "id": "user_type",
+    "name": "",
+    "opts": [
+     "Individual Investor",
+     "Distributor"
+    ]
+   },
+   {
+    "id": "",
+    "name": "fund_category",
+    "opts": [
+     "Category",
+     "Equity",
+     "Hybrid",
+     "ETFs & Index Funds",
+     "Debt",
+     "Solution Oriented Funds"
+    ]
+   },
+   {
+    "id": "",
+    "name": "fund_name",
+    "opts": [
+     "Scheme Name"
+    ]
+   },
+   {
+    "id": "",
+    "name": "year",
+    "opts": [
+     "Year"
+    ]
+   },
+   {
+    "id": "",
+    "name": "month",
+    "opts": [
+     "Month"
+    ]
+   },
+   {
+    "id": "service_drop_down",
+    "name": "service_drop_down",
+    "opts": [
+     "Select Service/Query",
+     "CAPITAL GAIN STATEMENT REQUEST",
+     "TRANSACTION FORMS REQUEST",
+     "STATUS OF REDEMPTION",
+     "CHANGE / ADDITION/DELETION OF BANK DETAILS",
+     "UPDATION OF PAN, EMAIL AND CONTACT DETAIL",
+     "REGISTRATION / CANCELLATION AND CHANGE OF NOMINEE",
+     "CHANGE IN GUARDIAN",
+     "TRANSMISSION OF FOLIOS",
+     "CHANGE OF BROKER CODE",
+     "CHANGE OF NAME",
+     "LIEN MARKING / PLEDGE",
+     "REGISTRATION / REVOCATION OF POWER OF ATTORNEY",
+     "CHANGE IN MINOR TO MAJOR SATUS REQUEST",
+     "SIP REGISTRATION/CANCELLATION REQUEST"
+    ]
+   },
+   {
+    "id": "complaint_drop_down",
+    "name": "complaint_drop_down",
+    "opts": [
+     "Select Category",
+     "Non receipt of amount declared under Income Distribution cum Capital Withdrawal Option",
+     "Interest on delayed payment of amount declared under Income",
+     "Non receipt of Redemption Proceeds",
+     "Interest on delayed payment of Redemption",
+     "Non receipt of Statement of Account/Unit Certificate",
+     "Discrepancy in Statement of Account",
+     "Data corrections in Investor details",
+     "Non receipt of Annual Report/Abridged Summary",
+     "Wrong switch between Schemes",
+     "Unauthorized switch between Schemes",
+     "Deviation from Scheme Attributes",
+     "Wrong or excess charges/load",
+     "Non updation of changes viz. address, PAN, bank details, Nomination etc.",
+     "Delay in allotment of units"
+    ]
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Equity Funds",
+   "Monthly Portfolio / Fortnightly Portfolio",
+   "Risk-O-Meter Disclosure",
+   "Equity Funds",
+   "Scheme Related",
+   "Monthly Portfolio / Fortnightly Portfolio",
+   "Risk-O-Meter Disclosure",
+   "Monthly Portfolio",
+   "Fortnightly Portfolio",
+   "Consolidated Portfolio",
+   "Other Portfolio",
+   "Statutory Disclosure"
+  ],
+  "xhr": [
+   "POST https://www.licmf.com/sid-get-data type=sid&tab=curr&year=",
+   "POST https://www.licmf.com/contact-address type=area",
+   "POST https://www.licmf.com/contact-address type=reg"
+  ],
+  "text": " A+ A- A A The Monthly/Fortnightly statement of Schemes portfolio of LIC MF have been hosted on the website of LIC MF and on the website of Association of Mutual Funds in India (\u201cAMFI\u201d). Unitholders can submit a request for a physical copy or an electronic copy by any of the following modes: 1) Toll free no: Contact us at 1800-258-5678 from 9.00 a.m. to 6.30 p.m., Monday to Saturday; 2) Email: Sending an email on service_licmf@kfintech.com from the registered email-id; or 3) Letter: Sending a written request to any of the Investor Service Centres of LIC MF nearest to the unitholders LOGIN/ INVEST Invest in ETFs Individual Investor Distributor About Us Our Funds Investor Services Knowledge Ce"
+ },
+ "wealthco": {
+  "url": "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/",
+  "status": 200,
+  "title": "Download Mutual Fund Forms & Documents | Wealth Company AMC",
+  "n_links": 58,
+  "file_links": [],
+  "portfolio_links": [
+   [
+    "Skip to main content",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/#main-content"
+   ],
+   [
+    "Our Funds",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/#"
+   ],
+   [
+    "Investor Corner",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/#"
+   ],
+   [
+    "Distributor Corner",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/#"
+   ],
+   [
+    "Knowledge Center",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/#"
+   ],
+   [
+    "Portfolio Holdings",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/fortnightly/"
+   ],
+   [
+    "Fortnightly",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/fortnightly/"
+   ],
+   [
+    "Monthly",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/"
+   ],
+   [
+    "Half Yearly",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/half-yearly/"
+   ],
+   [
+    "Notice for Declaration for Portfolio disclosure",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/notice-for-declaration-for-portfolio-disclosures/"
+   ],
+   [
+    "Ad-hoc Portfolio",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/ad-hoc-portfolio/"
+   ],
+   [
+    "Fortnightly",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/fortnightly/"
+   ],
+   [
+    "Monthly",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/"
+   ],
+   [
+    "Half Yearly",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/half-yearly/"
+   ],
+   [
+    "Notice for Declaration for Portfolio disclosure",
+    "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/notice-for-declaration-for-portfolio-disclosures/"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [
+   "25"
+  ],
+  "buttons": [
+   "Monthly - The Wealth Company Multi Cap Fund - Oct ",
+   "Monthly - The Wealth Company Arbitrage Fund - Oct ",
+   "Monthly - The Wealth Company Mid Cap Fund - Oct 31",
+   "Monthly - The Wealth Company Large & Mid Cap Fund ",
+   "Monthly - The Wealth Company Balanced Advantage Fu",
+   "Monthly - The Wealth Company Small Cap Fund - Oct ",
+   "Monthly - The Wealth Company Gold ETF FOF - Oct 31",
+   "Monthly - The Wealth Company Gold ETF Fund - Oct 3",
+   "Monthly - The Wealth Company Flexicap Fund - Oct 3",
+   "Monthly - The Wealth Company Ethical Fund - Oct 31",
+   "Monthly - The Wealth Company Multi Asset Allocatio",
+   "Monthly - The Wealth Company Liquid Fund - Oct 31,",
+   "Monthly - The Wealth Company Arbitrage Fund - Sep ",
+   "Monthly - The Wealth Company Multi Cap Fund - Sep ",
+   "Monthly - The Wealth Company Mid Cap Fund - Sep 30",
+   "Monthly - The Wealth Company Large & Mid Cap Fund ",
+   "Monthly - The Wealth Company Flexicap Fund - Sep 3",
+   "Monthly - The Wealth Company Liquid Fund - Sep 30,",
+   "Monthly - The Wealth Company Multi Asset Allocatio",
+   "Monthly - The Wealth Company Ethical Fund - Sep 30",
+   "Monthly - The Wealth Company Balanced Advantage Fu",
+   "Monthly - The Wealth Company Small Cap Fund - Sep ",
+   "Monthly - The Wealth Company Gold ETF FOF - Sep 30",
+   "Monthly - The Wealth Company Gold ETF Fund - Sep 3",
+   "Monthly - The Wealth Company Multi Asset Allocatio"
+  ],
+  "xhr": [
+   "GET https://www.wealthcompanyamc.in/TSPD/08d45de36dab2800cca1212b66095ee23cda16a2aa5f83ec0be9df5704a7d7ab02b18fbfc28b16ef214e014e1bd04589?type=13 ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/ad-hoc-portfolio/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/notice-for-declaration-for-portfolio-disclosures/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/half-yearly/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/fortnightly/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/statutory-disclosures/disclosure-on-group-companies/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/scheme-documents/scheme-information-document/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/editable-forms/kim-cum-application-form/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/service-request-forms/investor-form/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/mfdost/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/mfdidi/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/sarv-ichcha-purti/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/about-us/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/wsif/?_rsc=5Bi1T067ZbBzQFX0 ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/ad-hoc-portfolio/?_rsc=TMbX0rSUq7FfKzbL ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/notice-for-declaration-for-portfolio-disclosures/?_rsc=TMbX0rSUq7FfKzbL ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/half-yearly/?_rsc=TMbX0rSUq7FfKzbL ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/?_rsc=TMbX0rSUq7FfKzbL ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/fortnightly/?_rsc=TMbX0rSUq7FfKzbL ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/statutory-disclosures/disclosure-on-group-companies/?_rsc=TMbX0rSUq7FfKzbL ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/scheme-documents/scheme-information-document/?_rsc=TMbX0rSUq7FfKzbL ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/editable-forms/kim-cum-application-form/?_rsc=TMbX0rSUq7FfKzbL ",
+   "GET https://www.wealthcompanyamc.in/literature-forms/service-request-forms/investor-form/?_rsc=TMbX0rSUq7FfKzbL ",
+   "GET https://www.wealthcompanyamc.in/?_rsc=TMbX0rSUq7FfKzbL "
+  ],
+  "text": "Skip to main content MF SIF A- A A+ Light Dark About Us Our Funds Investor Corner Distributor Corner Knowledge Center SIP MF Didi MF Dost Login Home / Literature & Forms / Portfolio Holdings Literature & Forms Application & Service Request Forms Editable Forms Scheme Documents Portfolio Holdings Statutory Disclosures Fortnightly Monthly Half Yearly Notice for Declaration for Portfolio disclosure Ad-hoc Portfolio Monthly Showing all 109 downloads \u200b Monthly - The Wealth Company Multi Cap Fund - Oct 31, 2026 Download Monthly - The Wealth Company Arbitrage Fund - Oct 31, 2026 Download Monthly - The Wealth Company Mid Cap Fund - Oct 31, 2026 Download Monthly - The Wealth Company Large & Mid Cap F"
+ },
+ "hdfc": {
+  "url": "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio",
+  "status": 200,
+  "title": "Monthly Portfolio - HDFC Mutual Fund",
+  "n_links": 311,
+  "file_links": [
+   [
+    "",
+    "https://files.hdfcfund.com/s3fs-public/2025-01/HDFC%20AMC%20Final%20Booklet.pdf"
+   ],
+   [
+    "Monthly HDFC Value Fund - 31 October 2026.xlsx",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Value%20Fund%20-%2031%20October%202026.xlsx?VersionId=v1e.7sQq_Q2w7xyG._fgsXSISXtg81CQ"
+   ],
+   [
+    "Monthly HDFC Transportation and Logistics Fund - 31 October ",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Transportation%20and%20Logistics%20Fund%20-%2031%20October%202026.xlsx?VersionId=wpU0AxFvihPvVc3PHbsxtuIHuHYpIPs."
+   ],
+   [
+    "Monthly HDFC Technology Fund - 31 October 2026.xlsx",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Technology%20Fund%20-%2031%20October%202026.xlsx?VersionId=1qc6HdS8xy1Z1rsINSOYttSD6.jUDJxU"
+   ],
+   [
+    "Monthly HDFC Small Cap Fund - 31 October 2026.xlsx",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Small%20Cap%20Fund%20-%2031%20October%202026.xlsx?VersionId=QKQ4tPjwtloGjMEDZySUYe78_g6QoL9s"
+   ],
+   [
+    "Monthly HDFC Silver ETF Fund of Fund - 31 October 2026.xlsx",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Silver%20ETF%20Fund%20of%20Fund%20-%2031%20October%202026.xlsx?VersionId=RMzS3ipnI336NEhrSpoDZ9QZwLMVg2hy"
+   ],
+   [
+    "Monthly HDFC SILVER ETF - 31 October 2026.xlsx",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20SILVER%20ETF%20-%2031%20October%202026.xlsx?VersionId=L5tF_oyrtx79cE6mnJk82aRtjqU3YRv6"
+   ],
+   [
+    "Monthly HDFC Retirement Fund - Hybrid-Equity Plan - 31 Octob",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Retirement%20Fund%20-%20Hybrid-Equity%20Plan%20-%2031%20October%202026.xlsx?VersionId=78EbRAHQ6tg8vLtt7lcW5yIDVWAmamqw"
+   ],
+   [
+    "Monthly HDFC Retirement Fund - Equity Plan - 31 October 2026",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Retirement%20Fund%20-%20Equity%20Plan%20-%2031%20October%202026.xlsx?VersionId=JkzwIdFvkGdleAmORSwHFzcuNlMLjHnA"
+   ],
+   [
+    "Monthly HDFC Pharma and Healthcare Fund - 31 October 2026.xl",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Pharma%20and%20Healthcare%20Fund%20-%2031%20October%202026.xlsx?VersionId=V6nq2Jhs7W0LD9QRx78IFOY3y8CvtM2z"
+   ],
+   [
+    "Monthly HDFC Nifty500 Multicap 50.25.25 Index Fund - 31 Octo",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Nifty500%20Multicap%2050.25.25%20Index%20Fund%20-%2031%20October%202026.xlsx?VersionId=9mUSKSAiFEYNoPD3isRC0Ug7LcVKZ5oB"
+   ],
+   [
+    "Monthly HDFC Nifty50 Value 20 ETF - 31 October 2026.xlsx",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20Nifty50%20Value%2020%20ETF%20-%2031%20October%202026.xlsx?VersionId=pV.6b7sGGfndoi371zNvcZ8Ae00emEfp"
+   ],
+   [
+    "Monthly HDFC NIFTY50 Equal weight Index Fund - 31 October 20",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20NIFTY50%20Equal%20weight%20Index%20Fund%20-%2031%20October%202026.xlsx?VersionId=GqIysfRrdk7HthIVrLVnZogGUW_BTU2u"
+   ],
+   [
+    "Monthly HDFC NIFTY200 MOMENTUM 30 INDEX FUND - 31 October 20",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20NIFTY200%20MOMENTUM%2030%20INDEX%20FUND%20-%2031%20October%202026.xlsx?VersionId=bVz6q6yC8r52fdTIgnc06XOdj2cA3_yD"
+   ],
+   [
+    "Monthly HDFC NIFTY200 MOMENTUM 30 ETF - 31 October 2026.xlsx",
+    "https://files.hdfcfund.com/s3fs-public/2026-11/Monthly%20HDFC%20NIFTY200%20MOMENTUM%2030%20ETF%20-%2031%20October%202026.xlsx?VersionId=.UjNQG2VZ5NINfNzm51hirA7cc3oE4Ts"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "Skip to Content",
+    "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio#content"
+   ],
+   [
+    "",
+    "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio#"
+   ],
+   [
+    "",
+    "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio#"
+   ],
+   [
+    "",
+    "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio#"
+   ],
+   [
+    "Monthly & Fortnightly Scheme Portfolio",
+    "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio"
+   ],
+   [
+    "Notice (Monthly & Fortnightly Portfolio)",
+    "https://www.hdfcfund.com/information/notice-fortnightly-monthly-portfolios"
+   ]
+  ],
+  "selects": [],
+  "comboboxes": [],
+  "buttons": [
+   "Statutory Disclosures >",
+   "Monthly",
+   "Portfolio Overlap",
+   "Oct - 2026",
+   "Statutory Disclosures (MF/ AIF/ PMS)",
+   "Monthly & Fortnightly Scheme Portfolio",
+   "Notice (Monthly & Fortnightly Portfolio)",
+   "Scheme Annual Report",
+   "Scheme Performance Summary",
+   "Forms & Disclosures",
+   "Equity"
+  ],
+  "xhr": [
+   "GET https://www.hdfcfund.com/_next/data/CEDvrfyvmoCIMWsQAIDyq/statutory-disclosure/portfolio/monthly-portfolio.json?type=monthly-portfolio ",
+   "POST https://cms.hdfcfund.com/en/hdfc/api/v2/disclosures/portfolioMonths ------WebKitFormBoundaryM2T2bAPY1svshDWx\r\nContent-Disposition: form-data; name=\"year\"\r\n\r\n2026\r\n------WebKitFormBoundaryM2T2bAPY1svshDWx\r\nContent-Dispo",
+   "POST https://cms.hdfcfund.com/en/hdfc/api/v2/disclosures/monthfortportfolio ------WebKitFormBoundaryC9DeAClK8t7ktZ5k\r\nContent-Disposition: form-data; name=\"year\"\r\n\r\n2026\r\n------WebKitFormBoundaryC9DeAClK8t7ktZ5k\r\nContent-Dispo"
+  ],
+  "text": "Skip to Content HDFC Flexi Cap Fund 5Y : 15.51% HDFC Mid Cap Fund 5Y : 17.07% HDFC Small Cap Fund 5Y : 13.06% HDFC Focused Fund 5Y : 15.89% HDFC Flexi Cap Fund 10Y : 15.29% HDFC Mid Cap Fund 10Y : 16.29% HDFC Small Cap Fund 10Y : 16.37% HDFC Focused Fund 10Y : 14.33% HDFC Flexi Cap Fund 5Y : 15.51% HDFC Mid Cap Fund 5Y : 17.07% HDFC Small Cap Fund 5Y : 13.06% HDFC Focused Fund 5Y : 15.89% HDFC Flexi Cap Fund 10Y : 15.29% HDFC Mid Cap Fund 10Y : 16.29% HDFC Small Cap Fund 10Y : 16.37% HDFC Focused Fund 10Y : 14.33% Funds Learn Calculators Services About Us Distributor Corner Search mutual funds Trending Searches Popular Funds View All I N V E S T / L O G I N Home > Statutory Disclosures > Sch"
+ },
+ "barodabnp": {
+  "url": "https://www.barodabnpparibasmf.in/downloads/monthly-portfolio-scheme",
+  "status": 200,
+  "title": "Baroda BNP | Monthly Portfolio of Scheme | MF India | SIP Investment",
+  "n_links": 178,
+  "file_links": [
+   [
+    "DOWNLOAD",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "Copy Link",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "WhatsApp",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "LinkedIn",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "X",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "Facebook",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "DOWNLOAD",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/YR56_20824.xlsx"
+   ],
+   [
+    "Copy Link",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/YR56_20824.xlsx"
+   ],
+   [
+    "WhatsApp",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/YR56_20824.xlsx"
+   ],
+   [
+    "LinkedIn",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/YR56_20824.xlsx"
+   ],
+   [
+    "X",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/YR56_20824.xlsx"
+   ],
+   [
+    "Facebook",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/YR56_20824.xlsx"
+   ],
+   [
+    "DOWNLOAD",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/YR54_20823.xlsx"
+   ],
+   [
+    "Copy Link",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/YR54_20823.xlsx"
+   ],
+   [
+    "WhatsApp",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/YR54_20823.xlsx"
+   ]
+  ],
+  "portfolio_links": [
+   [
+    "A+",
+    "https://www.barodabnpparibasmf.in/downloads/monthly-portfolio-scheme#"
+   ],
+   [
+    "A-",
+    "https://www.barodabnpparibasmf.in/downloads/monthly-portfolio-scheme#"
+   ],
+   [
+    "MONTHLY PORTFOLIO OF SCHEME",
+    "https://www.barodabnpparibasmf.in/downloads/monthly-portfolio-scheme"
+   ],
+   [
+    "Click here",
+    "https://www.barodabnpparibasmf.in/downloads/midmonth-portfolio-scheme"
+   ],
+   [
+    "DOWNLOAD",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "Copy Link",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "WhatsApp",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "LinkedIn",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "X",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ],
+   [
+    "Facebook",
+    "https://www.barodabnpparibasmf.in/assets/download_documents/BOBBNPMF_Monthly_Portfolio_31-10-2026_20825.xls"
+   ]
+  ],
+  "selects": [
+   {
+    "id": "categories",
+    "name": "",
+    "opts": [
+     "Select a page",
+     "Scheme Related Documents",
+     "Forms for Download",
+     "Other Documents/Reports"
+    ]
+   },
+   {
+    "id": "subCategories",
+    "name": "",
+    "opts": [
+     "Select Sub-Categories"
+    ]
+   }
+  ],
+  "comboboxes": [],
+  "buttons": [
+   "Equity Funds",
+   "Downloads",
+   "DOWNLOADS",
+   "MONTHLY PORTFOLIO OF SCHEME",
+   "2026",
+   "2025",
+   "2024",
+   "2023",
+   "2022",
+   "DOWNLOAD",
+   "DOWNLOAD",
+   "DOWNLOAD",
+   "DOWNLOAD",
+   "DOWNLOAD",
+   "DOWNLOAD",
+   "Total Expense Ratio of Mutual Fund Schemes",
+   "Equity Funds",
+   "DOWNLOADS"
+  ],
+  "xhr": [],
+  "text": "Call Back Locate Us Compare INVESTOR PARTNER The Fortnightly Portfolio of Schemes of Baroda BNP Paribas Mutual Fund for the fortnight ended, 15th November 2026 is hosted on the website, under the Downloads section>>> Portfolio of Scheme and on the AMFI website (www.amfiindia.com). Unit holders may request a physical or electronic copy through SMS, email, telephone or written request. A+ A- KYC CENTER FAQS DOWNLOAD APP Together for more ABOUT US OUR FUNDS LEARN AND INVEST INVESTOR LOGIN HOME DOWNLOADS MONTHLY PORTFOLIO OF SCHEME MONTHLY PORTFOLIO OF SCHEME Select Categories Select a page Scheme Related Documents Forms for Download Other Documents/Reports Select Sub-Categories Select Sub-Categ"
+ }
+}

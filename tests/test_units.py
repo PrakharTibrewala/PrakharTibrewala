@@ -16,6 +16,8 @@ from mflens.runner import last_n_month_ends
     ("maslf_oct2026.xlsx", date(2026, 10, 31)),
     ("dsp-monthend-portfolio-as-on-28-february-2026.zip", date(2026, 2, 28)),
     ("Monthly-Portfolio-June-2013.xls", date(2013, 6, 30)),
+    ("Monthly Portfolio-31 03 26", date(2026, 3, 31)),
+    ("NIMF-MONTHLY-PORTFOLIO-31-July-26.xls", date(2026, 7, 31)),
     ("no date here.xlsx", None),
 ])
 def test_find_month(text, expected):
