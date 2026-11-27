@@ -877,7 +877,7 @@
   }
  },
  "zerodha": {
-  "error": "Error('Page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.zerodhafundhouse.com/resources/disclosures?source=footer\\nCall log:\\n  - navigating to \"https://www.zerodhafundhouse.com/resources/disclosures?source=footer\", waiting until \"domcontentloaded\"\\n')"
+  "error": "Error('Page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://zerodhafundhouse.com/resources/disclosures\\nCall log:\\n  - navigating to \"https://zerodhafundhouse.com/resources/disclosures\", waiting until \"domcontentloaded\"\\n')"
  },
  "uti": {
   "refs": 0,
