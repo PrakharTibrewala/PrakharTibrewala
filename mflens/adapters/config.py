@@ -72,5 +72,5 @@ ADAPTER_CONFIG: dict[str, dict] = {
     "uti": {"adapter": "uti_api", "note": "consolidated ZIP via /api/get-consolidate-portfolio-disclosure"},
     "wealthco": {"adapter": "link_page", "pages": ["https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/"], "browser": True, "month_from": "both", "capture_xhr": True, "clicks": ["text=/^\\s*monthly\\s*portfolio/i", "text=/^\\s*portfolios?\\s*$/i", "text=/portfolio\\s*disclosure/i", "text=/^\\s*monthly\\s*$/i"]},
     "whiteoak": {"adapter": "whiteoak_api", "per_scheme_files": True},
-    "zerodha": {"adapter": "link_page", "pages": ["https://www.zerodhafundhouse.com/resources/disclosures?source=footer"], "browser": True, "month_from": "both", "capture_xhr": True, "clicks": ["text=/^\\s*monthly\\s*portfolio/i", "text=/^\\s*portfolios?\\s*$/i", "text=/portfolio\\s*disclosure/i", "text=/^\\s*monthly\\s*$/i"], "enabled": False, "note": "PENDING: site redirects www.zerodhafundhouse.com -> zerodhafundhouse.com (host not yet allowlisted)."},
+    "zerodha": {"adapter": "link_page", "pages": ["https://zerodhafundhouse.com/resources/disclosures"], "browser": True, "capture_xhr": True, "clicks": ["text=/portfolio/i"], "month_from": "both"},
 }

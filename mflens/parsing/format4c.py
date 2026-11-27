@@ -28,7 +28,7 @@ COLS = {
     "isin": r"^isin",
     "industry": r"industry|rating|sector",
     "quantity": r"quantity|no\.?\s*of\s*(shares|units)|^units$|^qty",
-    "mv": r"market\s*(/|and|&)?\s*(fair)?\s*value|market\s*value|fair\s*value|value\s*\(",
+    "mv": r"mkt\.?\s*val|market\s*(/|and|&)?\s*(fair)?\s*value|market\s*value|fair\s*value|value\s*\(",
     "pct": r"%\s*(to|of)\s*(net\s*assets?|nav|aum|net\s*asset\s*value)|%\s*to\s*nav|%\s*of\s*nav|% to net|^%$|percentage",
 }
 EXTRA_COLS = r"ytm|ytc|yield|maturity|put|call|coupon|duration|code"
@@ -44,9 +44,9 @@ SECTION_TYPES = [
     (r"gold|silver|commodit", "commodity"),
     (r"equity|shares|listed|awaiting\s*listing|unlisted|foreign\s*securit|overseas|adr|gdr|warrant|rights", "equity"),
 ]
-TOTAL_RX = re.compile(r"^\s*(sub[\s-]*total|total|grand\s*total|net\s*assets|nil)\b", re.I)
+TOTAL_RX = re.compile(r"^\s*(sub[\s_-]*total|total|grand[\s_]*total|net\s*assets|nil)\b|\btotal\s*$", re.I)
 NOTES_RX = re.compile(r"hedging\s*positions?\s*through|other\s*than\s*hedging|^notes?\b|notes?\s*(&|and)\s*symbols|disclosure\s*(in|for|of)\s*derivative|^\s*(\(|\d)?\s*(\d|[a-z])?\)?\s*(total\s*)?npa|^\s*\*+\s|^\s*#|^\s*\^|^\s*~|^\s*@|^\s*\$|^\s*##|industry classification|^\s*scheme\s*name\s*$", re.I)
-GRAND_RX = re.compile(r"grand\s*total|^\s*net\s*assets\s*$|total\s*net\s*assets", re.I)
+GRAND_RX = re.compile(r"grand[\s_]*total|^\s*net\s*assets\s*$|total\s*net\s*assets", re.I)
 
 
 @dataclass
@@ -251,7 +251,7 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> Parse
 
         # totals
         label = name or first_text
-        if TOTAL_RX.match(label) and not isin:
+        if TOTAL_RX.search(label) and not isin:
             if GRAND_RX.search(label):
                 grand_pct, grand_mv = pct, mv
                 break                      # everything after the grand total is notes/annexures
@@ -296,6 +296,8 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> Parse
     elif vals:
         s = sum(vals)
         pct_unit = "percent" if 50 <= s <= 150 else "fraction" if 0.5 <= s <= 1.5 else None
+        if pct_unit is None and max(abs(v) for v in vals) <= 1.0 and 0.5 <= s <= 3:
+            pct_unit = "fraction"        # every weight <= 1 can't be a percent-format equity portfolio summing to ~100
     if pct_unit is None and vals:
         problems.append(f"cannot decide % unit (grand_total={grand_pct}, sum={sum(vals):.4f})")
     for h in holdings:

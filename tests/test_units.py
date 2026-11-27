@@ -55,3 +55,24 @@ def test_cap_period(url, period):
 def test_month_window_respects_disclosure_deadline():
     assert last_n_month_ends(2, today=date(2026, 11, 5)) == [date(2026, 8, 31), date(2026, 9, 30)]
     assert last_n_month_ends(2, today=date(2026, 11, 25)) == [date(2026, 9, 30), date(2026, 10, 31)]
+
+
+def test_total_row_variants():
+    from mflens.parsing.format4c import TOTAL_RX, GRAND_RX
+    for lbl in ["Sub Total", "Total", "GRAND_TOTAL", "EQUITY & EQUITY RELATED TOTAL", "PORTFOLIO TOTAL"]:
+        assert TOTAL_RX.search(lbl), lbl
+    assert GRAND_RX.search("GRAND_TOTAL") and GRAND_RX.search("Grand Total") and not GRAND_RX.search("PORTFOLIO TOTAL")
+
+
+def test_company_named_total_with_isin_is_a_holding():
+    import pandas as pd
+    from mflens.parsing.format4c import parse_sheet
+    df = pd.DataFrame([["Scheme X", None, None, None, None, None], ["Portfolio as on 31 October 2026", None, None, None, None, None],
+                       ["Name of Instrument", "ISIN", "Industry", "Quantity", "Market value (Rs. in Lakhs)", "% to NAV"],
+                       ["Equity", None, None, None, None, None],
+                       ["Total Energies Ltd", "INE040A01034", "Oil", 10, 50.0, 50.0],
+                       ["Other Co", "INE002A01018", "Oil", 10, 50.0, 50.0],
+                       ["Grand Total", None, None, None, 100.0, 100.0]], dtype=object)
+    s = parse_sheet("t", df)
+    assert [h.instrument_name for h in s.holdings] == ["Total Energies Ltd", "Other Co"]
+    assert s.reported_total_pct == 100.0

@@ -5,6 +5,7 @@ from . import rawstore
 from .matching import SchemeMatcher
 from .parsing import format4c
 from .qa import raise_issue
+from .dates import month_end
 
 log = logging.getLogger(__name__)
 
@@ -49,8 +50,9 @@ def load_portfolio_file(conn, raw: dict, *, expected_month_end=None) -> dict:
         if not sh.is_portfolio:
             stats["skipped_non_portfolio"] += 1
             continue
-        as_of = sh.as_of or expected_month_end
-        if sh.as_of and expected_month_end and sh.as_of != expected_month_end:
+        # period key = calendar month-end of the month covered; printed date kept verbatim
+        as_of = month_end(sh.as_of.year, sh.as_of.month) if sh.as_of else expected_month_end
+        if sh.as_of and expected_month_end and as_of != expected_month_end:
             raise_issue(conn, "as_of_mismatch", "warning", amc_id=raw["amc_id"], raw_file_id=raw["raw_file_id"],
                         as_of_date=expected_month_end,
                         details={"sheet": sh.sheet_name, "date_in_sheet": sh.as_of, "expected": expected_month_end},
@@ -75,8 +77,8 @@ def load_portfolio_file(conn, raw: dict, *, expected_month_end=None) -> dict:
             (sid, as_of, raw["raw_file_id"], sh.sheet_name, sh.scheme_title or " | ".join(sh.title_lines[:2]), sh.pct_unit,
              sh.value_unit, sh.reported_total_pct, _lakh(sh.reported_net_assets, sh.value_unit), len(sh.holdings),
              format4c.PARSER_VERSION)).fetchone()["snapshot_id"]
-        conn.execute("UPDATE portfolio_snapshot SET title_candidates=%s, match_method=%s, match_score=%s WHERE snapshot_id=%s",
-                     (cands, method, sc, snap))
+        conn.execute("UPDATE portfolio_snapshot SET title_candidates=%s, match_method=%s, match_score=%s, printed_as_of=%s WHERE snapshot_id=%s",
+                     (cands, method, sc, sh.as_of, snap))
         conn.execute("DELETE FROM holding WHERE snapshot_id=%s", (snap,))
         with conn.cursor() as cur:
             cur.executemany(
@@ -108,6 +110,7 @@ def _title_candidates(sh) -> list[str]:
     out = []
     for line in [sh.scheme_title or ""] + sh.title_lines[:12]:
         for part in line.split(" | "):
+            part = re.sub(r"^[A-Z0-9]{2,6}\s*[-–]\s*(?=[A-Za-z])", "", part.strip(" :"))   # 'IB33-GROWW NIFTY 200 ETF'
             part = part.strip(" :")
             if len(part) >= 6 and not BOILER.search(part) and part not in out and re.search(r"[A-Za-z]{3}", part):
                 out.append(part)

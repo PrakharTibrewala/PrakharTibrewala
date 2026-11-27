@@ -20,7 +20,7 @@ with db.connect() as c:
              COUNT(DISTINCT (snap.scheme_id, snap.as_of_date)) FILTER (WHERE recon_status='pass') scheme_months_pass,
              (SELECT COUNT(*) FROM qa_issue q WHERE q.amc_id=s.amc_id AND q.status='open') qa_open
       FROM s LEFT JOIN snap ON snap.amc_id=s.amc_id LEFT JOIN live ON live.amc_id=s.amc_id
-      GROUP BY 1,2,3 ORDER BY live_ab DESC""", (W,)).fetchall()
+      GROUP BY s.short_code, s.amfi_mf_label, live.n, s.amc_id ORDER BY live_ab DESC""", (W,)).fetchall()
     tot = c.execute("""SELECT check_name, severity, COUNT(*) n FROM qa_issue WHERE status='open' GROUP BY 1,2 ORDER BY 3 DESC""").fetchall()
     h = c.execute("SELECT COUNT(*) n, COUNT(DISTINCT isin) i FROM holding").fetchone()
 
