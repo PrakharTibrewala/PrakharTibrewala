@@ -40,23 +40,25 @@
   "hosts": []
  },
  "abakkus": {
-  "refs": 54,
-  "window_months": 6,
+  "refs": 3,
+  "window_months": 1,
   "missing": [
    "2025-11-30",
    "2025-12-31",
    "2026-01-31",
    "2026-02-28",
    "2026-03-31",
-   "2026-07-31"
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30"
   ],
   "sample": {
-   "2026-09-30": [
-    "https://www.abakkusmf.com/uploads/Disclosure_of_AUM_by_Geography_September_05d4b8a8e0.xlsb"
-   ],
    "2026-10-31": [
-    "https://www.abakkusmf.com/uploads/Abakkus_MF_Scheme_Dashboard_Oct_2026_ce50a996b9.xlsx",
-    "https://www.abakkusmf.com/uploads/Abakkus_Small_Cap_Fund_October_2026_5561131d51.xlsx"
+    "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls",
+    "https://www.abakkusmf.com/uploads/Abakkus_MF_Scheme_Dashboard_Oct_2026_ce50a996b9.xlsx"
    ]
   },
   "hosts": [
@@ -665,24 +667,22 @@
   ]
  },
  "pgim": {
-  "refs": 0,
-  "window_months": 0,
-  "missing": [
-   "2025-11-30",
-   "2025-12-31",
-   "2026-01-31",
-   "2026-02-28",
-   "2026-03-31",
-   "2026-04-30",
-   "2026-05-31",
-   "2026-06-30",
-   "2026-07-31",
-   "2026-08-31",
-   "2026-09-30",
-   "2026-10-31"
-  ],
-  "sample": {},
-  "hosts": []
+  "refs": 1563,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://www.pgimindia.com/api/v1/brochure/about-us/image/PGIM%20INDIA%20HEALTHCARE%20FUND%20Sep%202026.xlsx",
+    "https://www.pgimindia.com/api/v1/brochure/about-us/image/PGIM%20INDIA%20SMALL%20CAP%20FUND%20Sep%202026.xlsx"
+   ],
+   "2026-10-31": [
+    "https://www.pgimindia.com/api/v1/brochure/about-us/image/PGIM%20INDIA%20SMALL%20CAP%20FUND%20Oct%202026.xlsx",
+    "https://www.pgimindia.com/api/v1/brochure/about-us/image/PGIM%20INDIA%20RETIREMENT%20FUND%20Oct%202026.xlsx"
+   ]
+  },
+  "hosts": [
+   "www.pgimindia.com"
+  ]
  },
  "quant": {
   "refs": 22,
@@ -900,24 +900,22 @@
   "hosts": []
  },
  "whiteoak": {
-  "refs": 0,
-  "window_months": 0,
-  "missing": [
-   "2025-11-30",
-   "2025-12-31",
-   "2026-01-31",
-   "2026-02-28",
-   "2026-03-31",
-   "2026-04-30",
-   "2026-05-31",
-   "2026-06-30",
-   "2026-07-31",
-   "2026-08-31",
-   "2026-09-30",
-   "2026-10-31"
-  ],
-  "sample": {},
-  "hosts": []
+  "refs": 300,
+  "window_months": 12,
+  "missing": [],
+  "sample": {
+   "2026-09-30": [
+    "https://content.whiteoakamc.com/WOC_Aggressive_Hybrid_Fund_Sept_2026_bb46d99298.xlsx",
+    "https://content.whiteoakamc.com/WOC_Balanced_Advantage_Fund_Sept_2026_8f98dd956f.xlsx"
+   ],
+   "2026-10-31": [
+    "https://content.whiteoakamc.com/WOC_Largecap_Fund_Oct_2026_d6ca4c5ecf.xlsx",
+    "https://content.whiteoakamc.com/WOC_Flexicap_Fund_Oct_2026_642142296d.xlsx"
+   ]
+  },
+  "hosts": [
+   "content.whiteoakamc.com"
+  ]
  },
  "union": {
   "error": "Error('Page.goto: net::ERR_CONNECTION_RESET at https://www.unionmf.com/about-us/downloads/monthly-portfolio\\nCall log:\\n  - navigating to \"https://www.unionmf.com/about-us/downloads/monthly-portfolio\", waiting until \"domcontentloaded\"\\n')"

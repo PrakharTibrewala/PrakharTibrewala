@@ -19,7 +19,7 @@ from typing import Any
 import pandas as pd
 from dateutil import parser as dparser
 
-PARSER_VERSION = "format4c-1.0"
+PARSER_VERSION = "format4c-1.1"
 ISIN_RX = re.compile(r"\b(IN[A-Z0-9]{9}\d)\b")
 ANY_ISIN_RX = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
 
@@ -194,7 +194,8 @@ def _section_type(path: list[str], name: str) -> str:
     return "other"
 
 
-def parse_sheet(sheet_name: str, df: pd.DataFrame) -> ParsedSheet:
+def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> ParsedSheet:
+    df = df.reset_index(drop=True)
     problems: list[str] = []
     hi = _find_header(df)
     title_lines = []
@@ -267,7 +268,7 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame) -> ParsedSheet:
                     path = [heading] if re.search(r"equity|debt|money|other|derivative|reit|invit|mutual|treps|cash|gold|silver", heading, re.I) else path + [heading]
             continue
         if not isin and not label:
-            problems.append(f"row {i + 1}: values without a label {cells}")
+            problems.append(f"row {row_offset + i + 1}: values without a label {cells}")
             continue
         row_text = " ".join(c for c in (label, isin_cell, cells[cols["industry"]] if "industry" in cols and cols["industry"] < len(cells) else "") if c)
         if not isin and DERIV_ROW_RX.search(row_text):
@@ -280,7 +281,7 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame) -> ParsedSheet:
                     itype = it
         extra = {h: (_num(row[j]) if _num(row[j]) is not None else _s(row[j]) or None) for h, j in extras.items() if j < len(row)}
         holdings.append(ParsedHolding(
-            source_row=i + 1, section=" > ".join(path), instrument_type=itype,
+            source_row=row_offset + i + 1, section=" > ".join(path), instrument_type=itype,
             instrument_name=label or None, isin=isin,
             industry_or_rating=(cells[cols["industry"]] or None) if "industry" in cols and cols["industry"] < len(cells) else None,
             quantity=qty, market_value=mv, pct_raw=pct, extra={k: v for k, v in extra.items() if v is not None}))
@@ -300,11 +301,43 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame) -> ParsedSheet:
     for h in holdings:
         if h.pct_raw is not None and pct_unit:
             h.pct_nav = h.pct_raw * (100.0 if pct_unit == "fraction" else 1.0)
-    return ParsedSheet(sheet_name, title_lines, scheme_title, as_of, hi + 1, {**cols, **{f"extra:{k}": v for k, v in extras.items()}},
+    return ParsedSheet(sheet_name, title_lines, scheme_title, as_of, row_offset + hi + 1, {**cols, **{f"extra:{k}": v for k, v in extras.items()}},
                        value_unit, pct_unit,
                        None if grand_pct is None else grand_pct * (100.0 if pct_unit == "fraction" else 1.0),
                        grand_mv, holdings, problems)
 
 
+BLOCK_MARK_RX = re.compile(r"scheme\s*code\s*\w*\s*starts", re.I)
+
+
+def split_blocks(name: str, df: pd.DataFrame) -> list[tuple[str, pd.DataFrame]]:
+    """Some AMCs (e.g. UTI) stack many schemes in one sheet. Split at explicit 'SCHEME CODE xxx STARTS' markers,
+    else after a grand-total row that is followed by another header row. Block names keep the source sheet name;
+    row numbers stay true to the original sheet (index preserved)."""
+    texts = [" ".join(_s(v) for v in df.iloc[i].tolist()) for i in range(len(df))]
+    starts = [i for i, t in enumerate(texts) if BLOCK_MARK_RX.search(t)]
+    if len(starts) < 2:
+        hdr_rows = [i for i in range(len(df)) if re.search(COLS["isin"], " ".join(_s(v).lower() for v in df.iloc[i].tolist()))
+                    and re.search(COLS["pct"], " ".join(_s(v).lower() for v in df.iloc[i].tolist()))]
+        if len(hdr_rows) < 2:
+            return [(name, df)]
+        starts = [0]
+        for h in hdr_rows[1:]:
+            g = max((i for i in range(starts[-1], h) if GRAND_RX.search(texts[i])), default=None)
+            if g is not None:
+                starts.append(g + 1)
+    starts = sorted(set(starts))
+    out = []
+    for k, st in enumerate(starts):
+        en = starts[k + 1] if k + 1 < len(starts) else len(df)
+        m = re.search(r"scheme\s*code\s*(\w+?)\s*starts", texts[st], re.I)
+        out.append((f"{name}#{m.group(1) if m else k + 1}", df.iloc[st:en]))
+    return out
+
+
 def parse_workbook(path: Path, kind: str) -> list[ParsedSheet]:
-    return [parse_sheet(name, df) for name, df in read_workbook(path, kind).items()]
+    out = []
+    for name, df in read_workbook(path, kind).items():
+        for bname, bdf in split_blocks(name, df):
+            out.append(parse_sheet(bname, bdf, row_offset=bdf.index[0] if len(bdf) else 0))
+    return out

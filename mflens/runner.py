@@ -37,6 +37,7 @@ def run_amc(short_code: str, months: list[date], *, reload: bool = False) -> dic
             for me in months:
                 raise_issue(conn, "month_missing", "error", amc_id=amc["amc_id"], as_of_date=me,
                             details={"reason": res["status"]}, dedupe=f"miss:{short_code}:{me}")
+            recon.coverage_gaps(conn, amc["amc_id"], months)
             conn.commit()
             return res
         adapter = REGISTRY[cfg["adapter"]](amc, cfg)
@@ -94,6 +95,7 @@ def run_amc(short_code: str, months: list[date], *, reload: bool = False) -> dic
             conn.commit()
         loader.continuity_pass(conn, amc["amc_id"])
         recon.reconcile(conn, amc_id=amc["amc_id"])
+        res["scheme_months_absent"] = recon.coverage_gaps(conn, amc["amc_id"], months)
         _note(conn, amc, res["status"])
         conn.commit()
         return res

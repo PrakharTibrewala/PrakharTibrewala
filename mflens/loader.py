@@ -41,6 +41,9 @@ def load_portfolio_file(conn, raw: dict, *, expected_month_end=None) -> dict:
                     as_of_date=expected_month_end, details={"error": repr(e)[:500]}, dedupe=f"parse:{raw['raw_file_id']}")
         return stats
     matcher = SchemeMatcher(conn, raw["amc_id"], _brands(conn, raw["amc_id"]))
+    # a re-parse may change sheet/block names (e.g. stacked-scheme splitting): drop snapshots that no longer exist
+    conn.execute("DELETE FROM portfolio_snapshot WHERE raw_file_id=%s AND NOT (sheet_name = ANY(%s))",
+                 (raw["raw_file_id"], [sh.sheet_name for sh in sheets if sh.is_portfolio]))
     for sh in sheets:
         stats["sheets"] += 1
         if not sh.is_portfolio:
@@ -98,7 +101,7 @@ def load_portfolio_file(conn, raw: dict, *, expected_month_end=None) -> dict:
     return stats
 
 
-BOILER = re.compile(r"portfolio\s*statement|as\s*(on|at)\b|back\s*to\s*index|registered\s*office|\bcin\b|asset\s*management\s*(company|co)|investment\s*manager|^scheme\s*name\s*:?$|^\(?an?\s+open|^\d+$|^mutual\s*fund$|monthly\s*portfolio|trustee|sponsor|^\(?(an?\s+)?(open|close)[\s-]*ended", re.I)
+BOILER = re.compile(r"portfolio\s*statement|as\s*(on|at)\b|back\s*to\s*index|registered\s*office|\bcin\b|asset\s*management\s*(company|co)|investment\s*manager|^scheme\s*name\s*:?$|^\(?an?\s+open|^\d+$|^mutual\s*fund$|monthly\s*portfolio|trustee|sponsor|^\(?(an?\s+)?(open|close)[\s-]*ended|scheme\s*code\s*\w*\s*starts|provisional\s*and\s*unaudited", re.I)
 
 
 def _title_candidates(sh) -> list[str]:

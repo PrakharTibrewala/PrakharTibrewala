@@ -102,3 +102,27 @@ def reconcile(conn, *, amc_id: int | None = None, snapshot_ids: list[int] | None
                     details={"snapshot_ids": r["ids"], "note": "v_portfolio uses the most recently loaded passing snapshot"},
                     dedupe=f"ds:{r['scheme_id']}:{r['as_of_date']}")
     return out
+
+
+def coverage_gaps(conn, amc_id: int, months) -> int:
+    """Every live in-scope (A/B) scheme x month with no snapshot gets a QA reason. Nothing is silently absent."""
+    rows = conn.execute("""
+        SELECT s.scheme_id, s.scheme_name, m::date AS me,
+               EXISTS (SELECT 1 FROM portfolio_snapshot p JOIN raw_file r USING (raw_file_id)
+                       WHERE r.amc_id=s.amc_id AND p.as_of_date=m::date) AS amc_has_month
+        FROM scheme s, unnest(%s::date[]) m
+        WHERE s.amc_id=%s AND s.is_live AND s.scheme_type='Open Ended' AND s.scope_tier IN ('A','B')
+          AND (s.launch_date IS NULL OR s.launch_date <= m::date)
+          AND NOT EXISTS (SELECT 1 FROM portfolio_snapshot p WHERE p.scheme_id=s.scheme_id AND p.as_of_date=m::date)""",
+        (list(months), amc_id)).fetchall()
+    for r in rows:
+        reason = ("AMC files for this month were loaded but no sheet was mapped to this scheme "
+                  "(not disclosed in file, or an unmapped sheet in scheme_unmapped)") if r["amc_has_month"] else \
+                 "no portfolio file for this AMC-month (see month_missing)"
+        raise_issue(conn, "scheme_month_absent", "error", amc_id=amc_id, scheme_id=r["scheme_id"], as_of_date=r["me"],
+                    details={"scheme": r["scheme_name"], "reason": reason}, dedupe=f"sma:{r['scheme_id']}:{r['me']}")
+    # resolve gaps that have since been filled
+    conn.execute("""UPDATE qa_issue q SET status='resolved', resolution_note='snapshot loaded'
+                    WHERE q.check_name='scheme_month_absent' AND q.status='open' AND q.amc_id=%s
+                      AND EXISTS (SELECT 1 FROM portfolio_snapshot p WHERE p.scheme_id=q.scheme_id AND p.as_of_date=q.as_of_date)""", (amc_id,))
+    return len(rows)

@@ -119,3 +119,72 @@ class QuantApiAdapter(Adapter):
                 if me:
                     refs.append(FileRef(urljoin("https://quantmutual.com/", href), me, text))
         return refs
+
+
+@register("whiteoak_api")
+class WhiteOakAdapter(Adapter):
+    """WhiteOak: Strapi CMS /api/scheme-portfolios (one file per scheme per month, period='Monthly')."""
+    URL = "https://cms.whiteoakamc.com/api/scheme-portfolios"
+
+    def discover(self):
+        refs, oldest = [], min(_window())
+        for page in range(1, 40):
+            r = fetch.get(self.URL, params={"pagination[page]": page, "pagination[pageSize]": 100, "populate": "*",
+                                            "sort[0]": "published_date:desc", "filters[period][$eq]": "Monthly"})
+            data = r.json().get("data") or []
+            if not data:
+                break
+            for d in data:
+                a = d["attributes"]
+                f = ((a.get("doc_file") or {}).get("data") or {}).get("attributes") or {}
+                url = f.get("url") or a.get("doc_link")
+                me = find_month(a.get("doc_name", "")) or find_month(f.get("name", ""))
+                if url and me and not re_fortnight(a.get("doc_name", "")):
+                    refs.append(FileRef(url if url.startswith("http") else "https://cms.whiteoakamc.com" + url, me, a.get("doc_name", "")))
+            dates = [d["attributes"].get("published_date") or "" for d in data]
+            if dates and min(dates) < str(oldest):
+                break
+        return refs
+
+
+@register("pgim_api")
+class PgimAdapter(Adapter):
+    """PGIM India: /api/v1/brochure/published/disclosure (monthly-portfolio section, all tabs)."""
+    URL = "https://www.pgimindia.com/api/v1/brochure/published/disclosure"
+
+    def discover(self):
+        r = fetch.get(self.URL, method="POST", json={"headerId": 2, "sectionId": self.cfg.get("section", "SECTION_747960037"),
+                                                     "source": "W", "branchCode": None})
+        refs = []
+        for tab in r.json().get("data") or []:
+            for c in tab.get("content") or []:
+                title, path = c.get("title") or "", c.get("pdfPath") or ""
+                if not path.lower().endswith((".xls", ".xlsx", ".xlsb", ".zip")) or re_fortnight(title):
+                    continue
+                me = find_month(c.get("dateMonthYear") or "") or find_month(title)
+                if me:
+                    refs.append(FileRef(path.replace(" ", "%20"), me, title))
+        return refs
+
+
+def re_fortnight(s: str) -> bool:
+    import re as _re
+    return bool(_re.search(r"fortnight|half[\s-]*year|weekly|daily|adhoc|ad-hoc", s or "", _re.I))
+
+
+@register("uti_api")
+class UtiAdapter(Adapter):
+    """UTI: /api/get-consolidate-portfolio-disclosure?year=YYYY&month=Name -> ZIP of all scheme portfolios."""
+
+    def discover(self):
+        import calendar
+        refs = []
+        for me in _window():
+            r = fetch.get("https://www.utimf.com/api/get-consolidate-portfolio-disclosure",
+                          params={"year": me.year, "month": calendar.month_name[me.month]})
+            for row in r.json().get("rows") or []:
+                url = row.get("doc") or row.get("url")
+                fm = find_month(row.get("name", "")) or find_month(url or "")
+                if url and fm == me:
+                    refs.append(FileRef(url, me, row.get("name", "")))
+        return refs
