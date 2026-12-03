@@ -188,3 +188,148 @@ class UtiAdapter(Adapter):
                 if url and fm == me:
                     refs.append(FileRef(url, me, row.get("name", "")))
         return refs
+
+
+@register("trust_api")
+class TrustApiAdapter(Adapter):
+    """Trust MF: /api/api/Trust/GetData (disclosuresweb.xml / GetDisclosureByType, slug portfolio-monthly-disclosure).
+    Month-end is read from the title ("... as on 31.10.2026"); file names after Feb-2026 carry no date."""
+    URL = "https://www.trustmf.com/api/api/Trust/GetData"
+
+    def discover(self):
+        from urllib.parse import quote
+        r = fetch.get(self.URL, method="POST", json={
+            "systemQueryFileName": "disclosuresweb.xml", "tagName": "GetDisclosureByType", "searchField": "", "searchValue": "",
+            "sortField": "uploaddate", "sortDirection": "DESC", "replaceField": "_slug_", "replaceValue": "portfolio-monthly-disclosure"},
+            headers={"Origin": "https://www.trustmf.com", "Referer": "https://www.trustmf.com/disclosures"})
+        r.raise_for_status()
+        refs = []
+        for x in r.json().get("resultSetArray") or []:
+            title, url = x.get("title") or "", x.get("fileurl") or ""
+            me = find_month(title)
+            if me and url and not re_fortnight(title) and url.lower().endswith((".xls", ".xlsx", ".xlsb", ".zip")):
+                refs.append(FileRef(quote(url, safe=":/?=&%"), me, title))
+        return refs
+
+
+@register("navi_api")
+class NaviAdapter(Adapter):
+    """Navi: WordPress REST nv/v1/documents (category 884 = Monthly portfolio), one file per scheme.
+    Needs the page's WP nonce. The month-end is read from each file's title, never from the request."""
+    PAGE = "https://navi.com/mutual-fund/downloads/portfolio/"
+
+    def discover(self):
+        import calendar, html, re as _re
+        page = fetch.get(self.PAGE).text
+        nonce = _re.search(r'navi_property = \{[^}]*"nonce":"(\w+)"', page).group(1)
+        refs = []
+        for me in _window():
+            fy = f"{me.year}-{me.year + 1}" if me.month >= 4 else f"{me.year - 1}-{me.year}"
+            r = fetch.get("https://navi.com/wp-json/nv/v1/documents", method="POST",
+                          data={"financial_year": fy, "value": calendar.month_name[me.month], "category": "884",
+                                "type": "Monthly", "order": "DESC"},
+                          headers={"WP-NONCE": nonce, "X-Requested-With": "XMLHttpRequest", "Referer": self.PAGE})
+            for d in r.json().get("data") or []:
+                title = html.unescape(d.get("title") or "")
+                fm = find_month(title) or find_month(d.get("url") or "")
+                if d.get("url") and fm == me and not re_fortnight(title):
+                    refs.append(FileRef(d["url"], me, title))
+        return refs
+
+
+@register("regex_page")
+class RegexPageAdapter(Adapter):
+    """Static page whose file list is embedded in the HTML/JS source (not as <a> tags).
+    cfg: pages, item_rx (regex with named groups 'title' and 'url'), include/exclude (regex on title+url),
+         month_from ('title' | 'url' | 'both')."""
+
+    def discover(self):
+        import re as _re
+        from urllib.parse import urljoin
+        from .base import DEFAULT_EXCLUDE
+        rx = _re.compile(self.cfg["item_rx"], _re.S)
+        inc = _re.compile(self.cfg.get("include", "."), _re.I)
+        exc = _re.compile(self.cfg.get("exclude", DEFAULT_EXCLUDE), _re.I)
+        refs = []
+        for page in self.cfg["pages"]:
+            r = fetch.get(page)
+            for m in rx.finditer(r.text):
+                title, url = m.group("title").strip(), urljoin(str(r.url), m.group("url").replace("\\/", "/")).replace(" ", "%20")
+                blob = f"{title} {url}"
+                if not inc.search(blob) or exc.search(title) or re_fortnight(blob):
+                    continue
+                src = self.cfg.get("month_from", "both")
+                fname = url.split("?")[0].rsplit("/", 1)[-1]
+                me = (find_month(title) if src in ("title", "both") else None) or (find_month(fname) if src in ("url", "both") else None)
+                if me:
+                    refs.append(FileRef(url, me, title))
+        return refs
+
+
+@register("form_post_html")
+class FormPostHtmlAdapter(Adapter):
+    """A form endpoint that returns an HTML fragment of file anchors for one (year, month).
+    cfg: endpoint, data (dict; '{year}', '{month}', '{month_name}' placeholders), referer, include (regex on caption+href),
+         anchor_rx (optional; default <a href=...>caption</a>), base.
+    The month-end is read from each anchor's caption or file name; it is never taken from the request."""
+
+    def discover(self):
+        import calendar, re as _re
+        from html import unescape
+        from urllib.parse import urljoin, quote
+        cfg, refs = self.cfg, []
+        arx = _re.compile(cfg.get("anchor_rx", r"""<a[^>]+href=["']([^"']+)["'][^>]*>(.*?)</a>"""), _re.I | _re.S)
+        inc = _re.compile(cfg.get("include", "."), _re.I)
+        for me in _window():
+            data = {k: str(v).format(year=me.year, month=me.month, month_name=calendar.month_name[me.month])
+                    for k, v in cfg["data"].items()}
+            r = fetch.get(cfg["endpoint"], method="POST", data=data,
+                          headers={"X-Requested-With": "XMLHttpRequest", "Referer": cfg.get("referer", cfg["endpoint"])})
+            for href, cap in arx.findall(r.text):
+                cap = _re.sub(r"<[^>]+>|\s+", " ", unescape(cap)).strip()
+                url = quote(urljoin(cfg["base"], href.strip()), safe=":/?=&%")
+                if not inc.search(f"{cap} {href}") or re_fortnight(cap):
+                    continue
+                fm = find_month(cap) or find_month(href.rsplit("/", 1)[-1])
+                if fm == me:
+                    refs.append(FileRef(url, me, cap))
+        return refs
+
+
+@register("manual_drop")
+class ManualDropAdapter(Adapter):
+    """Files a person downloaded by hand from the AMC site (DECISIONS D-8b), for sites behind a CAPTCHA.
+
+    Drop the AMC's official file, unrenamed, into <raw_dir>/manual_drop/<short_code>/. The month comes from the
+    file name only; a file whose name has no month is skipped (never guessed). Optional sidecar
+    '<file>.url' holds the page/URL it was downloaded from and is kept as the label for provenance.
+    """
+    EXT = (".xls", ".xlsx", ".xlsb", ".xlsm", ".zip")
+
+    def folder(self):
+        from ..config import raw_dir
+        return raw_dir() / "manual_drop" / self.amc["short_code"]
+
+    def discover(self) -> list[FileRef]:
+        d = self.folder()
+        out = []
+        if not d.is_dir():
+            return out
+        for p in sorted(d.iterdir()):
+            if not p.is_file() or p.suffix.lower() not in self.EXT:
+                continue
+            m = find_month(p.stem)
+            if not m:
+                continue
+            side = p.with_name(p.name + ".url")
+            src = side.read_text().strip() if side.exists() else ""
+            out.append(FileRef(f"manual://{self.amc['short_code']}/{p.name}", m,
+                               label=f"{p.name} (manual drop{'; from ' + src if src else ''})", meta={"path": str(p)}))
+        return out
+
+    def download(self, conn, ref: FileRef) -> dict:
+        from .. import rawstore
+        from pathlib import Path
+        p = Path(ref.meta["path"])
+        return rawstore.store_bytes(conn, p.read_bytes(), kind="portfolio", original_name=p.name, source_url=ref.url,
+                                    amc_id=self.amc["amc_id"], period_hint=ref.month_end, content_type=None)

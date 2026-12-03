@@ -24,6 +24,41 @@ DEFAULT_EXCLUDE = (r"fortnight|half[\s_-]*year|semi[\s_-]*annual|\bannual|factsh
                    r"related[\s_-]*party|ytm[\s_-]*report|scheme[\s_-]*summary")
 
 
+# Some AMC sites encrypt their API payloads and decrypt them in the page. With cfg hook_json the page's own
+# JSON.parse is observed (read-only) and every parsed document that mentions a spreadsheet is kept, so the file
+# list the page shows the public can be read without reverse-engineering the transport.
+JSON_HOOK = """(() => { const P = JSON.parse; window.__mflJson = [];
+  JSON.parse = function (t, r) { const v = P.call(this, t, r);
+    try { if (typeof t === 'string' && /\\.(xlsx?|xlsb|zip)/i.test(t)) window.__mflJson.push(t); } catch (e) {}
+    return v; }; })();"""
+
+
+def json_file_entries(texts: list[str]) -> list[tuple[str, str]]:
+    """(label, url) for every JSON object holding a spreadsheet/zip URL; label = the object's other short strings."""
+    import json as _json
+    out = []
+    rx = re.compile(r"\.(xlsx?|xlsb|zip)(\?|#|$)", re.I)
+
+    def walk(o):
+        if isinstance(o, dict):
+            urls = [v for v in o.values() if isinstance(v, str) and rx.search(v.split("?")[0] + "?")]
+            if urls:
+                label = " | ".join(v for v in o.values() if isinstance(v, str) and v not in urls and len(v) < 200)
+                out.extend((label, u) for u in urls)
+            for v in o.values():
+                if isinstance(v, (dict, list)):
+                    walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    for t in texts:
+        try:
+            walk(_json.loads(t))
+        except Exception:
+            pass
+    return out
+
+
 @dataclass
 class FileRef:
     url: str
@@ -63,7 +98,7 @@ class Adapter:
 class LinkPageAdapter(Adapter):
     """Collect file links from one or more pages (static HTML or rendered), then classify by month.
 
-    cfg keys: pages [urls], browser (bool), include (regex), exclude (regex), clicks [css/text selectors],
+    cfg keys: follow (regex of pagination links to also read), pages [urls], page_template (url with {year} {month:02d} ..., one page per window month), browser (bool), include (regex), exclude (regex), clicks [css/text selectors],
               prefer (regex -> priority+1), per_scheme_files (bool), month_from ('label'|'url'|'both')
     """
 
@@ -85,6 +120,9 @@ class LinkPageAdapter(Adapter):
                                                      of select #2 ..., select it, run 'after' clicks, collect links
              after [selector...]                     clicks after each select change (e.g. a Submit/Go button)
              capture_xhr (bool)                      harvest file URLs from XHR/fetch response bodies
+             hook_json (bool)                        read file entries from documents the page JSON.parse()s
+             pager {scope, max, wait_ms}             click numbered pages 2..N after each selection
+             eval [js...]                            run page JS (e.g. the page's own loader function) before clicks
         """
         found: list[tuple[str, str]] = []
         api_rx = re.compile(r"""((?:https?:)?//[^"'\s<>]+?\.(?:xlsx?|xlsb|zip)(?:\?[^"'\s<>]*)?|/[^"'\s<>]+?\.(?:xlsx?|xlsb|zip))""", re.I)
@@ -104,8 +142,16 @@ class LinkPageAdapter(Adapter):
         with browser.page() as pg:
             if self.cfg.get("capture_xhr"):
                 pg.on("response", harvest_json)
+            if self.cfg.get("hook_json"):
+                pg.add_init_script(JSON_HOOK)
             pg.goto(url, wait_until="domcontentloaded", timeout=90000)
             self._settle(pg)
+            for js in self.cfg.get("eval", []):           # page's own JS calls (e.g. an AjaxPro loader), then collect
+                try:
+                    pg.evaluate(js); pg.wait_for_timeout(self.cfg.get("click_wait_ms", 900) + 2000); self._settle(pg, 15000)
+                    found.extend(browser.links(pg, r"."))
+                except Exception as e:
+                    log.warning("eval failed on %s: %s", url, str(e)[:200])
             for sel in self.cfg.get("clicks", []):
                 for el in pg.locator(sel).all()[:60]:
                     try:
@@ -118,7 +164,27 @@ class LinkPageAdapter(Adapter):
             for _ in range(4):
                 pg.mouse.wheel(0, 4000); pg.wait_for_timeout(400)
             found.extend(browser.links(pg, r"."))
+            if self.cfg.get("hook_json"):
+                found.extend(json_file_entries(pg.evaluate("window.__mflJson || []")))
         return found
+
+    def _page_through(self, pg, found: list):
+        """cfg pager: {"scope": css of the pager container (optional), "max": 80, "wait_ms": 1500}.
+        Clicks page numbers 2, 3, ... (whatever the pager currently shows) and collects links after each."""
+        spec = self.cfg.get("pager")
+        if not spec:
+            return
+        scope = pg.locator(spec["scope"]).last if spec.get("scope") else pg
+        for i in range(2, spec.get("max", 80) + 1):
+            btn = scope.locator(f"xpath=.//*[self::a or self::button or self::li or self::span][normalize-space(text())='{i}']")
+            btn = btn.locator("visible=true").first
+            try:
+                if not btn.count():
+                    break
+                btn.click(timeout=4000); pg.wait_for_timeout(spec.get("wait_ms", 1500))
+                found.extend(browser.links(pg, r"."))
+            except Exception:
+                break
 
     @staticmethod
     def _settle(pg, ms=20000):
@@ -155,6 +221,19 @@ class LinkPageAdapter(Adapter):
                     pass
             self._settle(pg, 8000)
             found.extend(browser.links(pg, r"."))
+            self._page_through(pg, found)
+
+    def _pages(self) -> list[str]:
+        """cfg pages, plus page_template expanded once per window month ({year}, {month:02d}, {month_name}, {mon}).
+        The template only chooses which page to read; month-ends still come from each file's own label/name."""
+        pages = list(self.cfg.get("pages", []))
+        if self.cfg.get("page_template"):
+            import calendar
+            from ..runner import last_n_month_ends
+            for me in last_n_month_ends(self.cfg.get("months", 12)):
+                pages.append(self.cfg["page_template"].format(year=me.year, month=me.month, month_name=calendar.month_name[me.month],
+                                                              mon=calendar.month_abbr[me.month]))
+        return pages
 
     def discover(self) -> list[FileRef]:
         inc = re.compile(self.cfg.get("include", DEFAULT_INCLUDE), re.I)
@@ -162,8 +241,19 @@ class LinkPageAdapter(Adapter):
         file_rx = re.compile(self.cfg.get("file_rx", FILE_RX), re.I)
         prefer = re.compile(self.cfg["prefer"], re.I) if self.cfg.get("prefer") else None
         refs = []
-        for page in self.cfg["pages"]:
+        follow = re.compile(self.cfg["follow"]) if self.cfg.get("follow") else None
+        queue, seen = list(self._pages()), set()
+        while queue:
+            page = queue.pop(0)
+            if page in seen:
+                continue
+            if seen and self.cfg.get("page_delay_s"):          # politeness for WAF-rate-limited sites
+                import time
+                time.sleep(self.cfg["page_delay_s"])
+            seen.add(page)
             links = self._links_browser(page) if self.cfg.get("browser") else self._links_static(page)
+            if follow and len(seen) < self.cfg.get("max_pages", 200):      # pagination links, e.g. &pagination=2
+                queue.extend(h.split("#")[0] for _, h in links if follow.search(h) and h.split("#")[0] not in seen)
             for text, href in links:
                 if not file_rx.search(href):
                     continue

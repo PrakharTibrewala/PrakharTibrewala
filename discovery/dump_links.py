@@ -1,5 +1,5 @@
 """Dump every file-like link (label, url) an AMC's configured page yields, for writing precise include rules."""
-import json, re, sys
+import json, os, re, sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from mflens import db
 from mflens.adapters import load_configs
@@ -7,8 +7,11 @@ from mflens.adapters.base import LinkPageAdapter
 
 def one(code):
     cfg = {**load_configs()[code], "browser": True, "capture_xhr": True}
-    with db.connect() as c:
-        amc = c.execute("SELECT * FROM amc WHERE short_code=%s", (code,)).fetchone()
+    try:
+        with db.connect() as c:
+            amc = c.execute("SELECT * FROM amc WHERE short_code=%s", (code,)).fetchone()
+    except Exception:               # link dumping needs no database
+        amc = {"amc_id": None, "short_code": code}
     ad = LinkPageAdapter(amc, cfg)
     out = []
     try:
@@ -24,4 +27,6 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(max_workers=6) as ex:
         for f in as_completed([ex.submit(one, c) for c in sys.argv[1:]]):
             c, r = f.result(); res[c] = r; print(c, r.get("n", r.get("error")), flush=True)
-    json.dump(res, open("/tmp/claude-0/-home-user-PrakharTibrewala/c1d1bbf4-e0f7-5278-9006-8b71c6074a77/scratchpad/links_dump.json", "w"), indent=0)
+    out = os.environ.get("MFLENS_LINKS_OUT", "links_dump.json")
+    json.dump(res, open(out, "w"), indent=0)
+    print("wrote", out)

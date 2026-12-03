@@ -33,4 +33,4 @@ USER_AGENT = os.environ.get(
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
 )
 MIN_DELAY_S = float(os.environ.get("MFLENS_MIN_DELAY_S", "1.5"))
-CHROMIUM_PATH = os.environ.get("MFLENS_CHROMIUM", "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome")
+CHROMIUM_PATH = os.environ.get("MFLENS_CHROMIUM") or None   # None = Playwright's bundled Chromium
