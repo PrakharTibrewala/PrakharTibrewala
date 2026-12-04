@@ -5,6 +5,7 @@
   mflens refresh [--amc sbi] [--months 12]   monthly portfolio refresh (all AMCs by default)
   mflens discover --amc sbi         show what the adapter finds (no downloads)
   mflens recon                      re-run reconciliation on everything
+  mflens reparse [--amc sbi]        re-parse stored files with the current parser (no network)
   mflens qa [--check X]             summarise the open QA queue
   mflens coverage                   acceptance report: scheme-months loaded vs in QA
 """
@@ -64,6 +65,39 @@ def refresh(amc: list[str] = typer.Option(None), months: int = 12, reload: bool 
         except Exception as e:       # one broken AMC never stops the others
             res = {"amc": code, "status": f"crashed: {e!r}"[:300]}
         print(json.dumps(res, default=str))
+
+
+@app.command()
+def reparse(amc: list[str] = typer.Option(None)):
+    """Re-parse already-stored portfolio files with the current parser (no network), then reconcile.
+    Use after a parser change. Each file keeps the month its fetch was logged under."""
+    from .parsing import format4c
+    with db.connect() as c:
+        where = "AND a.short_code = ANY(%s)" if amc else ""
+        files = c.execute(f"""SELECT DISTINCT ON (f.raw_file_id) f.raw_file_id, f.month_end, a.short_code
+                              FROM fetch_log f JOIN amc a USING (amc_id)
+                              WHERE f.raw_file_id IS NOT NULL AND f.outcome IN ('downloaded','cached') {where}
+                              ORDER BY f.raw_file_id, f.run_at DESC""", ([amc] if amc else [])).fetchall()
+    print(f"re-parsing {len(files)} files with {format4c.PARSER_VERSION}")
+    done = failed = 0
+    for f in files:
+        with db.connect() as c:
+            try:
+                raw = c.execute("SELECT * FROM raw_file WHERE raw_file_id=%s", (f["raw_file_id"],)).fetchone()
+                # parser notes are re-raised by the load if they still apply
+                c.execute("""DELETE FROM qa_issue WHERE check_name='parse_problem' AND status='open' AND raw_file_id IN
+                             (SELECT raw_file_id FROM raw_file WHERE raw_file_id=%s OR parent_raw_file_id=%s)""",
+                          (f["raw_file_id"], f["raw_file_id"]))
+                loader.load_portfolio_file(c, raw, expected_month_end=f["month_end"])
+                c.commit(); done += 1
+            except Exception as e:
+                c.rollback(); failed += 1
+                logging.error("reparse failed %s raw_file %s: %r", f["short_code"], f["raw_file_id"], e)
+    with db.tx() as c:        # same tail as `remap`: closes scheme_unmapped issues the new parse resolved, then reconciles
+        ids = [r["amc_id"] for r in c.execute("SELECT amc_id FROM amc WHERE short_code = ANY(%s)", (amc,))] if amc else [None]
+        for i in ids:
+            print(loader.remap(c, i), loader.continuity_pass(c, i), recon.reconcile(c, amc_id=i))
+    print({"reparsed": done, "failed": failed})
 
 
 @app.command()

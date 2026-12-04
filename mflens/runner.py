@@ -1,6 +1,6 @@
 """Monthly refresh: discover -> download -> parse/load -> reconcile, per AMC, isolated failures."""
 from __future__ import annotations
-import logging, traceback
+import logging, time, traceback
 from datetime import date
 from . import db, fetch, loader, recon
 from .adapters import REGISTRY, load_configs
@@ -73,6 +73,8 @@ def run_amc(short_code: str, months: list[date], *, reload: bool = False) -> dic
             for ref in refs:
                 try:
                     prior = conn.execute("SELECT * FROM raw_file WHERE source_url=%s ORDER BY raw_file_id DESC LIMIT 1", (ref.url,)).fetchone()
+                    if (not prior or reload) and cfg.get("file_delay_s"):   # politeness for sites that throttle bulk downloads
+                        time.sleep(cfg["file_delay_s"])
                     raw = prior if (prior and not reload) else adapter.download(conn, ref)
                     outcome = "cached" if prior and not reload else "downloaded"
                     st = loader.load_portfolio_file(conn, raw, expected_month_end=me)

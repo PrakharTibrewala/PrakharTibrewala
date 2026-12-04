@@ -22,6 +22,7 @@ def norm(s: str | None) -> str:
     s = re.sub(r"\b(jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b", lambda m: m.group(1), s)
     s = re.sub(r"\b(small|mid|large|multi|flexi|micro)\s*-?\s*cap", r"\1cap", s)
     s = re.sub(r"\bmidcap\s*(\d)", r"midcap \1", s)
+    s = re.sub(r"\blarge\s*-?\s*midcap\b", "largemidcap", s)              # index name: "Nifty LargeMidcap 250"
     for a, b in ((r"\bqlty\b", "quality"), (r"\bind\b", "index"), (r"\bfof\b", "fund of"), (r"\bcri\b", "crisil"),
                  (r"\bsept?\b", "sep"), (r"\bt\.?\s*i\.?\s*g\.?\s*e\.?\s*r\.?", "tiger"), (r"\bpsu\b", "psu"),
                  (r"\betf'?s\b", "etf"), (r"\bopportunities\b", "opportunities"), (r"\bsr\b", "series")):
@@ -37,8 +38,9 @@ def norm(s: str | None) -> str:
 
 def _brand_strip(n: str, brands: list[str]) -> str:
     for b in brands:
-        if n.startswith(b + " "):
-            return n[len(b) + 1:]
+        for v in (b, b.replace(" ", "")):          # AMFI sometimes runs the brand together: "MahindraManulife Banking ..."
+            if v and n.startswith(v + " "):
+                return n[len(v) + 1:]
     return n
 
 

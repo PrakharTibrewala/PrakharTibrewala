@@ -54,7 +54,7 @@ are in `docs/PHASE1_STATUS.md`. Every adapter's exact settings and a `note` are 
 
 | AMC | Months | Source | How it is read | Quirks |
 |---|---|---|---|---|
-| ICICI Prudential | 12/12 | `icicipruamc.com` downloads (Monthly Portfolio Disclosures tab) → `apimf.icicipruamc.com` | browser, XHR capture | One consolidated ZIP per month. Plain HTTP gets F5 405; works in a browser from India. |
+| ICICI Prudential | 12/12 | `apimf.icicipruamc.com/nms/v1/downloads/files` (the downloads page's own list API, category "Monthly Portfolio Disclosures") → files at `www.icicipruamc.com/blob/<url>` | `json_list` POST, `url_prefix` | One consolidated ZIP per month. The API's `url` is a site path with spaces; it is served under `/blob/` (the same path on `apimf` returns a 99-byte "404" text body, which is what the first run stored). |
 | Union | 12/12 | `unionmf.com` monthly-portfolio page | `regex_page` on embedded `Title:/Url:` data | Path changed to `funddetail-downloads/fund-portfolio/`. Per-scheme files. |
 | Navi | 12/12 | `navi.com/wp-json/nv/v1/documents` | `navi_api`: nonce from page JS, one POST per month | Titles HTML-escaped. Per-scheme files. |
 | Zerodha | 12/12 | `zerodhacasefunds.com/resources/disclosures` | `regex_page` on Next.js payload | URLs contain raw spaces (encoded). |
@@ -63,8 +63,8 @@ are in `docs/PHASE1_STATUS.md`. Every adapter's exact settings and a `note` are 
 | Sundaram | 12/12 | `sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios` | browser; page's own `GetCategory()` for "Monthly" | |
 | JM Financial | 12/12 | `jmfinancialmf.com` Portfolio-Disclosure | browser; FY select + numbered pager | Per-scheme files. |
 | ITI | 12/12 | `itiamc.com` statutory disclosures | browser + read-only `JSON.parse` hook (encrypted API) | D-18. |
-| Canara Robeco | 12/12 | `canararobeco.com` scheme-monthly-portfolio `?filteryear=&filtermonth=` | browser, paginated, 8 s between pages | CloudFront WAF rate-limits (D-19). Plain HTTP 403. |
-| HSBC | 12/12 | `assetmanagement.hsbc.co.in` information-library | browser, XHR capture | Per-scheme XLSX in `/portfolios/document-DDMMYYYY/`. **From Sep-2026 links have no extension** (still XLSX). |
+| Canara Robeco | 12/12 found, **not loaded** | `canararobeco.com` scheme-monthly-portfolio `?filteryear=&filtermonth=` | browser, paginated, 8 s between pages | CloudFront WAF rate-limits (D-19). Plain HTTP 403. **robots.txt disallows `/wp-content/uploads/`**, where every portfolio file lives, so the fetcher refuses them (`blocked`). Waiting on your decision (D-23). |
+| HSBC | 12/12 | `assetmanagement.hsbc.co.in` information-library | static HTML (all months' links are in the page) | Per-scheme XLSX in `/portfolios/document-DDMMYYYY/`. **From Sep-2026 links have no extension** (still XLSX). The headless page load timed out at 90 s, so no browser. The CDN throttles bulk downloads (≈1.5 KB/s after ~150 quick files), so 6 s between files (`file_delay_s`). |
 | Bandhan | see coverage | `bandhanmutual.com/statutory-disclosures/scheme-portfolios/monthly-half-yearly` → files on `storage.googleapis.com` | `bandhan_ui`: Year/Month/Scheme dropdowns, JSON.parse hook | Encrypted API (`pnservices…/encdec`), one record per scheme-month, ~80 schemes. Slow; `skip_loaded_months` (D-19). Only schemes in the page's current list are reachable. |
 | Bajaj Finserv | 12/12 | `bajajamc.com/wp-admin/admin-ajax.php` action `bajaj_get_downloads`, section 757 | `bajaj_ajax` | Keyed by FY ("2026-27") + month name; nonce from the page. Consolidated file. |
 | Baroda BNP Paribas | 12/12 | `barodabnpparibasmf.in/downloads/monthly-portfolio-scheme` | browser; page's own year/month menus | Listed by **upload** month; consolidated `BOBBNPMF_Monthly_Portfolio_<dd-mm-yyyy>`. The `/archive` pages hold only pre-2022 data. |
@@ -78,7 +78,8 @@ are in `docs/PHASE1_STATUS.md`. Every adapter's exact settings and a `note` are 
 | AlphaGrep | 4/4 | `cmsweb.alphagrepmf.ai/api/portfolios` (public Strapi) | `strapi_api` | Launched Jul-2026. |
 | ASK | 2/3 | `askmutualfund.com/pages/downloads.html` | `regex_page`, links resolved against `/` | Launched 12-Aug-2026; no August monthly listed. |
 | Carnelian | 1/1 | `carnelianmf.com/statutory-disclosures` → `/api/documents/file/…` | `regex_page` pairing each card's `<h3>` title with its link | Link text is "Download"; date only in the title. AUM sheets excluded. |
-| Unifi, Bank of India, Capitalmind, Monarch | full | as configured | link_page | Unchanged from earlier runs; Monarch launched Sep-2026. |
+| Unifi | 12/12 | `unifimf.com/statutorydocuments/` "Monthly Portfolio Disclosure" tab | static HTML, `MP-Unifi-<Scheme>-DDMMYYYY.xlsx` | Per-scheme files. The "Monthly portfolio" links in the notices list are PDF notices; `Scheme-Dashboard` and `Monthly-AAUM` files are not portfolios (the first run loaded those, so every month was missing). |
+| Bank of India, Capitalmind, Monarch | full | as configured | link_page | Unchanged from earlier runs; Monarch launched Sep-2026. |
 | Kotak | manual | `kotakmf.com/Information/forms-and-downloads` | `manual_drop` | Radware + hCaptcha even from India (D-17). |
 | Edelweiss | manual | `edelweissmf.com/statutory/financials-portfolios` | `manual_drop` | Akamai blocks scripts and headless browsers, incl. `api.edelweissmf.com` (D-17). |
 | Mahindra Manulife | 12/12 | `mahindramanulife.com/downloads` → `investorapi…/preLogin/downloads` (encrypted) | browser: clicks the US-person declaration (your approval, D-22), JSON.parse hook | Labels `Monthly Portfolio Disclosure - October, 2026`; one consolidated file per month. |

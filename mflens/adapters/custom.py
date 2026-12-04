@@ -39,7 +39,9 @@ class HdfcApiAdapter(Adapter):
 @register("json_list")
 class JsonListAdapter(Adapter):
     """Paged JSON API that lists documents. cfg: endpoint, payload (dict with '{page}'/'{size}' placeholders),
-    items (dot path to list), url_field, title_field, base, size, max_pages, include (regex on title), stop_before (date)."""
+    items (dot path to list), url_field, title_field (dot paths allowed, e.g. 'title.text'), base, size, max_pages,
+    include (regex on title), stop_before (date). url_prefix: plain string prefix (path kept, spaces %-quoted) used instead
+    of urljoin when the API returns site-absolute paths that live under a sub-path (ICICI: /blob)."""
 
     def discover(self):
         import re as _re
@@ -49,7 +51,8 @@ class JsonListAdapter(Adapter):
         exc = _re.compile(cfg.get("exclude", r"half[\s-]*year|fortnight"), _re.I)
         oldest = min(_window())
         for page in range(1, cfg.get("max_pages", 60) + 1):
-            payload = json.loads(json.dumps(cfg["payload"]).replace('"{page}"', str(page)).replace('"{size}"', str(cfg.get("size", 100))))
+            q = '"' if cfg.get("string_paging") else ""          # ICICI's API wants "1", not 1
+            payload = json.loads(json.dumps(cfg["payload"]).replace('"{page}"', f"{q}{page}{q}").replace('"{size}"', f"{q}{cfg.get('size', 100)}{q}"))
             r = fetch.get(cfg["endpoint"], method="POST", json=payload, headers=cfg.get("headers", {}))
             r.raise_for_status()
             items = r.json()
@@ -59,16 +62,29 @@ class JsonListAdapter(Adapter):
                 break
             page_months = []
             for it in items:
-                title, url = it.get(cfg["title_field"], ""), it.get(cfg["url_field"])
+                title, url = _dig(it, cfg["title_field"]) or "", _dig(it, cfg["url_field"])
                 if not url or not inc.search(title) or exc.search(title):
                     continue
                 me = find_month(title) or find_month(url)
                 if me:
                     page_months.append(me)
-                    refs.append(FileRef(urljoin(cfg["base"], url), me, title))
+                    if cfg.get("url_prefix"):
+                        from urllib.parse import quote
+                        full = cfg["url_prefix"].rstrip("/") + quote(url if url.startswith("/") else "/" + url, safe="/-_.~%")
+                    else:
+                        full = urljoin(cfg["base"], url)
+                    refs.append(FileRef(full, me, title))
             if page_months and max(page_months) < oldest:      # results are newest-first: stop once past the window
                 break
         return refs
+
+
+def _dig(obj, path):
+    for k in path.split("."):
+        if not isinstance(obj, dict):
+            return None
+        obj = obj.get(k)
+    return obj
 
 
 def _window():

@@ -106,12 +106,21 @@ def load_portfolio_file(conn, raw: dict, *, expected_month_end=None) -> dict:
 BOILER = re.compile(r"portfolio\s*statement|as\s*(on|at)\b|back\s*to\s*index|registered\s*office|\bcin\b|asset\s*management\s*(company|co)|investment\s*manager|^scheme\s*name\s*:?$|^\(?an?\s+open|^\d+$|^mutual\s*fund$|monthly\s*portfolio|trustee|sponsor|^\(?(an?\s+)?(open|close)[\s-]*ended|scheme\s*code\s*\w*\s*starts|provisional\s*and\s*unaudited", re.I)
 
 
+STATEMENT_OF_RX = re.compile(r"portfolio\s*statement\s*of\s+(?:the\s+)?(.{6,}?)\s+"
+                             r"(?:(?:for|as\s*(?:on|at))\s+(?:the\s+)?(?:month\s+(?:of|ended)\s+)?)?(?:\d{1,2}\s*[-/ ]?\s*)?"
+                             r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,'-]*\d", re.I)
+
+
 def _title_candidates(sh) -> list[str]:
     out = []
     for line in [sh.scheme_title or ""] + sh.title_lines[:12]:
         for part in line.split(" | "):
             part = re.sub(r"^[A-Z0-9]{2,6}\s*[-–]\s*(?=[A-Za-z])", "", part.strip(" :"))   # 'IB33-GROWW NIFTY 200 ETF'
             part = part.strip(" :")
+            # 'MONTHLY PORTFOLIO STATEMENT OF ZERODHA NIFTY 100 ETF FOR DECEMBER 2025' -> the scheme name inside the boilerplate
+            m = STATEMENT_OF_RX.search(part)
+            if m and m.group(1).strip() not in out:
+                out.append(m.group(1).strip())
             if len(part) >= 6 and not BOILER.search(part) and part not in out and re.search(r"[A-Za-z]{3}", part):
                 out.append(part)
     out.append(sh.sheet_name)

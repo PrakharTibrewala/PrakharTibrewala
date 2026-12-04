@@ -19,7 +19,7 @@ from typing import Any
 import pandas as pd
 from dateutil import parser as dparser
 
-PARSER_VERSION = "format4c-1.1"
+PARSER_VERSION = "format4c-1.2"
 ISIN_RX = re.compile(r"\b(IN[A-Z0-9]{9}\d)\b")
 ANY_ISIN_RX = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
 
@@ -35,7 +35,7 @@ EXTRA_COLS = r"ytm|ytc|yield|maturity|put|call|coupon|duration|code"
 
 SECTION_TYPES = [
     (r"net\s*(current\s*assets?|receivables?)|receivables?|payables?|net\s*current\s*liabilit", "net_current_assets"),
-    (r"treps|tri-?party|reverse\s*repo|cblo|cash\s*(and|&)\s*(cash\s*)?equivalent|cash\s*margin|margin\s*money|^cash", "cash_treps"),
+    (r"treps|tri-?party|reverse\s*repo|cblo|cash\s*(and|&)\s*(cash\s*)?equivalent|cash\s*margin|margin\s*money|^\s*margin\b|^cash", "cash_treps"),
     (r"future|option|derivative|swap|covered\s*call", "derivative"),
     (r"reit|invit|infrastructure\s*investment\s*trust|real\s*estate\s*investment", "reit_invit"),
     (r"mutual\s*fund\s*units?|units\s*of\s*mutual|exchange\s*traded\s*fund|\betf\b|investment\s*funds|fund\s*units|aif|alternative\s*investment", "mf_units"),
@@ -177,6 +177,11 @@ def isin_type(isin: str | None) -> str | None:
     return None
 
 
+# "(a) Listed / awaiting listing on Stock Exchanges", "(b) Privately placed / Unlisted": listing-status sub-headings used
+# under Equity *and* Debt sections. They say nothing about the asset class, so the parent heading decides.
+LISTING_STATUS_RX = re.compile(r"^\s*(\(?[a-z0-9]{1,4}[\).]\s*)?(listed|unlisted|privately\s*placed|awaiting\s*listing)\b", re.I)
+
+
 def _section_type(path: list[str], name: str) -> str:
     probe = " > ".join(path[-3:]) + " > " + name
     for rx, t in SECTION_TYPES:
@@ -184,10 +189,11 @@ def _section_type(path: list[str], name: str) -> str:
             # name-level hit wins for cash/NCA rows that sit under the debt/money-market section
             if t in ("net_current_assets", "cash_treps"):
                 return t
-    for heading in reversed(path):
-        for rx, t in SECTION_TYPES:
-            if re.search(rx, heading, re.I):
-                return t
+    for headings in ([h for h in path if not LISTING_STATUS_RX.search(h)], path):
+        for heading in reversed(headings):
+            for rx, t in SECTION_TYPES:
+                if re.search(rx, heading, re.I):
+                    return t
     for rx, t in SECTION_TYPES:
         if re.search(rx, probe, re.I):
             return t
@@ -233,6 +239,8 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> Parse
     path: list[str] = []
     holdings: list[ParsedHolding] = []
     grand_pct = grand_mv = None
+    last_total = None                       # (mv, pct) of the latest printed Sub Total / Total row
+    loose_run: list[ParsedHolding] = []     # consecutive label-only rows (no ISIN) since the last total/heading/security
     name_c, isin_c = cols.get("name"), cols.get("isin")
     for i in range(hi + 1, len(df)):
         row = df.iloc[i].tolist()
@@ -255,11 +263,33 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> Parse
             if GRAND_RX.search(label):
                 grand_pct, grand_mv = pct, mv
                 break                      # everything after the grand total is notes/annexures
+            if mv is not None and pct is not None:      # "Sub Total | NIL | NIL" lines don't reset it
+                last_total = (mv, pct)
+            loose_run = []
             continue
+        if not isin and mv is not None and pct is not None:
+            # (1) a heading row that repeats the preceding printed total (JioBlackRock prints the equity Sub Total again
+            #     on the "Money Market Instruments" heading line): not a holding; keep it as the next section heading.
+            if last_total and _same(mv, last_total[0], 0.01) and _same(pct, last_total[1], 0.005 * abs(pct) + 1e-6):
+                problems.append(f"row {row_offset + i + 1}: {label!r} repeats the preceding total ({mv}, {pct}); not a holding")
+                path = [label[:120]] if re.search(r"equity|debt|money|other|derivative|reit|invit|mutual|treps|cash|gold|silver", label, re.I) else path
+                last_total, loose_run = None, []
+                continue
+            # (2) an unlabelled subtotal: equals, in both value and %, the sum of the label-only rows right above it
+            #     (Mahindra: "Net Receivables / (Payables)" printed again as Margin + Net Receivables).
+            if len(loose_run) >= 2 and all(h.market_value is not None and h.pct_raw is not None for h in loose_run) \
+                    and _same(mv, sum(h.market_value for h in loose_run), 0.01) \
+                    and _same(pct, sum(h.pct_raw for h in loose_run), 0.05 * abs(pct) + 1e-6):
+                # value must match to the paisa-lakh; the % may be rounded or a balancing figure (Mahindra prints 2.63 for 2.65)
+                problems.append(f"row {row_offset + i + 1}: {label!r} equals the sum of rows "
+                                f"{loose_run[0].source_row}-{loose_run[-1].source_row}; unlabelled subtotal, not a holding")
+                loose_run = []
+                continue
         if not isin and NOTES_RX.search(first_text or label):
             break
         # section heading: text only, no numbers in value columns, no ISIN
         if not isin and mv is None and pct is None and qty is None:
+            loose_run = []
             heading = " ".join(texts)[:120]
             if heading:
                 if re.match(r"^\(?[a-z]{1,4}[\).]\s|^\([ivx]+\)", heading, re.I) and path:
@@ -285,11 +315,18 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> Parse
             instrument_name=label or None, isin=isin,
             industry_or_rating=(cells[cols["industry"]] or None) if "industry" in cols and cols["industry"] < len(cells) else None,
             quantity=qty, market_value=mv, pct_raw=pct, extra={k: v for k, v in extra.items() if v is not None}))
+        loose_run = loose_run + [holdings[-1]] if not isin else []
 
     # --- percent vs fraction: decide from the printed grand total, else from the sum of rows
     pct_unit = None
     vals = [h.pct_raw for h in holdings if h.pct_raw is not None]
-    if grand_pct is not None and 90 <= grand_pct <= 110:
+    grand_in_percent = grand_pct is not None and 90 <= grand_pct <= 110
+    if grand_in_percent and vals and abs(sum(vals) * 100 - grand_pct) <= 1.0 and max(abs(v) for v in vals) <= 1.0:
+        # rows printed as fractions under a grand total printed as "100.00%" (Zerodha ZE150 May-2026): only the
+        # fraction reading makes the rows add up to the printed total
+        pct_unit = "fraction"
+        problems.append(f"rows are fractions but the grand total is printed in percent ({grand_pct}); rows scaled x100")
+    elif grand_in_percent:
         pct_unit = "percent"
     elif grand_pct is not None and 0.9 <= grand_pct <= 1.1:
         pct_unit = "fraction"
@@ -305,8 +342,12 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> Parse
             h.pct_nav = h.pct_raw * (100.0 if pct_unit == "fraction" else 1.0)
     return ParsedSheet(sheet_name, title_lines, scheme_title, as_of, row_offset + hi + 1, {**cols, **{f"extra:{k}": v for k, v in extras.items()}},
                        value_unit, pct_unit,
-                       None if grand_pct is None else grand_pct * (100.0 if pct_unit == "fraction" else 1.0),
+                       None if grand_pct is None else grand_pct * (100.0 if pct_unit == "fraction" and not grand_in_percent else 1.0),
                        grand_mv, holdings, problems)
+
+
+def _same(a: float, b: float | None, tol: float) -> bool:
+    return b is not None and abs(a - b) <= tol
 
 
 BLOCK_MARK_RX = re.compile(r"scheme\s*code\s*\w*\s*starts", re.I)

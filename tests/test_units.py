@@ -82,3 +82,102 @@ def test_find_month_comma_between_month_and_year():
     from mflens.dates import find_month
     assert str(find_month("Monthly Portfolio Disclosure - October, 2026")) == "2026-10-31"
     assert str(find_month("Oct '26")) == "2026-10-31"
+
+
+def _sheet(rows):
+    import pandas as pd
+    hdr = ["Name of the Instrument", "ISIN", "Industry / Rating", "Quantity", "Market/Fair Value (Rs. in Lakhs)", "% to Net Assets"]
+    return pd.DataFrame([["Scheme X", None, None, None, None, None], hdr] + rows, dtype=object)
+
+
+def test_listing_status_subheading_does_not_override_debt_section():
+    from mflens.parsing.format4c import parse_sheet
+    sh = parse_sheet("S", _sheet([
+        ["Debt Instruments", None, None, None, None, None],
+        ["(a) Listed / awaiting listing on Stock Exchanges", None, None, None, None, None],
+        ["7.9% LIC Housing Finance Limited 2027", "INE115A07PV9", "CRISIL AAA", 500000, 501.67, 96.0],
+        ["Sub Total", None, None, None, 501.67, 96.0],
+        ["Equity & Equity related", None, None, None, None, None],
+        ["(a) Listed / awaiting listing on Stock Exchanges", None, None, None, None, None],
+        ["HDFC Bank Ltd", "INE040A01034", "Banks", 100, 20.9, 4.0],
+        ["Grand Total", None, None, None, 522.57, 100],
+    ]))
+    assert [h.instrument_type for h in sh.holdings] == ["debt", "equity"]
+
+
+def test_row_repeating_previous_total_is_not_a_holding():
+    from mflens.parsing.format4c import parse_sheet
+    sh = parse_sheet("S", _sheet([                      # JioBlackRock JBARB layout
+        ["Equity & Equity related", None, None, None, None, None],
+        ["HDFC Bank Ltd", "INE040A01034", "Banks", 100, 74.0, 74.0],
+        ["Sub Total", None, None, None, 74.0, 74.0],
+        ["(b) Unlisted", None, None, None, "NIL", "NIL"],
+        ["Sub Total", None, None, None, "NIL", "NIL"],
+        ["Money Market Instruments", None, None, None, 74.0, 74.0],
+        ["Certificate of Deposit", None, None, None, None, None],
+        ["Canara Bank (28-Jan-2027)", "INE476A16G28", "CRISIL A1+", 500, 26.0, 26.0],
+        ["Grand Total", None, None, None, 100, 100],
+    ]))
+    assert [h.instrument_name for h in sh.holdings] == ["HDFC Bank Ltd", "Canara Bank (28-Jan-2027)"]
+    assert sh.holdings[1].instrument_type == "money_market"
+    assert any("repeats the preceding total" in p for p in sh.problems)
+
+
+def test_unlabelled_subtotal_of_loose_rows_is_skipped():
+    from mflens.parsing.format4c import parse_sheet
+    sh = parse_sheet("S", _sheet([                      # Mahindra MMF08 Apr-2026 rows 42-45
+        ["Debt Instruments", None, None, None, None, None],
+        ["7.9% LIC Housing Finance Limited 2027", "INE115A07PV9", "CRISIL AAA", 500000, 5015.43, 96.0],
+        ["Margin placed with CCIL & ARCL", None, None, None, 12.625, 0.2431756233189293],
+        ["Net Receivables / (Payables)", None, None, None, 195.0438416, 3.7568243766810707],
+        ["Net Receivables / (Payables)", None, None, None, 207.6688416, 4],
+        ["GRAND TOTAL", None, None, None, 5223.1, 100],
+    ]))
+    assert [h.source_row for h in sh.holdings] == [4, 5, 6]
+    assert abs(sum(h.pct_nav for h in sh.holdings) - 100) < 1e-6
+    assert any("unlabelled subtotal" in p for p in sh.problems)
+
+
+def test_unlabelled_subtotal_with_rounded_pct():
+    from mflens.parsing.format4c import parse_sheet
+    sh = parse_sheet("S", _sheet([                      # Mahindra MMF08 Oct-2026 rows 41-44: % printed to 2 dp
+        ["Debt Instruments", None, None, None, None, None],
+        ["7.9% LIC Housing Finance Limited 2027", "INE115A07PV9", "CRISIL AAA", 500000, 4305.66, 96.9],
+        ["Margin placed with CCIL & ARCL", None, None, None, 12.63, 0.28425290826],
+        ["Net Receivables / (Payables)", None, None, None, 124.94, 2.81192069345],
+        ["Net Receivables / (Payables)", None, None, None, 137.57, 3.1],
+        ["GRAND TOTAL", None, None, None, 4443.23, 100],
+    ]))
+    assert [h.source_row for h in sh.holdings] == [4, 5, 6]
+
+
+def test_brand_strip_handles_run_together_brand():
+    from mflens.matching import _brand_strip, norm
+    brands = [norm("Mahindra Manulife")]
+    assert _brand_strip(norm("MahindraManulife Banking & Financial Services Fund"), brands) == \
+           _brand_strip(norm("Mahindra Manulife Banking & Financial Services Fund"), brands)
+
+
+def test_title_candidate_from_portfolio_statement_of_line():
+    from types import SimpleNamespace
+    from mflens.loader import _title_candidates
+    sh = SimpleNamespace(scheme_title=None, sheet_name="Sheet1", title_lines=[
+        "PURSUANT TO REGULATION 59A OF SECURITIES & EXCHANGE BOARD OF INDIA (MUTUAL FUNDS) REGULATIONS, 1996",
+        "MONTHLY PORTFOLIO STATEMENT OF ZERODHA NIFTY 100 ETF FOR DECEMBER 2025"])
+    assert "ZERODHA NIFTY 100 ETF" in _title_candidates(sh)
+    sh.title_lines = ["MONTHLY PORTFOLIO STATEMENT OF Zerodha Nifty MidSmallcap400 50:50 Index Fund FOR JULY 2026"]
+    assert "Zerodha Nifty MidSmallcap400 50:50 Index Fund" in _title_candidates(sh)
+    sh.title_lines = ["MONTHLY PORTFOLIO STATEMENT OF ZERODHA NIFTY 50 ETF NOVEMBER 2025"]
+    assert "ZERODHA NIFTY 50 ETF" in _title_candidates(sh)
+
+
+def test_fraction_rows_under_percent_grand_total():
+    from mflens.parsing.format4c import parse_sheet
+    sh = parse_sheet("S", _sheet([
+        ["EQUITY & EQUITY RELATED", None, None, None, None, None],
+        ["BSE Ltd", "INE118H01025", "Capital Markets", 26056, 1080.3, 0.6],
+        ["Hero MotoCorp Limited", "INE158A01026", "Automobiles", 8276, 405.7, 0.4],
+        ["GRAND TOTAL (AUM)", None, None, None, 1486.0, "100.00%"],
+    ]))
+    assert sh.pct_unit == "fraction" and sh.reported_total_pct == 100
+    assert [round(h.pct_nav, 6) for h in sh.holdings] == [60.0, 40.0]

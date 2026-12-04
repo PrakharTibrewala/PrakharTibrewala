@@ -117,7 +117,31 @@ clicks "I am not a US person / resident of Canada", a legal self-declaration. On
 declaration for automated access, so the adapter clicks it and then reads the (encrypted) `preLogin/downloads` list through
 the read-only `JSON.parse` hook (D-18). If that approval is withdrawn, switch the adapter to `manual_drop`.
 
+**D-24 · DONE · Parser rules added from the Phase 1 QA queue (format4c-1.2).** Each one is deterministic, leaves a
+`parse_problem` warning naming the rows involved, and is covered by a unit test:
+- Listing-status sub-headings ("(a) Listed / awaiting listing…", "(b) Privately placed / Unlisted") don't decide asset
+  class; the parent heading does. Before this, Mahindra's debt holdings under "Debt Instruments > (a) Listed…" were typed
+  `equity`.
+- A label-only row whose value **and** % repeat the preceding printed Sub Total is not a holding. JioBlackRock prints the
+  equity Sub Total again on the "Money Market Instruments" heading line, which pushed its Arbitrage and BAF sheets to ~175%.
+- A label-only row whose market value equals the sum of the label-only rows directly above it (to ₹0.01 lakh, with the % within
+  5%) is an unlabelled subtotal. Mahindra prints "Net Receivables / (Payables)" twice: the second time as Margin + Net
+  Receivables, with a balancing %.
+- Margin rows ("Margin placed with CCIL…") are cash, not debt.
+- Rows printed as fractions under a grand total printed "100.00%" are fractions; only that reading makes the rows add to
+  the printed total (Zerodha ZE150).
+Scheme matching: titles of the form "Monthly portfolio statement of <scheme> for <month> <year>" yield `<scheme>`;
+"Large Midcap" = "LargeMidcap"; AMFI's run-together brand "MahindraManulife" is stripped like "Mahindra Manulife".
+`mflens reparse [--amc X]` re-parses stored files with the current parser (no network), then remaps and reconciles.
+Genuine source errors stay in QA: e.g. Zerodha ZEN50 Oct-2026 prints Net Receivable in percent while every other row is a
+fraction, and its own grand total reads 103.55%.
+
 ## OPEN
+
+**D-23 · OPEN · Canara Robeco's robots.txt disallows the portfolio files.** Every Canara monthly file is under
+`canararobeco.com/wp-content/uploads/`, which its robots.txt disallows (`Disallow: /wp-content/uploads/`). The fetcher honours
+robots.txt, so all 12 months are found but stored as `blocked`, and stay in QA. Options: (a) manual drop (D-17), which is
+my recommendation; (b) fetch anyway, on your instruction, as a recorded exception for public statutory disclosures.
 
 **D-6 · OPEN · Database.** The choice is DuckDB (single file, zero ops, fast analytics, fine for one analyst) or
 Postgres (multi-user, needed if the MCP server and your XBRL platform will share the security master over a network).
