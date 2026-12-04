@@ -622,3 +622,33 @@ class JioUiAdapter(Adapter):
                     if me and re.search(r"\.(xlsx?|xlsb|zip)$", url, re.I) and re.search(self.cfg.get("include", "monthly"), title, re.I):
                         out[url] = FileRef(url, me, label=title)
         return list(out.values())
+
+
+@register("choice_api")
+class ChoiceApiAdapter(Adapter):
+    """Choice MF: the portfolio page POSTs /api/monthly-portfolio-report/portfolio-website-list and builds download
+    links as https://doc.choicemf.com/<file_path> (same as the page's own JS). Month: from the file name when it has
+    one (must agree with the record's report_date), else the AMC's report_date label."""
+
+    def discover(self) -> list[FileRef]:
+        import re
+        from datetime import date as _d
+        page = "https://choicemf.com/disclosures/monthly-portfolio"
+        r = fetch.get("https://choicemf.com/api/monthly-portfolio-report/portfolio-website-list", method="POST", json={},
+                      headers={"Referer": page, "Origin": "https://choicemf.com"})
+        out = []
+        for s in (r.json().get("body") or {}).get("data") or []:
+            for rep in s.get("reports") or []:
+                fp = (rep.get("file_path") or "").lstrip("/")
+                if not re.search(r"\.(xlsx?|xlsb|zip)$", fp, re.I) or re_fortnight(fp):
+                    continue
+                rd = find_month(rep.get("report_date") or "")
+                fm = find_month(fp.rsplit("/", 1)[-1])
+                if fm and rd and fm != rd:
+                    log.warning("choice: file name month %s disagrees with report_date %s for %s; skipped", fm, rd, fp)
+                    continue
+                me = fm or rd
+                if me:
+                    out.append(FileRef("https://doc.choicemf.com/" + fp.replace(" ", "%20"), me,
+                                       label=f"{s.get('scheme_name', '')} | {rep.get('report_date', '')}"))
+        return out

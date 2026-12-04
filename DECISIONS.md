@@ -77,6 +77,45 @@ Nothing is adjusted.
 **D-16 · DONE · AMC-level blocks are recorded, not worked around.** ICICI Prudential (its API host resets the connection),
 Kotak (Radware bot check), Union (connection reset) and Navi (403) refuse this cloud IP. Their adapters are disabled with the
 reason, and every month is in QA as `month_missing`. The fix is to run from an Indian office or home IP (D-8).
+*Update 2026-12-04 (run from your Mac on an Indian home IP):* ICICI, Union, Navi, Zerodha and HDFC all work from here and
+their adapters are re-enabled. Kotak still does not — see D-17.
+
+## Phase 1 completion (2026-12-04, local Mac on an Indian IP)
+
+**D-17 · DONE · CAPTCHA/WAF-gated AMCs use a manual drop, never a bypass.** Kotak (Radware + hCaptcha, even from an Indian IP)
+and Edelweiss (Akamai "Access Denied" to scripts, headless Chromium, and its `api.edelweissmf.com` API) are on the
+`manual_drop` adapter: someone downloads the AMC's official monthly file by hand into
+`<raw_dir>/manual_drop/<short_code>/`, unrenamed. The month is read from the file name only (a file without one is skipped,
+never guessed); the source is recorded as `manual://<code>/<file>` and an optional `<file>.url` sidecar records where it came
+from. Until files are dropped, those months stay in QA as `month_missing`. We do not solve CAPTCHAs, spoof headed browsers,
+or otherwise evade bot checks.
+
+**D-18 · DONE · Reading a page's own data, read-only.** Several AMC sites fetch encrypted or framework-private payloads and
+decode them in the browser (ITI, Bandhan: encrypted API; Jio BlackRock: Next.js server action). Adapters drive the page's own
+controls and read what the page itself decodes — a read-only `JSON.parse` hook (`hook_json`) or the server-action response —
+rather than reverse-engineering keys or replaying crypto. Exception, recorded: Jio BlackRock's month picker omits Jan–Mar of
+each fiscal year (a site bug), so for those months the adapter sends the same server action the picker sends, with the action
+id and headers taken from the page's own request at run time. Each record's month still comes from its own title.
+
+**D-19 · DONE · Politeness for rate-limited sites.** Canara Robeco's CloudFront returns 403 after rapid page loads, so its
+adapter waits 8 s between pages (`page_delay_s`). Bandhan exposes one (scheme, month) record per request (≈80 schemes ×
+12 months), so its adapter has `skip_loaded_months`: on a normal refresh it only re-walks months that have no loaded file yet;
+`--reload` re-walks everything.
+
+**D-20 · DONE · Month comes from the AMC's own label, with the most specific source preferred.** Where file names are
+inconsistent or misleading (Abakkus `Portfolio_Aug31_Monthly.xls` would parse as Aug-2031; 360 ONE and Wealth Co. titles have
+no year), adapters take the month from the record's dated title or the dated file name, whichever the AMC made unambiguous,
+and say which in the config `note`. Mid-month entries listed under "Monthly" (Abakkus "January 15, 2026") are excluded.
+
+**D-21 · DONE · Source gaps are gaps.** Months an AMC never published on its site stay missing and in QA; nothing is
+back-filled from factsheets or third parties. Known: Choice (Nov-2025 → Jan-2026 not on the site; its API's earliest
+report is Feb-2026), ASK (launched 12-Aug-2026; no August monthly listed), Abakkus (first monthly Dec-2025), and AMCs that
+launched inside the window (AlphaGrep Jul-2026, Monarch Sep-2026, Carnelian Oct-2026).
+
+**D-22 · OPEN · Mahindra Manulife: US-person declaration gate.** The downloads content does not render until the visitor
+clicks "I am not a US person / resident of Canada", which is a legal self-declaration. The adapter does not click it on
+your behalf. Options: (a) you confirm we may make that declaration for automated access (then a click step is added);
+(b) manual drop as for Kotak/Edelweiss; (c) ask the AMC for a direct feed. Until decided, Mahindra stays `month_missing`.
 
 ## OPEN
 
@@ -88,12 +127,14 @@ portable so DuckDB stays possible for local analytics.
 **D-7 · OPEN · Where the raw-file archive lives.** Options: a local disk on your machine or server, S3/GCS, or an
 in-house NAS. The cloud container this session runs in is ephemeral.
 
-**D-8 · OPEN · Blocked AMCs: HDFC (Akamai), Kotak (Radware), and NSE's main site (Akamai).** These block datacenter IPs,
+**D-8 · DONE (a)+(b) · Blocked AMCs: HDFC (Akamai), Kotak (Radware), and NSE's main site (Akamai).** These block datacenter IPs,
 including real browsers. Options, cheapest first:
  (a) run the fetcher from an Indian office or home IP (e.g. on your machine; this session can attach to it);
  (b) a "manual drop" folder where someone downloads the month's file and the adapter parses it with full provenance;
  (c) a paid feed (ACE MF, Value Research, Morningstar), which is **not** chosen without your approval.
 *Recommendation:* (a), with (b) as a fallback. Both keep the official AMC file as the source of truth.
+*Status 2026-12-04:* (a) adopted — the pipeline now runs on your Mac (Indian IP); HDFC, ICICI, Union, Navi work. (b) built
+for the sites that still gate on bot checks (Kotak, Edelweiss; D-17).
 
 **D-9 · OPEN · Network allowlist.** This environment currently allows 20 hosts (AMFI, SEBI, NSE, niftyindices, BSE, and
 12 AMCs). The other ~43 AMC sites and their CDNs (e.g. `apimf.icicipruamc.com`, `d3ce1o48hc5oli.cloudfront.net`,
