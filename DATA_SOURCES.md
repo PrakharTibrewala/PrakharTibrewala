@@ -81,7 +81,7 @@ are in `docs/PHASE1_STATUS.md`. Every adapter's exact settings and a `note` are 
 | Unifi, Bank of India, Capitalmind, Monarch | full | as configured | link_page | Unchanged from earlier runs; Monarch launched Sep-2026. |
 | Kotak | manual | `kotakmf.com/Information/forms-and-downloads` | `manual_drop` | Radware + hCaptcha even from India (D-17). |
 | Edelweiss | manual | `edelweissmf.com/statutory/financials-portfolios` | `manual_drop` | Akamai blocks scripts and headless browsers, incl. `api.edelweissmf.com` (D-17). |
-| Mahindra Manulife | manual | `mahindramanulife.com/downloads` | `manual_drop` | US-person self-declaration gate (D-22, open). |
+| Mahindra Manulife | 12/12 | `mahindramanulife.com/downloads` → `investorapi…/preLogin/downloads` (encrypted) | browser: clicks the US-person declaration (your approval, D-22), JSON.parse hook | Labels `Monthly Portfolio Disclosure - October, 2026`; one consolidated file per month. |
 | IL&FS IDF | n/a | — | disabled | Out of scope (no equity schemes). |
 
 Adapter-level normalisations required (do not "fix" values silently):

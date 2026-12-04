@@ -112,10 +112,10 @@ back-filled from factsheets or third parties. Known: Choice (Nov-2025 → Jan-20
 report is Feb-2026), ASK (launched 12-Aug-2026; no August monthly listed), Abakkus (first monthly Dec-2025), and AMCs that
 launched inside the window (AlphaGrep Jul-2026, Monarch Sep-2026, Carnelian Oct-2026).
 
-**D-22 · OPEN · Mahindra Manulife: US-person declaration gate.** The downloads content does not render until the visitor
-clicks "I am not a US person / resident of Canada", which is a legal self-declaration. The adapter does not click it on
-your behalf. Options: (a) you confirm we may make that declaration for automated access (then a click step is added);
-(b) manual drop as for Kotak/Edelweiss; (c) ask the AMC for a direct feed. Until decided, Mahindra stays `month_missing`.
+**D-22 · DONE · Mahindra Manulife: US-person declaration gate.** The downloads content does not render until the visitor
+clicks "I am not a US person / resident of Canada", a legal self-declaration. On 2026-12-04 you approved making that
+declaration for automated access, so the adapter clicks it and then reads the (encrypted) `preLogin/downloads` list through
+the read-only `JSON.parse` hook (D-18). If that approval is withdrawn, switch the adapter to `manual_drop`.
 
 ## OPEN
 

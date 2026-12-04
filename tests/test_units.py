@@ -76,3 +76,9 @@ def test_company_named_total_with_isin_is_a_holding():
     s = parse_sheet("t", df)
     assert [h.instrument_name for h in s.holdings] == ["Total Energies Ltd", "Other Co"]
     assert s.reported_total_pct == 100.0
+
+
+def test_find_month_comma_between_month_and_year():
+    from mflens.dates import find_month
+    assert str(find_month("Monthly Portfolio Disclosure - October, 2026")) == "2026-10-31"
+    assert str(find_month("Oct '26")) == "2026-10-31"

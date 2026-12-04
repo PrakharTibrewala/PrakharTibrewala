@@ -29,7 +29,7 @@ def find_month(*texts: str) -> date | None:
             g = m.groups()
             mon = MONTHS[g[1]] if g[1] in MONTHS else MONTHS[g[0]]
             return month_end(int(g[2]), mon)
-        m = re.search(rf"(?<![a-z])({MON_RX})\s*'?\s*(20\d\d|\d\d)(?!\d)", t)
+        m = re.search(rf"(?<![a-z])({MON_RX})\s*[',]?\s*(20\d\d|\d\d)(?!\d)", t)   # oct 2026 / oct'26 / october, 2026
         if m:
             y = int(m.group(2)); y = y + 2000 if y < 100 else y
             return month_end(y, MONTHS[m.group(1)])
