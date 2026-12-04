@@ -28,6 +28,8 @@ def last_n_month_ends(n: int, today: date | None = None) -> list[date]:
 def run_amc(short_code: str, months: list[date], *, reload: bool = False) -> dict:
     cfgs = load_configs()
     cfg = cfgs[short_code]
+    if cfg.get("robots_exception"):
+        fetch.allow_robots_exception(cfg["robots_exception"]["prefix"], cfg["robots_exception"]["decision"])
     with db.connect() as conn:
         amc = conn.execute("SELECT * FROM amc WHERE short_code=%s", (short_code,)).fetchone()
         res = {"amc": short_code, "months_found": 0, "months_missing": [], "files": 0, "status": "ok"}

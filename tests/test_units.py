@@ -181,3 +181,16 @@ def test_fraction_rows_under_percent_grand_total():
     ]))
     assert sh.pct_unit == "fraction" and sh.reported_total_pct == 100
     assert [round(h.pct_nav, 6) for h in sh.holdings] == [60.0, 40.0]
+
+
+def test_robots_exception_is_prefix_scoped(monkeypatch):
+    from mflens import fetch
+    monkeypatch.setattr(fetch, "ROBOTS_EXCEPTIONS", {})
+    monkeypatch.setitem(fetch._robots, "https://x.example", None)       # no robots.txt fetch in tests
+    import urllib.robotparser
+    rp = urllib.robotparser.RobotFileParser(); rp.parse(["User-agent: *", "Disallow: /wp-content/uploads/", "Disallow: /private/"])
+    monkeypatch.setitem(fetch._robots, "https://x.example", rp)
+    assert not fetch._robots_ok("https://x.example/wp-content/uploads/a.xlsx")
+    fetch.allow_robots_exception("https://x.example/wp-content/uploads/", "D-23")
+    assert fetch._robots_ok("https://x.example/wp-content/uploads/a.xlsx")
+    assert not fetch._robots_ok("https://x.example/private/b.xlsx")        # other disallowed paths still refused

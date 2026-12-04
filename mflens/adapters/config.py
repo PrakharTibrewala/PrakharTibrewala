@@ -53,6 +53,10 @@ ADAPTER_CONFIG: dict[str, dict] = {
     "canara": {"adapter": "link_page", "browser": True,
                "page_template": "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/?filteryear={year}&filtermonth={month:02d}",
                "follow": r"[?&]pagination=\d+$", "page_delay_s": 8, "include": r"wp-content/uploads/", "per_scheme_files": True, "month_from": "both",
+               # robots.txt disallows /wp-content/uploads/, where every portfolio file lives; fetched anyway on your instruction
+               # of 2026-12-04 (D-23). Only this path prefix is exempt; pages are still checked against robots.txt.
+               "robots_exception": {"prefix": "https://www.canararobeco.com/wp-content/uploads/", "decision": "D-23"},
+               "file_delay_s": 3,
                "note": "per-scheme XLSX, paginated; month pages via ?filteryear=&filtermonth= (WAF blocks non-browser clients)"},
     "capitalmind": {"adapter": "link_page", "pages": ["https://capitalmindmf.com/statutory-disclosures.html"], "browser": True, "capture_xhr": True,
                     "include": r"Monthly_Portfolio_Disclosure", "per_scheme_files": True, "month_from": "filename"},

@@ -117,6 +117,12 @@ clicks "I am not a US person / resident of Canada", a legal self-declaration. On
 declaration for automated access, so the adapter clicks it and then reads the (encrypted) `preLogin/downloads` list through
 the read-only `JSON.parse` hook (D-18). If that approval is withdrawn, switch the adapter to `manual_drop`.
 
+**D-23 · DONE · Canara Robeco: recorded robots.txt exception.** Every Canara monthly file is under
+`canararobeco.com/wp-content/uploads/`, which its robots.txt disallows. On 2026-12-04 you chose "fetch anyway" over a
+manual drop. The fetcher still honours robots.txt everywhere; Canara's config carries a `robots_exception` for exactly that
+URL prefix, citing this decision, and every exempted request is logged. Pages are still checked, the 8 s page delay
+(D-19) stays, and files are 3 s apart. Withdrawing the approval = delete the `robots_exception` entry.
+
 **D-24 · DONE · Parser rules added from the Phase 1 QA queue (format4c-1.2).** Each one is deterministic, leaves a
 `parse_problem` warning naming the rows involved, and is covered by a unit test:
 - Listing-status sub-headings ("(a) Listed / awaiting listing…", "(b) Privately placed / Unlisted") don't decide asset
@@ -138,10 +144,6 @@ fraction, and its own grand total reads 103.55%.
 
 ## OPEN
 
-**D-23 · OPEN · Canara Robeco's robots.txt disallows the portfolio files.** Every Canara monthly file is under
-`canararobeco.com/wp-content/uploads/`, which its robots.txt disallows (`Disallow: /wp-content/uploads/`). The fetcher honours
-robots.txt, so all 12 months are found but stored as `blocked`, and stay in QA. Options: (a) manual drop (D-17), which is
-my recommendation; (b) fetch anyway, on your instruction, as a recorded exception for public statutory disclosures.
 
 **D-6 · OPEN · Database.** The choice is DuckDB (single file, zero ops, fast analytics, fine for one analyst) or
 Postgres (multi-user, needed if the MCP server and your XBRL platform will share the security master over a network).

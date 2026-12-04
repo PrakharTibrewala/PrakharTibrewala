@@ -23,7 +23,20 @@ def client() -> httpx.Client:
     return _client
 
 
+# Recorded, per-path exceptions to robots.txt, each approved by the Head of Research (see DECISIONS.md). Registered by the
+# runner from an adapter's `robots_exception` config; a URL is exempt only if it starts with one of these prefixes.
+ROBOTS_EXCEPTIONS: dict[str, str] = {}      # url prefix -> decision reference
+
+
+def allow_robots_exception(prefix: str, decision: str):
+    ROBOTS_EXCEPTIONS[prefix] = decision
+
+
 def _robots_ok(url: str) -> bool:
+    for prefix, decision in ROBOTS_EXCEPTIONS.items():
+        if url.startswith(prefix):
+            log.info("robots.txt exception (%s): %s", decision, url)
+            return True
     p = urlparse(url)
     base = f"{p.scheme}://{p.netloc}"
     if base not in _robots:
