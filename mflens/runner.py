@@ -41,6 +41,14 @@ def run_amc(short_code: str, months: list[date], *, reload: bool = False) -> dic
             conn.commit()
             return res
         adapter = REGISTRY[cfg["adapter"]](amc, cfg)
+        adapter.window = months
+        adapter.skip_months = set()
+        if cfg.get("skip_loaded_months") and not reload:
+            # slow UI-driven adapters (e.g. Bandhan: one browser interaction per scheme per month) skip months that
+            # already have files loaded; --reload re-discovers everything
+            adapter.skip_months = {r["month_end"] for r in conn.execute(
+                "SELECT DISTINCT month_end FROM fetch_log WHERE amc_id=%s AND outcome IN ('downloaded','cached') AND month_end = ANY(%s)",
+                (amc["amc_id"], months)).fetchall()}
         try:
             selected = adapter.select(adapter.discover())
         except fetch.Blocked as e:
@@ -51,6 +59,8 @@ def run_amc(short_code: str, months: list[date], *, reload: bool = False) -> dic
             log.error("discover failed for %s\n%s", short_code, traceback.format_exc())
             selected = {}
         for me in months:
+            if me in adapter.skip_months:
+                continue
             refs = selected.get(me, [])
             if not refs:
                 res["months_missing"].append(str(me))

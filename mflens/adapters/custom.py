@@ -3,10 +3,13 @@ from __future__ import annotations
 from .base import LinkPageAdapter, register  # noqa: F401
 
 import json
+import logging
 from datetime import date
 from .base import Adapter, FileRef
 from .. import fetch
 from ..dates import find_month
+
+log = logging.getLogger(__name__)
 
 
 @register("hdfc_api")
@@ -241,7 +244,7 @@ class NaviAdapter(Adapter):
 class RegexPageAdapter(Adapter):
     """Static page whose file list is embedded in the HTML/JS source (not as <a> tags).
     cfg: pages, item_rx (regex with named groups 'title' and 'url'), include/exclude (regex on title+url),
-         month_from ('title' | 'url' | 'both')."""
+         month_from ('title' | 'url' | 'both'), slice [start_rx, end_rx], base (url to resolve relative links against)."""
 
     def discover(self):
         import re as _re
@@ -253,13 +256,21 @@ class RegexPageAdapter(Adapter):
         refs = []
         for page in self.cfg["pages"]:
             r = fetch.get(page)
-            for m in rx.finditer(r.text):
-                title, url = m.group("title").strip(), urljoin(str(r.url), m.group("url").replace("\\/", "/")).replace(" ", "%20")
+            text = r.text
+            if self.cfg.get("slice"):        # [start_rx, end_rx]: only read items inside one section
+                a = _re.search(self.cfg["slice"][0], text, _re.S)
+                if not a:
+                    continue
+                b = _re.search(self.cfg["slice"][1], text[a.end():], _re.S)
+                text = text[a.end(): a.end() + b.start()] if b else text[a.end():]
+            for m in rx.finditer(text):
+                title, url = m.group("title").strip(), urljoin(self.cfg.get("base") or str(r.url), m.group("url").replace("\\/", "/")).replace(" ", "%20")
                 blob = f"{title} {url}"
-                if not inc.search(blob) or exc.search(title) or re_fortnight(blob):
+                fname = url.split("?")[0].rsplit("/", 1)[-1]
+                # exclusions look at the title + file name only, not folders (e.g. '/Monthly-Fortnightly-Portfolio/')
+                if not inc.search(blob) or exc.search(title) or re_fortnight(f"{title} {fname}"):
                     continue
                 src = self.cfg.get("month_from", "both")
-                fname = url.split("?")[0].rsplit("/", 1)[-1]
                 me = (find_month(title) if src in ("title", "both") else None) or (find_month(fname) if src in ("url", "both") else None)
                 if me:
                     refs.append(FileRef(url, me, title))
@@ -333,3 +344,281 @@ class ManualDropAdapter(Adapter):
         p = Path(ref.meta["path"])
         return rawstore.store_bytes(conn, p.read_bytes(), kind="portfolio", original_name=p.name, source_url=ref.url,
                                     amc_id=self.amc["amc_id"], period_hint=ref.month_end, content_type=None)
+
+
+@register("bandhan_ui")
+class BandhanUiAdapter(Adapter):
+    """Bandhan's portfolio page fetches one (scheme, month) record at a time from an encrypted API and decrypts it in
+    the page. We drive the page's own Year / Month / Scheme dropdowns and read each decrypted record with the
+    read-only JSON.parse hook (no API replay, no crypto). Month comes from the record's document_name and must equal
+    the month requested. Only schemes in the page's current scheme list are reachable (closed schemes drop off)."""
+    PAGE = "https://bandhanmutual.com/statutory-disclosures/scheme-portfolios/monthly-half-yearly"
+
+    def discover(self) -> list[FileRef]:
+        import calendar, html, json, time
+        from .. import browser
+        from ..runner import last_n_month_ends
+        from .base import JSON_HOOK
+        months = self.cfg.get("months_override") or getattr(self, "window", None) or last_n_month_ends(self.cfg.get("months", 12))
+        months = [m for m in months if m not in getattr(self, "skip_months", set())]
+        out: dict[str, FileRef] = {}
+        with browser.page() as pg:
+            pg.add_init_script(JSON_HOOK)
+            pg.goto(self.PAGE, wait_until="load", timeout=120000)
+            pg.wait_for_timeout(8000)
+            drops = pg.locator("button:has(div.truncate)")
+
+            def count():
+                return pg.evaluate("(window.__mflJson || []).length")
+
+            def current(i):
+                return drops.nth(i).inner_text().strip()
+
+            def choose(i, text):
+                if current(i) == text:
+                    return
+                n = count()
+                drops.nth(i).click()
+                pg.wait_for_timeout(400)
+                pg.locator("li").filter(has_text=text).get_by_text(text, exact=True).first.click(timeout=8000)
+                t0 = time.time()
+                while count() <= n and time.time() - t0 < self.cfg.get("wait_s", 6):
+                    pg.wait_for_timeout(300)
+
+            first = json.loads(pg.evaluate("window.__mflJson[0]"))
+            schemes = first.get("scheme_titles") or []
+            for me in months:
+                try:
+                    choose(0, str(me.year))
+                    choose(1, calendar.month_name[me.month])
+                except Exception as e:  # a year/month the page does not offer
+                    log.warning("bandhan: cannot select %s: %s", me, e)
+                    continue
+                for s in schemes:
+                    try:
+                        choose(2, s)
+                    except Exception as e:
+                        log.warning("bandhan: scheme %s %s: %s", s, me, str(e)[:120])
+                    time.sleep(self.cfg.get("delay_s", 0.3))
+            texts = pg.evaluate("window.__mflJson || []")
+        for t in texts:
+            try:
+                d = json.loads(t)
+            except Exception:
+                continue
+            for rec in d.get("data") or []:
+                acf = rec.get("acf_fields") or {}
+                doc = html.unescape(acf.get("document_name") or rec.get("title") or "")
+                m = find_month(doc)
+                if not m:
+                    continue
+                scheme = ((acf.get("funds_mapping") or {}).get("post_title")) or ""
+                for f in acf.get("disclosure_files") or []:
+                    u = (f.get("url") or "").replace(" ", "%20")
+                    if u.lower().split("?")[0].endswith((".xls", ".xlsx", ".xlsb", ".zip")):
+                        out[u] = FileRef(u, m, label=f"{doc} | {scheme}")
+        return list(out.values())
+
+
+@register("bajaj_ajax")
+class BajajAjaxAdapter(Adapter):
+    """Bajaj Finserv's downloads page fills its 'Monthly Portfolio' accordion (section_id 757) from a public
+    admin-ajax action (bajaj_get_downloads) keyed by financial year ('2026-27') and month name. The nonce comes
+    from the page's own bajajDownloads config. Month is taken from the file title and must equal the request."""
+
+    def discover(self) -> list[FileRef]:
+        import calendar, html, re
+        from ..runner import last_n_month_ends
+        page = self.cfg.get("page", "https://www.bajajamc.com/downloads")
+        t = fetch.get(page).text
+        m = re.search(r"var bajajDownloads = (\{.*?\});", t)
+        if not m:
+            raise RuntimeError("bajajDownloads config not found on page")
+        js = json.loads(m.group(1))
+        out = []
+        for me in last_n_month_ends(self.cfg.get("months", 12)):
+            fy0 = me.year if me.month >= 4 else me.year - 1
+            data = {"action": "bajaj_get_downloads", "nonce": js["nonce"], "section_id": str(self.cfg.get("section_id", 757)),
+                    "year": f"{fy0}-{str(fy0 + 1)[-2:]}", "month": calendar.month_name[me.month]}
+            r = fetch.get(js["ajaxUrl"], method="POST", data=data, headers={"Referer": page})
+            body = (r.json().get("data") or {}).get("html") or ""
+            for title, url in re.findall(r'bd-download-title">([^<]*)<.*?href="([^"]+)"', body, re.S):
+                title = html.unescape(title).strip()
+                if find_month(title) != me or not re.search(self.cfg.get("include", "portfolio"), title, re.I):
+                    continue
+                out.append(FileRef(html.unescape(url), me, label=title))
+        return out
+
+
+@register("select_filter_page")
+class SelectFilterPageAdapter(Adapter):
+    """Static page with <select> year/month filters submitted as GET params (e.g. a Drupal exposed view, Taurus).
+    The option value for each year/month is read from the page's own <select> each run (no hard-coded ids), then one
+    GET per window month. Month comes from the file name/link text and must equal the month requested.
+    cfg: page, year_param, month_param, include, exclude."""
+
+    def discover(self) -> list[FileRef]:
+        import calendar, html as _html, re
+        from urllib.parse import urljoin, unquote
+        from ..runner import last_n_month_ends
+        page = self.cfg["page"]
+        t = fetch.get(page).text
+
+        def options(name):
+            m = re.search(rf'<select[^>]*name="{re.escape(name)}"[^>]*>(.*?)</select>', t, re.S)
+            if not m:
+                raise RuntimeError(f"select {name} not found")
+            return {lbl.strip(): val for val, lbl in re.findall(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)<', m.group(1))}
+        years, months = options(self.cfg["year_param"]), options(self.cfg["month_param"])
+        inc = re.compile(self.cfg.get("include", "portfolio"), re.I)
+        exc = re.compile(self.cfg.get("exclude", r"fortnight|half"), re.I)
+        out = []
+        for me in last_n_month_ends(self.cfg.get("months", 12)):
+            y, mo = years.get(str(me.year)), months.get(calendar.month_name[me.month])
+            if not (y and mo):
+                continue
+            r = fetch.get(page, params={self.cfg["year_param"]: y, self.cfg["month_param"]: mo})
+            for href, text in re.findall(r"<a\b[^>]*href\s*=\s*['\"]\s*([^'\"]+?)\s*['\"][^>]*>(.*?)</a>", r.text, re.S):
+                if not re.search(r"\.(xlsx?|xlsb|zip)(\?|$)", href, re.I):
+                    continue
+                url = urljoin(str(r.url), href.replace(" ", "%20"))
+                fname = unquote(url.split("?")[0].rsplit("/", 1)[-1])
+                label = _html.unescape(re.sub(r"<[^>]+>|\s+", " ", text)).strip()
+                if not inc.search(fname + " " + label) or exc.search(fname + " " + label):
+                    continue
+                if (find_month(fname) or find_month(label)) != me:
+                    continue
+                out.append(FileRef(url, me, label=label or fname))
+        return out
+
+
+@register("strapi_api")
+class StrapiApiAdapter(Adapter):
+    """Public Strapi collection that lists document records (e.g. AlphaGrep's /api/portfolios).
+    cfg: endpoint, params, base (for relative /uploads urls), require {dotted.path: regex} on each record,
+         title_field (dotted path), file_field (dotted path to a media object with url/name/hash).
+    Month comes from the media file name/hash (which carry the year); titles like 'September Report' alone are not used."""
+
+    @staticmethod
+    def _get(o, path):
+        for k in path.split("."):
+            o = (o or {}).get(k) if isinstance(o, dict) else None
+        return o
+
+    def discover(self) -> list[FileRef]:
+        import re
+        from urllib.parse import urljoin
+        out, page = [], 1
+        while True:
+            params = dict(self.cfg.get("params", {}), **{"pagination[page]": page, "pagination[pageSize]": 100})
+            d = fetch.get(self.cfg["endpoint"], params=params).json()
+            for rec in d.get("data") or []:
+                if any(not re.search(rx, str(self._get(rec, p) or ""), re.I) for p, rx in self.cfg.get("require", {}).items()):
+                    continue
+                media = self._get(rec, self.cfg.get("file_field", "file"))
+                for f in (media if isinstance(media, list) else [media]):
+                    if not f or not f.get("url"):
+                        continue
+                    name = f.get("name") or ""
+                    m = find_month(name) or find_month(f.get("hash") or "")
+                    if not m:
+                        continue
+                    title = str(self._get(rec, self.cfg.get("title_field", "title")) or "")
+                    out.append(FileRef(urljoin(self.cfg["base"], f["url"]), m, label=f"{title} | {name}"))
+            pg = (d.get("meta") or {}).get("pagination") or {}
+            if page >= pg.get("pageCount", 1):
+                break
+            page += 1
+        return out
+
+
+@register("jio_ui")
+class JioUiAdapter(Adapter):
+    """Jio BlackRock: a Next.js page whose fiscal-year / month pickers (Ant Design) call a server action that returns
+    the month's documents. We drive the pickers per window month and read the action's responses (read-only).
+    Month comes from the record title ('...-Monthly-Portfolio-31-10-2026') and must equal the month requested."""
+    PAGE = "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure"
+
+    def discover(self) -> list[FileRef]:
+        import calendar, re, time
+        from .. import browser
+        from ..runner import last_n_month_ends
+        bodies, unreachable, extra = [], [], []
+        with browser.page() as pg:
+            pg.on("response", lambda r: bodies.append(r) if r.request.method == "POST" and "/statutory-disclosure/" in r.url else None)
+            pg.goto(self.cfg.get("page", self.PAGE), wait_until="load", timeout=120000)
+            pg.wait_for_timeout(6000)
+            sels = pg.locator(".ant-select")
+
+            def pick(i, title):
+                cur = sels.nth(i).locator(".ant-select-selection-item").get_attribute("title")
+                if cur == title:
+                    return
+                n = len(bodies)
+                sels.nth(i).click()
+                pg.wait_for_timeout(600)
+                opt = pg.locator(f".ant-select-dropdown:visible .ant-select-item-option[title='{title}']")
+                for _ in range(6):          # options are a virtual list: scroll until the wanted one is rendered
+                    if opt.count():
+                        break
+                    pg.locator(".ant-select-dropdown:visible .rc-virtual-list-holder").evaluate("e => e.scrollTop += 200")
+                    pg.wait_for_timeout(300)
+                if opt.count() == 0:
+                    pg.keyboard.press("Escape")
+                    raise LookupError(title)
+                opt.first.click()
+                t0 = time.time()
+                while len(bodies) <= n and time.time() - t0 < 20:
+                    pg.wait_for_timeout(300)
+                pg.wait_for_timeout(800)
+
+            for me in last_n_month_ends(self.cfg.get("months", 12)):
+                fy0 = me.year if me.month >= 4 else me.year - 1
+                try:
+                    pick(0, f"{fy0}-{fy0 + 1}")
+                    pick(1, calendar.month_name[me.month])
+                except LookupError:
+                    # the site's FY month list stops at December; 'View All' + month returns that month of every
+                    # year, and each record's own title still decides its month below
+                    try:
+                        pick(0, "View All")
+                        pick(1, calendar.month_name[me.month])
+                    except LookupError as e:
+                        log.warning("jio: option %s not offered by the pickers for %s; calling the page's action", e, me)
+                        unreachable.append((f"FI{fy0}-{fy0 + 1}", calendar.month_name[me.month]))
+                time.sleep(self.cfg.get("delay_s", 0.5))
+            # Months the pickers cannot select (the site's month list stops at December): send the same server
+            # action the pickers send, with the action id and headers captured from the page's own request.
+            if unreachable and bodies:
+                req = bodies[-1].request
+                hdr = {k: v for k, v in req.headers.items() if k.lower() in ("next-action", "next-router-state-tree", "content-type", "accept")}
+                tmpl = json.loads(req.post_data)
+                for fy, mon in unreachable:
+                    tmpl[1] = dict(tmpl[1], year=fy, month=mon)
+                    txt = pg.evaluate("([u, h, b]) => fetch(u, {method: 'POST', headers: h, body: b}).then(r => r.text())",
+                                      [req.url, hdr, json.dumps(tmpl)])
+                    extra.append(txt)
+                    time.sleep(self.cfg.get("delay_s", 0.5))
+            texts = list(extra)
+            for r in bodies:
+                try:
+                    texts.append(r.text())
+                except Exception:
+                    pass
+        out = {}
+        for t in texts:
+            for line in t.splitlines():
+                m = re.match(r"^\w+:(\{.*\})\s*$", line)
+                if not m:
+                    continue
+                try:
+                    d = json.loads(m.group(1))
+                except Exception:
+                    continue
+                for rec in d.get("data") or [] if isinstance(d, dict) else []:
+                    url = ((rec.get("file") or {}).get("url")) or ""
+                    title = rec.get("title") or ""
+                    me = find_month(title)
+                    if me and re.search(r"\.(xlsx?|xlsb|zip)$", url, re.I) and re.search(self.cfg.get("include", "monthly"), title, re.I):
+                        out[url] = FileRef(url, me, label=title)
+        return list(out.values())

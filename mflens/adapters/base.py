@@ -99,12 +99,19 @@ class LinkPageAdapter(Adapter):
     """Collect file links from one or more pages (static HTML or rendered), then classify by month.
 
     cfg keys: follow (regex of pagination links to also read), pages [urls], page_template (url with {year} {month:02d} ..., one page per window month), browser (bool), include (regex), exclude (regex), clicks [css/text selectors],
-              prefer (regex -> priority+1), per_scheme_files (bool), month_from ('label'|'url'|'both')
+              prefer (regex -> priority+1), per_scheme_files (bool), month_from ('label'|'url'|'both'),
+              slice [start_rx, end_rx] (static pages: only links between the two matches)
     """
 
     def _links_static(self, url: str) -> list[tuple[str, str]]:
         r = fetch.get(url)
         html = r.text
+        if self.cfg.get("slice"):            # [start_rx, end_rx]: only read links inside one section of the page
+            a = re.search(self.cfg["slice"][0], html, re.S)
+            if not a:
+                return []
+            b = re.search(self.cfg["slice"][1], html[a.end():], re.S)
+            html = html[a.end(): a.end() + b.start()] if b else html[a.end():]
         out = []
         for m in re.finditer(r"<a\b[^>]*href\s*=\s*['\"]([^'\"]+)['\"][^>]*>(.*?)</a>", html, re.I | re.S):
             href, text = m.group(1), re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()
