@@ -142,6 +142,20 @@ Scheme matching: titles of the form "Monthly portfolio statement of <scheme> for
 Genuine source errors stay in QA: e.g. Zerodha ZEN50 Oct-2026 prints Net Receivable in percent while every other row is a
 fraction, and its own grand total reads 103.55%.
 
+**D-25 · DONE · Subtotals printed on heading rows (format4c-1.3), and Bandhan page recovery.** ICICI prints each section's
+subtotal on its heading line, *above* the rows it adds up ("Debt Instruments 1777548.47 0.962" → "Government Securities
+327453.97 0.177" → the bonds), so 1,575 of 1,598 ICICI sheets summed to 190–380%. Rule: a label-only row whose market value
+equals the sum of the rows directly below it (to ₹0.05 lakh) and whose % agrees within 2% is that subtotal, not a holding.
+It is applied bottom-up, so nested headings compare against leaf rows, and leaves one `parse_problem` note per sheet that
+lists every row dropped and the rows it matched. Where ICICI's own subtotal disagrees with its rows (e.g. Flexicap
+Sep-2026 equity heading 435.02 lakh short), nothing is dropped and the sheet stays in QA. ICICI after the change:
+1,562 of 1,598 sheets pass. All stored files were re-parsed (`mflens reparse`).
+Bandhan's adapter walks ~80 schemes × 12 months in one page. Overnight, with the Mac asleep, every scheme click timed out
+and nothing was saved. The adapter now reloads the page and re-selects year/month after a failed click (keeping the
+records already read), and gives a month up after 6 failures, which leaves that month in QA as `month_missing`.
+Scheme matching: a title written on one line as "<AMC> Mutual Fund <scheme> (An open ended …) Portfolio Statement as of …"
+(HSBC from mid-2026) yields `<scheme>`; a name printed twice in a merged cell is taken once. HSBC: 408 → 476 of 527 pass.
+
 ## OPEN
 
 

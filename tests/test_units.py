@@ -194,3 +194,36 @@ def test_robots_exception_is_prefix_scoped(monkeypatch):
     fetch.allow_robots_exception("https://x.example/wp-content/uploads/", "D-23")
     assert fetch._robots_ok("https://x.example/wp-content/uploads/a.xlsx")
     assert not fetch._robots_ok("https://x.example/private/b.xlsx")        # other disallowed paths still refused
+
+
+def test_subtotal_printed_on_heading_rows_above_its_rows():
+    # ICICI style: nested headings carry their section subtotals; the physical-silver line has no ISIN
+    from mflens.parsing.format4c import parse_sheet
+    sh = parse_sheet("S", _sheet([
+        ["Debt Instruments", None, None, None, 300.0, 0.6],
+        ["Government Securities", None, None, None, 200.0, 0.4],
+        ["Government Securities", "IN0020250018", "SOV", 1, 120.0, 0.24],
+        ["State Government of Bihar", "IN1320250112", "SOV", 1, 80.0, 0.16],
+        ["Non-Convertible debentures / Bonds", None, None, None, 100.0, 0.2],
+        ["NABARD", "INE261F08EM1", "ICRA AAA", 1, 100.0, 0.2],
+        ["Silver", None, None, None, 190.0, 0.38],
+        ["Silver ^", None, None, 5, 190.0, 0.38],
+        ["TREPS", None, None, None, 6.0, 0.012],
+        ["Net Current Assets", None, None, None, 4.0, 0.008],
+        ["Total Net Assets", None, None, None, 500.0, 1.0],
+    ]))
+    names = [h.instrument_name for h in sh.holdings]
+    assert names == ["Government Securities", "State Government of Bihar", "NABARD", "Silver ^", "TREPS", "Net Current Assets"]
+    assert abs(sum(h.pct_nav for h in sh.holdings) - 100) < 1e-6
+    notes = [p for p in sh.problems if "carry the subtotal" in p]
+    assert len(notes) == 1 and notes[0].startswith("4 heading rows")
+
+
+def test_title_candidate_before_sebi_descriptor():
+    from types import SimpleNamespace
+    from mflens.loader import _title_candidates
+    t = ("HSBC Mutual Fund HSBC Large & Mid Cap Fund HSBC Large & Mid Cap Fund(An open ended equity scheme investing in "
+         "both large cap and mid cap stocks.) Portfolio Statement as of October 31, 2026")
+    assert "HSBC Large & Mid Cap Fund" in _title_candidates(SimpleNamespace(scheme_title=t, title_lines=[], sheet_name="HELMCF"))
+    t2 = "HSBC Mutual Fund HSBC Gilt Fund (An open ended debt scheme investing in government securities.) Portfolio Statement as of June 30, 2026"
+    assert "HSBC Gilt Fund" in _title_candidates(SimpleNamespace(scheme_title=t2, title_lines=[], sheet_name="HGILTF"))

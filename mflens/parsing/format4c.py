@@ -19,7 +19,7 @@ from typing import Any
 import pandas as pd
 from dateutil import parser as dparser
 
-PARSER_VERSION = "format4c-1.2"
+PARSER_VERSION = "format4c-1.3"
 ISIN_RX = re.compile(r"\b(IN[A-Z0-9]{9}\d)\b")
 ANY_ISIN_RX = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
 
@@ -317,6 +317,8 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> Parse
             quantity=qty, market_value=mv, pct_raw=pct, extra={k: v for k, v in extra.items() if v is not None}))
         loose_run = loose_run + [holdings[-1]] if not isin else []
 
+    holdings = _drop_leading_subtotals(holdings, problems)
+
     # --- percent vs fraction: decide from the printed grand total, else from the sum of rows
     pct_unit = None
     vals = [h.pct_raw for h in holdings if h.pct_raw is not None]
@@ -344,6 +346,39 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> Parse
                        value_unit, pct_unit,
                        None if grand_pct is None else grand_pct * (100.0 if pct_unit == "fraction" and not grand_in_percent else 1.0),
                        grand_mv, holdings, problems)
+
+
+def _drop_leading_subtotals(holdings: list[ParsedHolding], problems: list[str]) -> list[ParsedHolding]:
+    """Some AMCs (ICICI) print a section's subtotal on its heading row, above the rows it adds up
+    ('Debt Instruments 1777548.47 0.962', then 'Government Securities 327453.97 0.177', then the bonds).
+    A label-only row (no ISIN) whose market value equals the sum of the rows directly below it, and whose
+    % agrees, is that subtotal, not a holding. Worked bottom-up so nested headings compare against leaf rows."""
+    keep = [True] * len(holdings)
+    dropped: list[str] = []
+    for i in range(len(holdings) - 1, -1, -1):
+        h = holdings[i]
+        if h.isin or not h.market_value or h.pct_raw is None:
+            continue
+        acc = pct_acc = 0.0
+        rows = []
+        for j in range(i + 1, len(holdings)):
+            if not keep[j]:
+                continue
+            g = holdings[j]
+            if g.market_value is None:
+                break
+            acc += g.market_value
+            pct_acc += g.pct_raw or 0.0
+            rows.append(g.source_row)
+            if _same(h.market_value, acc, 0.05):
+                if _same(h.pct_raw, pct_acc, 0.02 * abs(h.pct_raw) + 1e-6):
+                    keep[i] = False
+                    dropped.append(f"{h.source_row} {h.instrument_name!r} = rows {rows[0]}-{rows[-1]}")
+                break
+    if dropped:   # one note per sheet: these headings are routine in such files
+        problems.append(f"{len(dropped)} heading rows carry the subtotal of the rows below them; not holdings: "
+                        + "; ".join(reversed(dropped)))
+    return [h for h, k in zip(holdings, keep) if k]
 
 
 def _same(a: float, b: float | None, tol: float) -> bool:

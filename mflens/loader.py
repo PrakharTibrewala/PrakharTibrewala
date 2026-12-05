@@ -106,6 +106,10 @@ def load_portfolio_file(conn, raw: dict, *, expected_month_end=None) -> dict:
 BOILER = re.compile(r"portfolio\s*statement|as\s*(on|at)\b|back\s*to\s*index|registered\s*office|\bcin\b|asset\s*management\s*(company|co)|investment\s*manager|^scheme\s*name\s*:?$|^\(?an?\s+open|^\d+$|^mutual\s*fund$|monthly\s*portfolio|trustee|sponsor|^\(?(an?\s+)?(open|close)[\s-]*ended|scheme\s*code\s*\w*\s*starts|provisional\s*and\s*unaudited", re.I)
 
 
+# 'HSBC Mutual Fund HSBC Gilt Fund (An open ended debt scheme ...) Portfolio Statement as of October 31, 2026':
+# the scheme name is the text before the SEBI descriptor, after the fund-house name.
+BEFORE_DESCRIPTOR_RX = re.compile(r"^(?:.*?\bmutual\s*fund\s+)?(.{6,}?)\s*\(\s*an?\s+open[\s-]*ended", re.I)
+
 STATEMENT_OF_RX = re.compile(r"portfolio\s*statement\s*of\s+(?:the\s+)?(.{6,}?)\s+"
                              r"(?:(?:for|as\s*(?:on|at))\s+(?:the\s+)?(?:month\s+(?:of|ended)\s+)?)?(?:\d{1,2}\s*[-/ ]?\s*)?"
                              r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,'-]*\d", re.I)
@@ -121,6 +125,14 @@ def _title_candidates(sh) -> list[str]:
             m = STATEMENT_OF_RX.search(part)
             if m and m.group(1).strip() not in out:
                 out.append(m.group(1).strip())
+            m = BEFORE_DESCRIPTOR_RX.search(part)
+            if m:
+                name = m.group(1).strip(" :-")
+                w = name.split()
+                if len(w) % 2 == 0 and w[: len(w) // 2] == w[len(w) // 2:]:   # name printed twice in one merged cell
+                    name = " ".join(w[: len(w) // 2])
+                if name not in out:
+                    out.append(name)
             if len(part) >= 6 and not BOILER.search(part) and part not in out and re.search(r"[A-Za-z]{3}", part):
                 out.append(part)
     out.append(sh.sheet_name)

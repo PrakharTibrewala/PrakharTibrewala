@@ -403,6 +403,16 @@ class BandhanUiAdapter(Adapter):
 
             first = json.loads(pg.evaluate("window.__mflJson[0]"))
             schemes = first.get("scheme_titles") or []
+            texts: list[str] = []
+
+            def reload(me):
+                # a stuck page (e.g. after the machine slept) is replaced, keeping the records read so far
+                texts.extend(pg.evaluate("window.__mflJson || []"))
+                pg.goto(self.PAGE, wait_until="load", timeout=120000)
+                pg.wait_for_timeout(8000)
+                choose(0, str(me.year))
+                choose(1, calendar.month_name[me.month])
+
             for me in months:
                 try:
                     choose(0, str(me.year))
@@ -410,13 +420,25 @@ class BandhanUiAdapter(Adapter):
                 except Exception as e:  # a year/month the page does not offer
                     log.warning("bandhan: cannot select %s: %s", me, e)
                     continue
+                fails = 0
                 for s in schemes:
-                    try:
-                        choose(2, s)
-                    except Exception as e:
-                        log.warning("bandhan: scheme %s %s: %s", s, me, str(e)[:120])
+                    for attempt in (1, 2):
+                        try:
+                            choose(2, s)
+                            break
+                        except Exception as e:
+                            log.warning("bandhan: scheme %s %s (try %d): %s", s, me, attempt, str(e)[:120])
+                            fails += 1
+                            try:
+                                reload(me)
+                            except Exception as e2:
+                                log.warning("bandhan: reload failed %s: %s", me, str(e2)[:120])
+                    if fails >= self.cfg.get("max_fails_per_month", 6):
+                        log.warning("bandhan: giving up on %s after %d failures", me, fails)
+                        break
                     time.sleep(self.cfg.get("delay_s", 0.3))
-            texts = pg.evaluate("window.__mflJson || []")
+                log.info("bandhan: walked %s", me)
+            texts.extend(pg.evaluate("window.__mflJson || []"))
         for t in texts:
             try:
                 d = json.loads(t)
