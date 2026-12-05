@@ -184,6 +184,13 @@ only the current year's files were reached and Nov/Dec-2025 were missing. On 202
 Mahindra (D-22). The adapter clicks "Continue" before the year tabs. Withdrawing the approval = remove that click from
 Tata's config.
 
+**D-28 · DONE · Manual scheme aliases (human-verified).** Applied with `mflens alias` after your approval; they live in the
+`scheme_alias` table (method `manual`, verified) and are listed here so the repo records them:
+| AMC | Title in file | AMFI scheme_id | AMFI name | Approved |
+|---|---|---|---|---|
+| lic | LIC MF UNIT LINKED INSURANCE SCHEME | 100325 | LIC MF Unit Linked Insurance Scheme (ULIS) | 2026-12-06 |
+Proposals for the remaining unmapped titles are in `docs/alias_proposals.csv` (`approve` column).
+
 ## OPEN
 
 

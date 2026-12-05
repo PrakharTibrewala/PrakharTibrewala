@@ -15,7 +15,7 @@ Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,299,237; dis
 | UTI Asset Mgmt. Co. Ltd. | 26 | 12 | 1017 | 892 | 125 | 296 | 2327 | uti_api |
 | Axis Asset Management Co. Ltd. | 25 | 12 | 1046 | 955 | 91 | 299 | 147 | axis_api |
 | quant Money Managers Limited | 25 | 12 | 355 | 351 | 4 | 298 | 390 | quant_api |
-| LIC Mutual Fund Asset Management Limited | 22 | 12 | 514 | 465 | 49 | 248 | 77 | form_post_html |
+| LIC Mutual Fund Asset Management Limited | 22 | 12 | 514 | 477 | 37 | 260 | 65 | form_post_html |
 | Motilal Oswal Asset Management Company Limited | 22 | 12 | 1018 | 998 | 20 | 245 | 60 | link_page |
 | Bandhan AMC Limited | 22 | 12 | 258 | 241 | 17 | 232 | 114 | bandhan_ui |
 | Invesco Asset Management (India) Private Limited | 22 | 12 | 233 | 233 | 0 | 213 | 162 | invesco_api |
@@ -69,7 +69,7 @@ Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,299,237; dis
 |---|---|---|
 | parse_problem | warning | 4986 |
 | isin_checksum | warning | 1515 |
-| scheme_unmapped | error | 1497 |
+| scheme_unmapped | error | 1485 |
 | duplicate_snapshot | warning | 1062 |
 | scheme_month_absent | error | 962 |
 | as_of_mismatch | warning | 799 |
@@ -95,7 +95,7 @@ uti          total  303  pass  296  fail(QA)    0  missing(QA)    7  UNEXPLAINED
 barodabnp    total  301  pass  298  fail(QA)    1  missing(QA)    2  UNEXPLAINED    0
 quant        total  300  pass  298  fail(QA)    2  missing(QA)    0  UNEXPLAINED    0
 axis         total  300  pass  299  fail(QA)    1  missing(QA)    0  UNEXPLAINED    0
-lic          total  261  pass  248  fail(QA)    0  missing(QA)   13  UNEXPLAINED    0
+lic          total  261  pass  260  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
 invesco      total  255  pass  213  fail(QA)    0  missing(QA)   42  UNEXPLAINED    0
 bandhan      total  255  pass  232  fail(QA)   17  missing(QA)    6  UNEXPLAINED    0
 motilal      total  247  pass  245  fail(QA)    0  missing(QA)    2  UNEXPLAINED    0
@@ -135,7 +135,7 @@ zerodha      total   13  pass   10  fail(QA)    0  missing(QA)    3  UNEXPLAINED
 alphagrep    total    8  pass    4  fail(QA)    3  missing(QA)    1  UNEXPLAINED    0
 carnelian    total    1  pass    0  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
 choice       total    1  pass    0  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
-ALL {'total': 8855, 'pass': 7928, 'fail_in_qa': 71, 'missing_in_qa': 856} unexplained 0
+ALL {'total': 8855, 'pass': 7940, 'fail_in_qa': 71, 'missing_in_qa': 844} unexplained 0
 ```
 
-Alias proposals for unmapped sheet titles (for human review; nothing applied): [`docs/alias_proposals.csv`](alias_proposals.csv).
+Alias proposals for unmapped sheet titles (for human review): [`docs/alias_proposals.csv`](alias_proposals.csv). Applied aliases are listed in DECISIONS.md D-28.
