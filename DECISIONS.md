@@ -171,12 +171,18 @@ Scheme matching: a title written on one line as "<AMC> Mutual Fund <scheme> (An 
 - *Matcher:* curly apostrophes are ignored ("Children’s"), and "ADVT", "ALLOC", "MULTIASSET" expand (Wealth Co.).
 - *Adapters:* Samco takes every scheme file from the working host; Invesco reads the page's list API for equity and
   hybrid, current and previous year (`invesco_api`); Groww takes the month from the dated file name.
-- *Coverage:* 7,653 → 7,878 of 8,855 in-scope scheme-months pass (Samco 22 → 120, Invesco 172 → 213, Groww 61 → 94,
+- *Coverage:* 7,653 → 7,878 (→ 7,928 with Tata Nov/Dec-2025, D-27) of 8,855 in-scope scheme-months pass (Samco 22 → 120, Invesco 172 → 213, Groww 61 → 94,
   Axis 287 → 299, LIC 236 → 248, Wealth Co. 29 → 44).
 - *Left in QA, on purpose:* Tata Multi Asset (its equity rows add to 67.0% against a printed equity total of 75.8%);
   Invesco Dec-2025 (bot-check page, then a stalled download); renamed debt funds (`docs/alias_proposals.csv`).
 - *Known fetcher gap:* the HTTP timeout is per read, so a server that trickles bytes can hold a download for hours (seen
   once on Invesco). A total-time cap per download is a small follow-up.
+
+**D-27 · DONE · Tata: US-person declaration gate.** Tata's portfolio page overlays a declaration ("…I/We am/are not a U.S.
+person … / resident of Canada") whose only button is "Continue"; until it is dismissed the year tabs cannot be clicked, so
+only the current year's files were reached and Nov/Dec-2025 were missing. On 2026-12-06 you approved clicking it, as for
+Mahindra (D-22). The adapter clicks "Continue" before the year tabs. Withdrawing the approval = remove that click from
+Tata's config.
 
 ## OPEN
 

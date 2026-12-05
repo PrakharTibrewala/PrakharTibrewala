@@ -1,6 +1,6 @@
 # Phase 1 status (generated 2026-12-06)
 
-Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,292,606; distinct ISINs: 12,182.
+Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,299,237; distinct ISINs: 12,206.
 
 | AMC | live A+B schemes | months loaded /12 | snapshots | pass | fail (QA) | A+B scheme-months passing | open QA | adapter / note |
 |---|---|---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,292,606; dis
 | Aditya Birla Sun Life AMC Limited | 34 | 12 | 1286 | 1220 | 66 | 404 | 217 | link_page |
 | Kotak Mahindra Asset Management Company Limited. | 31 | 0 | 0 | 0 | 0 | 0 | 379 | manual_drop: Site is behind Radware + hCaptcha even from an Indian IP; we do not bypass bot checks. Download the monthly portfolio from https://www.kotakmf.com/Information/forms-and-downloads by hand into <raw_dir>/manua |
 | HDFC Asset Management Company Limited | 30 | 12 | 1307 | 1205 | 102 | 356 | 176 | hdfc_api |
-| Tata Asset Management Private Limited | 27 | 10 | 645 | 592 | 53 | 235 | 366 | link_page |
+| Tata Asset Management Private Limited | 27 | 12 | 776 | 715 | 61 | 285 | 341 | link_page |
 | Nippon Life India Asset Management Limited | 26 | 12 | 1305 | 1190 | 115 | 312 | 163 | link_page |
 | Baroda BNP Paribas Asset Management India Private Limited | 26 | 12 | 569 | 511 | 58 | 298 | 92 | link_page |
 | UTI Asset Mgmt. Co. Ltd. | 26 | 12 | 1017 | 892 | 125 | 296 | 2327 | uti_api |
@@ -67,15 +67,15 @@ Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,292,606; dis
 
 | check | severity | open |
 |---|---|---|
-| parse_problem | warning | 4969 |
+| parse_problem | warning | 4986 |
 | isin_checksum | warning | 1515 |
-| scheme_unmapped | error | 1491 |
+| scheme_unmapped | error | 1497 |
 | duplicate_snapshot | warning | 1062 |
-| scheme_month_absent | error | 1014 |
-| as_of_mismatch | warning | 795 |
+| scheme_month_absent | error | 962 |
+| as_of_mismatch | warning | 799 |
 | duplicate_isin | warning | 172 |
-| weights_sum | error | 157 |
-| month_missing | error | 92 |
+| weights_sum | error | 159 |
+| month_missing | error | 90 |
 | unsupported_format | error | 68 |
 | fetch_or_load_error | error | 57 |
 | cap_list_duplicate_isin | warning | 4 |
@@ -89,7 +89,7 @@ sbi          total  421  pass  419  fail(QA)    0  missing(QA)    2  UNEXPLAINED
 absl         total  408  pass  404  fail(QA)    4  missing(QA)    0  UNEXPLAINED    0
 kotak        total  367  pass    0  fail(QA)    0  missing(QA)  367  UNEXPLAINED    0
 hdfc         total  360  pass  356  fail(QA)    3  missing(QA)    1  UNEXPLAINED    0
-tata         total  324  pass  235  fail(QA)   17  missing(QA)   72  UNEXPLAINED    0
+tata         total  324  pass  285  fail(QA)   19  missing(QA)   20  UNEXPLAINED    0
 nippon       total  312  pass  312  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
 uti          total  303  pass  296  fail(QA)    0  missing(QA)    7  UNEXPLAINED    0
 barodabnp    total  301  pass  298  fail(QA)    1  missing(QA)    2  UNEXPLAINED    0
@@ -135,7 +135,7 @@ zerodha      total   13  pass   10  fail(QA)    0  missing(QA)    3  UNEXPLAINED
 alphagrep    total    8  pass    4  fail(QA)    3  missing(QA)    1  UNEXPLAINED    0
 carnelian    total    1  pass    0  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
 choice       total    1  pass    0  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
-ALL {'total': 8855, 'pass': 7878, 'fail_in_qa': 69, 'missing_in_qa': 908} unexplained 0
+ALL {'total': 8855, 'pass': 7928, 'fail_in_qa': 71, 'missing_in_qa': 856} unexplained 0
 ```
 
 Alias proposals for unmapped sheet titles (for human review; nothing applied): [`docs/alias_proposals.csv`](alias_proposals.csv).
