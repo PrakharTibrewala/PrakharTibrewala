@@ -1,79 +1,139 @@
-# Phase 1 status (generated 2026-11-27)
+# Phase 1 status (generated 2026-12-05)
 
-Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 860,232; distinct ISINs: 10,812.
+Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,269,478; distinct ISINs: 12,168.
 
-| AMC | live A+B schemes | months loaded /12 | snapshots | pass | fail (QA) | scheme-months passing | open QA | adapter / note |
+| AMC | live A+B schemes | months loaded /12 | snapshots | pass | fail (QA) | A+B scheme-months passing | open QA | adapter / note |
 |---|---|---|---|---|---|---|---|---|
-| ICICI Prudential Mutual Fund | 49 | 0 | 0 | 0 | 0 | 0 | 556 | DISABLED: BLOCKED: apimf.icicipruamc.com resets connections from this cloud IP (page loads, data API does not). Needs Indian IP (D-8). |
-| SBI Mutual Fund | 36 | 12 | 1485 | 1335 | 150 | 1307 | 183 | link_page |
-| Aditya Birla Sun Life Mutual Fund | 34 | 12 | 1286 | 1224 | 62 | 1212 | 213 | link_page |
-| Kotak Mahindra Mutual Fund | 31 | 0 | 0 | 0 | 0 | 0 | 379 | DISABLED: BLOCKED: Radware/perfdrive bot validation; downloads page never renders. Needs Indian IP / headed browser (D-8). |
-| HDFC Mutual Fund | 30 | 12 | 1307 | 1205 | 102 | 1178 | 176 | per-scheme files via cms.hdfcfund.com API |
-| Tata Mutual Fund | 27 | 10 | 645 | 584 | 61 | 580 | 3343 | link_page |
-| Nippon India Mutual Fund | 26 | 12 | 1305 | 1146 | 159 | 1146 | 171 | link_page |
-| UTI Mutual Fund | 26 | 12 | 1017 | 892 | 125 | 892 | 2351 | consolidated ZIP via /api/get-consolidate-portfolio-disclosure |
-| Baroda BNP Paribas Mutual Fund | 26 | 0 | 0 | 0 | 0 | 0 | 301 | link_page |
-| quant Mutual Fund | 25 | 12 | 355 | 351 | 4 | 351 | 387 | quant_api |
-| Axis Mutual Fund | 25 | 12 | 1046 | 947 | 99 | 937 | 111 | consolidated monthly portfolio via /cms API (bearer token) |
-| Invesco Mutual Fund | 22 | 10 | 172 | 162 | 10 | 162 | 158 | link_page |
-| Motilal Oswal Mutual Fund | 22 | 12 | 1258 | 1231 | 27 | 998 | 63 | link_page |
-| LIC Mutual Fund | 22 | 0 | 0 | 0 | 0 | 0 | 261 | link_page |
-| Bandhan Mutual Fund | 22 | 0 | 0 | 0 | 0 | 0 | 255 | link_page |
-| Sundaram Mutual Fund | 20 | 0 | 0 | 0 | 0 | 0 | 240 | link_page |
-| Franklin Templeton Mutual Fund | 20 | 12 | 451 | 383 | 68 | 383 | 186 | link_page |
-| Union Mutual Fund | 19 | 0 | 0 | 0 | 0 | 0 | 239 | DISABLED: BLOCKED: www.unionmf.com resets connections from this cloud IP. Needs Indian IP (D-8). |
-| WhiteOak Capital Mutual Fund | 19 | 12 | 235 | 228 | 7 | 228 | 17 | whiteoak_api |
-| DSP Mutual Fund | 19 | 12 | 1050 | 956 | 94 | 932 | 217 | link_page |
-| Mahindra Manulife Mutual Fund | 18 | 0 | 0 | 0 | 0 | 0 | 214 | link_page |
-| HSBC Mutual Fund | 18 | 1 | 1 | 0 | 1 | 0 | 328 | link_page |
-| Edelweiss Mutual Fund | 17 | 0 | 0 | 0 | 0 | 0 | 202 | link_page |
-| Mirae Asset Mutual Fund | 17 | 12 | 1119 | 1069 | 50 | 895 | 62 | json_list |
-| Canara Robeco Mutual Fund | 16 | 0 | 0 | 0 | 0 | 0 | 189 | link_page |
-| Bank of India Mutual Fund | 15 | 12 | 574 | 480 | 94 | 240 | 105 | link_page |
-| ITI Mutual Fund | 15 | 0 | 0 | 0 | 0 | 0 | 168 | link_page |
-| PGIM India Mutual Fund | 13 | 12 | 288 | 259 | 29 | 259 | 518 | pgim_api |
-| Bajaj Finserv Mutual Fund | 12 | 0 | 0 | 0 | 0 | 0 | 144 | link_page |
-| Samco Mutual Fund | 12 | 12 | 34 | 12 | 22 | 8 | 148 | link_page |
-| JM Financial Mutual Fund | 10 | 0 | 0 | 0 | 0 | 0 | 113 | link_page |
-| The Wealth Company Mutual Fund | 8 | 0 | 0 | 0 | 0 | 0 | 67 | link_page |
-| Groww Mutual Fund | 8 | 7 | 487 | 461 | 26 | 328 | 689 | link_page |
-| Quantum Mutual Fund | 7 | 12 | 158 | 139 | 19 | 127 | 33 | link_page |
-| Taurus Mutual Fund | 7 | 0 | 0 | 0 | 0 | 0 | 84 | link_page |
-| Shriram Mutual Fund | 6 | 0 | 0 | 0 | 0 | 0 | 84 | link_page |
-| Helios Mutual Fund | 6 | 11 | 85 | 85 | 0 | 85 | 7 | link_page |
-| NJ Mutual Fund | 5 | 12 | 36 | 35 | 1 | 35 | 53 | link_page |
-| Trust Mutual Fund | 5 | 3 | 40 | 28 | 12 | 24 | 64 | link_page |
-| 360 ONE Mutual Fund | 5 | 0 | 0 | 0 | 0 | 0 | 60 | link_page |
-| Navi Mutual Fund | 4 | 0 | 0 | 0 | 0 | 0 | 60 | DISABLED: BLOCKED: navi.com returns 403 to this cloud IP. Needs Indian IP (D-8). |
-| PPFAS Mutual Fund | 4 | 12 | 81 | 81 | 0 | 81 | 2 | link_page |
-| Jio BlackRock Mutual Fund | 4 | 0 | 0 | 0 | 0 | 0 | 32 | link_page |
-| Zerodha CASE Mutual Fund | 3 | 0 | 0 | 0 | 0 | 0 | 25 | link_page |
-| Abakkus Mutual Fund | 3 | 1 | 8 | 8 | 0 | 4 | 32 | link_page |
-| Capitalmind Mutual Fund | 2 | 2 | 20 | 20 | 0 | 2 | 49 | link_page |
-| Unifi Mutual Fund | 2 | 0 | 0 | 0 | 0 | 0 | 36 | link_page |
-| Old Bridge Mutual Fund | 2 | 10 | 28 | 28 | 0 | 27 | 12 | link_page |
-| AlphaGrep Mutual Fund | 2 | 0 | 0 | 0 | 0 | 0 | 8 | link_page |
-| Carnelian Mutual Fund | 1 | 0 | 0 | 0 | 0 | 0 | 18 | link_page |
-| Choice Mutual Fund | 1 | 0 | 0 | 0 | 0 | 0 | 40 | link_page |
-| ASK MUTUAL FUND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | link_page |
-| Angel One Mutual Fund | 0 | 12 | 24 | 15 | 9 | 14 | 10 | link_page |
-| IL&FS Mutual Fund (IDF) | 0 | 0 | 0 | 0 | 0 | 0 | 12 | DISABLED: OUT OF SCOPE: IL&FS Infrastructure Debt Fund (no equity schemes); site is plain HTTP only. |
-| Monarch Mutual Fund | 0 | 2 | 2 | 2 | 0 | 2 | 10 | link_page |
+| ICICI Prudential Asset Management Company Limited | 49 | 12 | 1598 | 1562 | 36 | 478 | 1804 | json_list |
+| SBI Funds Management Limited | 36 | 12 | 1485 | 1335 | 150 | 419 | 185 | link_page |
+| Aditya Birla Sun Life AMC Limited | 34 | 12 | 1286 | 1220 | 66 | 404 | 217 | link_page |
+| Kotak Mahindra Asset Management Company Limited. | 31 | 0 | 0 | 0 | 0 | 0 | 379 | manual_drop: Site is behind Radware + hCaptcha even from an Indian IP; we do not bypass bot checks. Download the monthly portfolio from https://www.kotakmf.com/Information/forms-and-downloads by hand into <raw_dir>/manua |
+| HDFC Asset Management Company Limited | 30 | 12 | 1307 | 1205 | 102 | 356 | 176 | hdfc_api |
+| Tata Asset Management Private Limited | 27 | 10 | 645 | 574 | 71 | 232 | 2050 | link_page |
+| Nippon Life India Asset Management Limited | 26 | 12 | 1305 | 1190 | 115 | 312 | 163 | link_page |
+| Baroda BNP Paribas Asset Management India Private Limited | 26 | 12 | 569 | 511 | 58 | 298 | 92 | link_page |
+| UTI Asset Mgmt. Co. Ltd. | 26 | 12 | 1017 | 892 | 125 | 296 | 2327 | uti_api |
+| quant Money Managers Limited | 25 | 12 | 355 | 351 | 4 | 298 | 390 | quant_api |
+| Axis Asset Management Co. Ltd. | 25 | 12 | 1046 | 943 | 103 | 287 | 159 | axis_api |
+| Motilal Oswal Asset Management Company Limited | 22 | 12 | 1018 | 998 | 20 | 245 | 60 | link_page |
+| LIC Mutual Fund Asset Management Limited | 22 | 12 | 514 | 453 | 61 | 236 | 89 | form_post_html |
+| Bandhan AMC Limited | 22 | 12 | 258 | 241 | 17 | 232 | 114 | bandhan_ui |
+| Invesco Asset Management (India) Private Limited | 22 | 10 | 184 | 184 | 0 | 172 | 148 | link_page |
+| Franklin Templeton Asset Management (India) Private Limited | 20 | 12 | 451 | 383 | 68 | 239 | 154 | link_page |
+| Sundaram Asset Management Company Ltd | 20 | 12 | 482 | 446 | 36 | 238 | 87 | link_page |
+| Union Asset Management Company Private Limited | 19 | 12 | 386 | 354 | 32 | 227 | 47 | regex_page |
+| DSP Asset Managers Private Limited | 19 | 12 | 1050 | 956 | 94 | 221 | 221 | link_page |
+| WhiteOak Capital Asset Management Limited | 19 | 12 | 235 | 228 | 7 | 201 | 17 | whiteoak_api |
+| HSBC Asset Management (India) Private Ltd. | 18 | 12 | 527 | 476 | 51 | 216 | 76 | link_page |
+| Mahindra Manulife Investment Management Pvt Ltd | 18 | 12 | 321 | 292 | 29 | 214 | 205 | link_page |
+| Mirae Asset Investment Managers (India) Pvt. Ltd | 17 | 12 | 1114 | 1064 | 50 | 191 | 71 | json_list |
+| Edelweiss Asset Management Limited | 17 | 0 | 0 | 0 | 0 | 0 | 214 | manual_drop: Akamai returns Access Denied to scripts and to headless Chromium for both www.edelweissmf.com statutory pages and api.edelweissmf.com; we do not evade bot checks. Download monthly portfolios by hand from htt |
+| Canara Robeco Asset Management Company Limited | 16 | 12 | 320 | 294 | 26 | 188 | 27 | link_page |
+| ITI Asset Management Limited | 15 | 12 | 238 | 223 | 15 | 166 | 17 | link_page |
+| Bank of India Investment Managers Private Limited | 15 | 12 | 574 | 478 | 96 | 160 | 109 | link_page |
+| PGIM India Asset Management Private Limite | 13 | 12 | 288 | 259 | 29 | 156 | 518 | pgim_api |
+| Bajaj Finserv Asset Management Limited | 12 | 12 | 288 | 271 | 17 | 139 | 38 | bajaj_ajax |
+| Samco Asset Management Private Limited | 12 | 12 | 34 | 34 | 0 | 22 | 126 | link_page |
+| JM Financial Asset Management Limited | 10 | 12 | 196 | 159 | 37 | 111 | 40 | link_page |
+| Groww Asset Management Limited | 8 | 12 | 589 | 551 | 38 | 61 | 924 | link_page |
+| Wealth Company Asset Management Holdings Private Limited | 8 | 12 | 81 | 65 | 16 | 29 | 111 | regex_page |
+| Taurus Asset Management Company Limited | 7 | 12 | 96 | 96 | 0 | 84 | 0 | select_filter_page |
+| Quantum Asset Management Company Private Limited | 7 | 12 | 158 | 151 | 7 | 74 | 21 | link_page |
+| Shriram Asset Management Co. Ltd. | 6 | 12 | 120 | 120 | 0 | 72 | 308 | regex_page |
+| Helios Capital Asset Management (India) Pvt. Ltd. | 6 | 11 | 85 | 85 | 0 | 66 | 7 | link_page |
+| 360 ONE Asset Management Limited | 5 | 12 | 138 | 129 | 9 | 60 | 14 | regex_page |
+| Trust Asset Management Private Limited | 5 | 12 | 132 | 114 | 18 | 48 | 19 | trust_api |
+| NJ Asset Management Private Limited | 5 | 12 | 36 | 35 | 1 | 20 | 32 | link_page |
+| Navi AMC Limited | 4 | 12 | 225 | 182 | 43 | 46 | 47 | navi_api |
+| PPFAS Asset Management Pvt. Ltd. | 4 | 12 | 81 | 81 | 0 | 45 | 2 | link_page |
+| Jio BlackRock Asset Management Private Limited | 4 | 12 | 332 | 306 | 26 | 29 | 56 | jio_ui |
+| Abakkus Investment Managers Private Limited | 3 | 11 | 37 | 37 | 0 | 22 | 3 | regex_page |
+| Zerodha CASE Asset Management Private Limited | 3 | 12 | 230 | 229 | 1 | 10 | 47 | regex_page |
+| Unifi Asset Management Private Limited | 2 | 12 | 36 | 36 | 0 | 24 | 23 | link_page |
+| AlphaGrep Investment Management Private Limited | 2 | 4 | 10 | 7 | 3 | 4 | 12 | strapi_api |
+| Old Bridge Asset Management Private Limited | 2 | 4 | 7 | 7 | 0 | 4 | 26 | link_page |
+| Capitalmind Asset Management Private Limited | 2 | 12 | 26 | 19 | 7 | 1 | 68 | link_page |
+| Carnelian Investment Managers Private Limited | 1 | 4 | 3 | 2 | 1 | 0 | 17 | regex_page |
+| Choice AMC Private Limited | 1 | 9 | 27 | 27 | 0 | 0 | 47 | choice_api |
+| ASK ASSET MANAGEMENT PRIVATE LIMITED | 0 | 2 | 2 | 2 | 0 | 0 | 10 | regex_page |
+| Angel One Asset Management Company Limited | 0 | 12 | 24 | 24 | 0 | 0 | 1 | link_page |
+| IIFCL Asset Management Co. Ltd. | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| IL&FS Infra Asset Management Limited | 0 | 0 | 0 | 0 | 0 | 0 | 12 | link_page |
+| Lakshya Asset Management Private Limited | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| Monarch Networth Asset Management Private Limited | 0 | 2 | 2 | 2 | 0 | 0 | 10 | link_page |
+| Sahara Asset Management Company Private Limited | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 
 ## Open QA queue
 
 | check | severity | open |
 |---|---|---|
-| scheme_month_absent | error | 4363 |
-| parse_problem | warning | 3949 |
-| duplicate_isin | warning | 1946 |
-| scheme_unmapped | error | 1628 |
-| isin_checksum | warning | 1024 |
-| duplicate_snapshot | warning | 903 |
-| month_missing | error | 180 |
-| as_of_mismatch | warning | 173 |
-| weights_sum | error | 135 |
-| unsupported_format | error | 51 |
-| fetch_or_load_error | error | 34 |
+| parse_problem | warning | 4825 |
+| duplicate_isin | warning | 1925 |
+| scheme_unmapped | error | 1533 |
+| isin_checksum | warning | 1489 |
+| scheme_month_absent | error | 1201 |
+| duplicate_snapshot | warning | 1025 |
+| as_of_mismatch | warning | 795 |
+| weights_sum | error | 205 |
+| month_missing | error | 93 |
+| fetch_or_load_error | error | 44 |
+| unsupported_format | error | 24 |
 | cap_list_duplicate_isin | warning | 4 |
-| printed_total | warning | 2 |
+| printed_total | warning | 3 |
+
+## `mflens coverage` (live open-ended Tier A+B scheme-months, 12 months)
+
+```
+icici        total  544  pass  478  fail(QA)    6  missing(QA)   60  UNEXPLAINED    0
+sbi          total  421  pass  419  fail(QA)    0  missing(QA)    2  UNEXPLAINED    0
+absl         total  408  pass  404  fail(QA)    4  missing(QA)    0  UNEXPLAINED    0
+kotak        total  367  pass    0  fail(QA)    0  missing(QA)  367  UNEXPLAINED    0
+hdfc         total  360  pass  356  fail(QA)    3  missing(QA)    1  UNEXPLAINED    0
+tata         total  324  pass  232  fail(QA)   20  missing(QA)   72  UNEXPLAINED    0
+nippon       total  312  pass  312  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
+uti          total  303  pass  296  fail(QA)    0  missing(QA)    7  UNEXPLAINED    0
+barodabnp    total  301  pass  298  fail(QA)    1  missing(QA)    2  UNEXPLAINED    0
+quant        total  300  pass  298  fail(QA)    2  missing(QA)    0  UNEXPLAINED    0
+axis         total  300  pass  287  fail(QA)    1  missing(QA)   12  UNEXPLAINED    0
+lic          total  261  pass  236  fail(QA)    0  missing(QA)   25  UNEXPLAINED    0
+invesco      total  255  pass  172  fail(QA)    0  missing(QA)   83  UNEXPLAINED    0
+bandhan      total  255  pass  232  fail(QA)   17  missing(QA)    6  UNEXPLAINED    0
+motilal      total  247  pass  245  fail(QA)    0  missing(QA)    2  UNEXPLAINED    0
+franklin     total  240  pass  239  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
+sundaram     total  240  pass  238  fail(QA)    0  missing(QA)    2  UNEXPLAINED    0
+dsp          total  228  pass  221  fail(QA)    7  missing(QA)    0  UNEXPLAINED    0
+union        total  227  pass  227  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
+hsbc         total  216  pass  216  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
+mahindra     total  214  pass  214  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
+whiteoak     total  210  pass  201  fail(QA)    0  missing(QA)    9  UNEXPLAINED    0
+edelweiss    total  202  pass    0  fail(QA)    0  missing(QA)  202  UNEXPLAINED    0
+mirae        total  194  pass  191  fail(QA)    0  missing(QA)    3  UNEXPLAINED    0
+canara       total  189  pass  188  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
+boi          total  169  pass  160  fail(QA)    0  missing(QA)    9  UNEXPLAINED    0
+iti          total  168  pass  166  fail(QA)    0  missing(QA)    2  UNEXPLAINED    0
+pgim         total  156  pass  156  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
+bajaj        total  144  pass  139  fail(QA)    4  missing(QA)    1  UNEXPLAINED    0
+samco        total  131  pass   22  fail(QA)    0  missing(QA)  109  UNEXPLAINED    0
+jm           total  113  pass  111  fail(QA)    1  missing(QA)    1  UNEXPLAINED    0
+groww        total   94  pass   61  fail(QA)   11  missing(QA)   22  UNEXPLAINED    0
+taurus       total   84  pass   84  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
+quantum      total   75  pass   74  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
+shriram      total   72  pass   72  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
+helios       total   72  pass   66  fail(QA)    0  missing(QA)    6  UNEXPLAINED    0
+wealthco     total   67  pass   29  fail(QA)    0  missing(QA)   38  UNEXPLAINED    0
+360one       total   60  pass   60  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
+trust        total   49  pass   48  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
+navi         total   48  pass   46  fail(QA)    1  missing(QA)    1  UNEXPLAINED    0
+ppfas        total   46  pass   45  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
+nj           total   44  pass   20  fail(QA)    1  missing(QA)   23  UNEXPLAINED    0
+jioblackrock total   32  pass   29  fail(QA)    0  missing(QA)    3  UNEXPLAINED    0
+unifi        total   24  pass   24  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
+abakkus      total   24  pass   22  fail(QA)    0  missing(QA)    2  UNEXPLAINED    0
+capitalmind  total   21  pass    1  fail(QA)    0  missing(QA)   20  UNEXPLAINED    0
+oldbridge    total   21  pass    4  fail(QA)    0  missing(QA)   17  UNEXPLAINED    0
+zerodha      total   13  pass   10  fail(QA)    0  missing(QA)    3  UNEXPLAINED    0
+alphagrep    total    8  pass    4  fail(QA)    3  missing(QA)    1  UNEXPLAINED    0
+carnelian    total    1  pass    0  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
+choice       total    1  pass    0  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
+ALL {'total': 8855, 'pass': 7653, 'fail_in_qa': 82, 'missing_in_qa': 1120} unexplained 0
+```

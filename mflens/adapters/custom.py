@@ -394,7 +394,7 @@ class BandhanUiAdapter(Adapter):
                 if current(i) == text:
                     return
                 n = count()
-                drops.nth(i).click()
+                drops.nth(i).click(timeout=self.cfg.get("click_timeout_ms", 90000))   # the page stays busy ~25 s per record
                 pg.wait_for_timeout(400)
                 pg.locator("li").filter(has_text=text).get_by_text(text, exact=True).first.click(timeout=8000)
                 t0 = time.time()
@@ -402,7 +402,7 @@ class BandhanUiAdapter(Adapter):
                     pg.wait_for_timeout(300)
 
             first = json.loads(pg.evaluate("window.__mflJson[0]"))
-            schemes = first.get("scheme_titles") or []
+            schemes = self._in_scope(first.get("scheme_titles") or [])
             texts: list[str] = []
 
             def reload(me):
@@ -456,6 +456,27 @@ class BandhanUiAdapter(Adapter):
                     if u.lower().split("?")[0].endswith((".xls", ".xlsx", ".xlsb", ".zip")):
                         out[u] = FileRef(u, m, label=f"{doc} | {scheme}")
         return list(out.values())
+
+    def _in_scope(self, titles: list[str]) -> list[str]:
+        """Each scheme-month costs ~25 s on this site, so with `scope_tiers` set only schemes that match a live AMFI
+        scheme in those tiers are requested. A title the matcher cannot place is still requested (never dropped
+        on a guess); the skipped titles are logged."""
+        tiers = self.cfg.get("scope_tiers")
+        if not tiers:
+            return titles
+        from .. import db
+        from ..loader import _brands
+        from ..matching import SchemeMatcher
+        with db.connect() as c:
+            m = SchemeMatcher(c, self.amc["amc_id"], _brands(c, self.amc["amc_id"]))
+            tier = {r["scheme_id"]: (r["scope_tier"], r["is_live"]) for r in
+                    c.execute("SELECT scheme_id, scope_tier, is_live FROM scheme WHERE amc_id=%s", (self.amc["amc_id"],))}
+        keep, skip = [], []
+        for t in titles:
+            sid = m.match(t)[0]
+            (keep if sid is None or (tier.get(sid, (None, False))[0] in tiers and tier[sid][1]) else skip).append(t)
+        log.info("bandhan: requesting %d of %d schemes (tiers %s); skipped: %s", len(keep), len(titles), tiers, skip)
+        return keep
 
 
 @register("bajaj_ajax")

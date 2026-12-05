@@ -153,7 +153,8 @@ def coverage(months: int = 12, tiers: str = "A,B"):
           SELECT a.short_code,
                  COUNT(*) total,
                  COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM portfolio_snapshot p WHERE p.scheme_id=g.scheme_id AND p.as_of_date=g.me AND p.recon_status='pass')) pass,
-                 COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM portfolio_snapshot p WHERE p.scheme_id=g.scheme_id AND p.as_of_date=g.me AND p.recon_status='fail')) fail_in_qa,
+                 COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM portfolio_snapshot p WHERE p.scheme_id=g.scheme_id AND p.as_of_date=g.me AND p.recon_status='fail')
+                                   AND NOT EXISTS (SELECT 1 FROM portfolio_snapshot p WHERE p.scheme_id=g.scheme_id AND p.as_of_date=g.me AND p.recon_status='pass')) fail_in_qa,  -- a passing duplicate file covers the month
                  COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM portfolio_snapshot p WHERE p.scheme_id=g.scheme_id AND p.as_of_date=g.me)
                                    AND (EXISTS (SELECT 1 FROM qa_issue q WHERE q.amc_id=g.amc_id AND q.as_of_date=g.me AND q.status='open'
                                                 AND q.check_name IN ('month_missing','fetch_or_load_error'))

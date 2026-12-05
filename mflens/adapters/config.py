@@ -40,7 +40,7 @@ ADAPTER_CONFIG: dict[str, dict] = {
             "per_scheme_files": True, "note": "Page fragment is injected into the site root, so relative ./assests/ links resolve against /, not /pages/."},
     "axis": {"adapter": "axis_api", "note": "consolidated monthly portfolio via /cms API (bearer token)"},
     "bajaj": {"adapter": "bajaj_ajax", "page": "https://www.bajajamc.com/downloads", "section_id": 757, "include": "monthly portfolio", "max_files_per_month": 1},
-    "bandhan": {"adapter": "bandhan_ui", "per_scheme_files": True, "skip_loaded_months": True, "delay_s": 0.3, "note": "One encrypted API call per (scheme, month); driven through the page dropdowns, read via JSON.parse hook."},
+    "bandhan": {"adapter": "bandhan_ui", "per_scheme_files": True, "skip_loaded_months": True, "delay_s": 0.3, "scope_tiers": ["A", "B"], "note": "One encrypted API call per (scheme, month); driven through the page dropdowns, read via JSON.parse hook."},
     "barodabnp": {"adapter": "link_page", "pages": ["https://www.barodabnpparibasmf.in/downloads/monthly-portfolio-scheme"], "browser": True,
                   # the page lists documents by upload month; click each year, then each month, via the page's own handlers
                   "eval": [js for y in (2025, 2026, 2027) for js in

@@ -152,7 +152,11 @@ Sep-2026 equity heading 435.02 lakh short), nothing is dropped and the sheet sta
 1,562 of 1,598 sheets pass. All stored files were re-parsed (`mflens reparse`).
 Bandhan's adapter walks ~80 schemes × 12 months in one page. Overnight, with the Mac asleep, every scheme click timed out
 and nothing was saved. The adapter now reloads the page and re-selects year/month after a failed click (keeping the
-records already read), and gives a month up after 6 failures, which leaves that month in QA as `month_missing`.
+records already read), and gives a month up after 6 failures, which leaves that month in QA as `month_missing`. Each record takes ~25 s (the page
+waits on Bandhan's API before the dropdown responds), so 80 schemes × 12 months is ~6.5 h. With `scope_tiers: [A, B]` the
+adapter requests only page titles that the scheme matcher places on a live Tier A/B AMFI scheme; titles it cannot place are
+still requested, and every skipped title is logged. Out-of-scope Bandhan schemes (FMPs, index/debt funds) are therefore
+not loaded; `scope_tiers` can be removed to fetch all of them.
 Scheme matching: a title written on one line as "<AMC> Mutual Fund <scheme> (An open ended …) Portfolio Statement as of …"
 (HSBC from mid-2026) yields `<scheme>`; a name printed twice in a merged cell is taken once. HSBC: 408 → 476 of 527 pass.
 
