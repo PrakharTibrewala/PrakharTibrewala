@@ -25,11 +25,12 @@ def norm(s: str | None) -> str:
     s = re.sub(r"\blarge\s*-?\s*midcap\b", "largemidcap", s)              # index name: "Nifty LargeMidcap 250"
     for a, b in ((r"\bqlty\b", "quality"), (r"\bind\b", "index"), (r"\bfof\b", "fund of"), (r"\bcri\b", "crisil"),
                  (r"\bsept?\b", "sep"), (r"\bt\.?\s*i\.?\s*g\.?\s*e\.?\s*r\.?", "tiger"), (r"\bpsu\b", "psu"),
-                 (r"\betf'?s\b", "etf"), (r"\bopportunities\b", "opportunities"), (r"\bsr\b", "series")):
+                 (r"\betf'?s\b", "etf"), (r"\bopportunities\b", "opportunities"), (r"\bsr\b", "series"),
+                 (r"\badvt\b", "advantage"), (r"\balloc\b", "allocation"), (r"\bmultiasset\b", "multi asset")):
         s = re.sub(a, b, s)
     s = re.sub(r"\(\s*an?\s+open[^)]*\)", " ", s)                          # drop "(An open ended ...)"
     s = re.sub(r"\ban?\s+open[\s-]*ended\b.*", " ", s)
-    s = s.replace("&", " and ").replace("'", "")
+    s = s.replace("&", " and ").replace("'", "").replace("\u2019", "").replace("\u2018", "")   # Children’s = Children's
     s = re.sub(r"[^a-z0-9 ]+", " ", s)
     s = re.sub(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])", " ", s)        # nifty200 -> nifty 200
     toks = [t for t in s.split() if t not in STOP]

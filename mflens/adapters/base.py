@@ -271,6 +271,8 @@ class LinkPageAdapter(Adapter):
                     continue
                 if exc.search(f"{text[-120:]} {fname}"):      # exclusions look at link text + file name, not folders
                     continue
+                if self.cfg.get("exclude_url") and re.search(self.cfg["exclude_url"], href, re.I):   # a broken mirror host/path
+                    continue
                 src = self.cfg.get("month_from", "both")
                 m = (find_month(fname) if src == "filename" else None) or \
                     (find_month(text) if src in ("label", "both") else None) or \

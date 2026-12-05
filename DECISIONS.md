@@ -160,6 +160,24 @@ not loaded; `scope_tiers` can be removed to fetch all of them.
 Scheme matching: a title written on one line as "<AMC> Mutual Fund <scheme> (An open ended …) Portfolio Statement as of …"
 (HSBC from mid-2026) yields `<scheme>`; a name printed twice in a merged cell is taken once. HSBC: 408 → 476 of 527 pass.
 
+**D-26 · DONE · Closing Phase 1 gaps (2026-12-05; parser format4c-1.5).** Each change is deterministic, leaves a
+`parse_problem` note where it alters a row, and has a unit test.
+- *Hedge footnote:* rows whose name ends in `^` are typed `derivative` only when the same sheet carries the footnote
+  "^ Hedging positions through futures" (Tata). Values are unchanged. Tata Arbitrage summed to ~33% before (longs +
+  shorts both counted as equity).
+- *Mixed % units in one sheet:* a row whose market value ÷ printed net assets agrees with the other unit, and clearly not
+  with the sheet's, is read in that unit (Groww Arbitrage: equity as fractions, futures as percent; sheets summed to
+  −7,594%).
+- *Matcher:* curly apostrophes are ignored ("Children’s"), and "ADVT", "ALLOC", "MULTIASSET" expand (Wealth Co.).
+- *Adapters:* Samco takes every scheme file from the working host; Invesco reads the page's list API for equity and
+  hybrid, current and previous year (`invesco_api`); Groww takes the month from the dated file name.
+- *Coverage:* 7,653 → 7,878 of 8,855 in-scope scheme-months pass (Samco 22 → 120, Invesco 172 → 213, Groww 61 → 94,
+  Axis 287 → 299, LIC 236 → 248, Wealth Co. 29 → 44).
+- *Left in QA, on purpose:* Tata Multi Asset (its equity rows add to 67.0% against a printed equity total of 75.8%);
+  Invesco Dec-2025 (bot-check page, then a stalled download); renamed debt funds (`docs/alias_proposals.csv`).
+- *Known fetcher gap:* the HTTP timeout is per read, so a server that trickles bytes can hold a download for hours (seen
+  once on Invesco). A total-time cap per download is a small follow-up.
+
 ## OPEN
 
 

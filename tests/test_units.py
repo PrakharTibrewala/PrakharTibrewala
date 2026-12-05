@@ -227,3 +227,39 @@ def test_title_candidate_before_sebi_descriptor():
     assert "HSBC Large & Mid Cap Fund" in _title_candidates(SimpleNamespace(scheme_title=t, title_lines=[], sheet_name="HELMCF"))
     t2 = "HSBC Mutual Fund HSBC Gilt Fund (An open ended debt scheme investing in government securities.) Portfolio Statement as of June 30, 2026"
     assert "HSBC Gilt Fund" in _title_candidates(SimpleNamespace(scheme_title=t2, title_lines=[], sheet_name="HGILTF"))
+
+
+def test_caret_rows_are_derivatives_only_when_footnote_says_so():
+    from mflens.parsing.format4c import parse_sheet
+    body = [
+        ["EQUITY & EQUITY RELATED", None, None, None, None, None],
+        ["RELIANCE INDUSTRIES LTD", "INE002A01018", "Petroleum Products", 100, 66.0, 66.0],
+        ["RELIANCE INDUSTRIES LTD^", "INE002A01018", "Petroleum Products", -100, -66.2, -66.2],
+        ["TREPS", None, None, None, 34.0, 34.0],
+        ["NET ASSETS", None, None, None, 100.0, 100.0],
+    ]
+    plain = parse_sheet("S", _sheet(body))
+    assert [h.instrument_type for h in plain.holdings][:2] == ["equity", "equity"]
+    noted = parse_sheet("S", _sheet(body + [["^ Hedging positions through futures as on 2026-10-31", None, None, None, None, None]]))
+    assert [h.instrument_type for h in noted.holdings][:2] == ["equity", "derivative"]
+    assert noted.holdings[1].pct_raw == -66.2
+
+
+def test_rows_in_other_pct_unit_checked_against_value_over_net_assets():
+    # Groww arbitrage: equity weights as fractions, futures weights as percent, one sheet
+    from mflens.parsing.format4c import parse_sheet
+    sh = parse_sheet("S", _sheet([
+        ["Reliance Industries Ltd", "INE002A01018", "Petroleum Products", 100, 683.0, 0.683],
+        ["Reliance Industries Ltd 23/11/2026", None, None, -100, -6.06, -0.606],
+        ["TREPS", None, None, None, 323.06, 0.32306],
+        ["Grand Total", None, None, None, 1000.0, 1.0],
+    ]))
+    assert [round(h.pct_nav, 4) for h in sh.holdings] == [68.3, -0.606, 32.306]
+    assert any("other % unit" in p for p in sh.problems)
+
+
+def test_norm_curly_apostrophe_and_abbreviations():
+    from mflens.matching import norm
+    assert norm("Axis Children’s Fund") == norm("Axis Children's Fund")
+    assert norm("THE WEALTH COMPANY BALANCED ADVT FUND") == norm("The Wealth Company Balanced Advantage Fund")
+    assert norm("THE WEALTH COMPANY MULTIASSET ALLOC FUND") == norm("The Wealth Company Multi Asset Allocation Fund")

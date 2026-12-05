@@ -3,6 +3,7 @@ from __future__ import annotations
 from .base import LinkPageAdapter, register  # noqa: F401
 
 import json
+import re
 import logging
 from datetime import date
 from .base import Adapter, FileRef
@@ -163,6 +164,37 @@ class WhiteOakAdapter(Adapter):
             dates = [d["attributes"].get("published_date") or "" for d in data]
             if dates and min(dates) < str(oldest):
                 break
+        return refs
+
+
+@register("invesco_api")
+class InvescoAdapter(Adapter):
+    """Invesco: the literature page's own list API, /api/CompleteMonthlyHoldings?year=YYYY&classification=<c>.
+    One record per scheme with <Mon>Url and <Mon>Name ('11/25'); the month comes from <Mon>Name and must agree
+    with the field it sits in. The page only ever requests classification=equity for the current year, which
+    is why hybrid schemes and the previous year were missed before (D-26)."""
+    URL = "https://www.invescomutualfund.com/api/CompleteMonthlyHoldings"
+    MONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+    def discover(self):
+        import calendar
+        win = set(_window())
+        refs = []
+        for year in sorted({m.year for m in win}):
+            for cls in self.cfg.get("classifications", ["equity", "hybrid"]):
+                for rec in fetch.get(self.URL, params={"year": year, "classification": cls}).json() or []:
+                    name = (rec.get("Name") or "").strip()
+                    for i, mon in enumerate(self.MONS, 1):
+                        url, lab = rec.get(f"{mon}Url"), (rec.get(f"{mon}Name") or "").strip()
+                        if not url:
+                            continue
+                        mm = re.fullmatch(r"(\d{1,2})/(\d{2})", lab)
+                        if not mm or (int(mm.group(1)), 2000 + int(mm.group(2))) != (i, year):
+                            log.warning("invesco: %s %s%s label %r does not match its field; skipped", name, mon, year, lab)
+                            continue
+                        me = date(year, i, calendar.monthrange(year, i)[1])
+                        if me in win:
+                            refs.append(FileRef(url, me, f"{name} | {cls} | {lab}"))
         return refs
 
 

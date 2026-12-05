@@ -19,7 +19,7 @@ from typing import Any
 import pandas as pd
 from dateutil import parser as dparser
 
-PARSER_VERSION = "format4c-1.3"
+PARSER_VERSION = "format4c-1.5"
 ISIN_RX = re.compile(r"\b(IN[A-Z0-9]{9}\d)\b")
 ANY_ISIN_RX = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
 
@@ -318,6 +318,7 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> Parse
         loose_run = loose_run + [holdings[-1]] if not isin else []
 
     holdings = _drop_leading_subtotals(holdings, problems)
+    _mark_footnoted_hedges(df, holdings, problems)
 
     # --- percent vs fraction: decide from the printed grand total, else from the sum of rows
     pct_unit = None
@@ -339,13 +340,47 @@ def parse_sheet(sheet_name: str, df: pd.DataFrame, row_offset: int = 0) -> Parse
             pct_unit = "fraction"        # every weight <= 1 can't be a percent-format equity portfolio summing to ~100
     if pct_unit is None and vals:
         problems.append(f"cannot decide % unit (grand_total={grand_pct}, sum={sum(vals):.4f})")
+    flipped = []
     for h in holdings:
         if h.pct_raw is not None and pct_unit:
-            h.pct_nav = h.pct_raw * (100.0 if pct_unit == "fraction" else 1.0)
+            unit = pct_unit
+            # A row whose own value / printed net assets agrees with the other unit, and clearly not with the
+            # sheet's, is in the other unit (Groww arbitrage: equity as fractions, futures as percent).
+            if grand_mv and h.market_value and h.pct_raw:
+                exp = h.market_value / grand_mv * 100.0
+                ok_pct = abs(h.pct_raw - exp) <= 0.02 * abs(exp) + 0.005
+                ok_frac = abs(h.pct_raw * 100.0 - exp) <= 0.02 * abs(exp) + 0.005
+                if unit == "fraction" and ok_pct and not ok_frac:
+                    unit = "percent"
+                elif unit == "percent" and ok_frac and not ok_pct:
+                    unit = "fraction"
+                if unit != pct_unit:
+                    flipped.append(h.source_row)
+            h.pct_nav = h.pct_raw * (100.0 if unit == "fraction" else 1.0)
+    if flipped:
+        problems.append(f"{len(flipped)} rows are printed in the other % unit from the rest of the sheet ({pct_unit}); "
+                        f"each agrees with market value / net assets only that way (rows {flipped[0]}-{flipped[-1]})")
     return ParsedSheet(sheet_name, title_lines, scheme_title, as_of, row_offset + hi + 1, {**cols, **{f"extra:{k}": v for k, v in extras.items()}},
                        value_unit, pct_unit,
                        None if grand_pct is None else grand_pct * (100.0 if pct_unit == "fraction" and not grand_in_percent else 1.0),
                        grand_mv, holdings, problems)
+
+
+HEDGE_FOOTNOTE_RX = re.compile(r"^\s*\^\s*hedging\s+positions?\s+through\s+futures", re.I)
+
+
+def _mark_footnoted_hedges(df: pd.DataFrame, holdings: list[ParsedHolding], problems: list[str]) -> None:
+    """Tata lists its short futures inside the equity section, the name suffixed '^', and defines '^' in a footnote
+    ('^ Hedging positions through futures'). Only when the sheet itself carries that footnote are those rows typed
+    `derivative` (the value is unchanged)."""
+    if not any(HEDGE_FOOTNOTE_RX.search(_s(v)) for v in df.to_numpy().ravel() if isinstance(v, str)):
+        return
+    rows = [h for h in holdings if (h.instrument_name or "").rstrip().endswith("^") and h.instrument_type != "derivative"]
+    for h in rows:
+        h.instrument_type = "derivative"
+    if rows:
+        problems.append(f"{len(rows)} rows marked '^' typed derivative per the sheet's footnote "
+                        f"'^ Hedging positions through futures' (rows {rows[0].source_row}-{rows[-1].source_row})")
 
 
 def _drop_leading_subtotals(holdings: list[ParsedHolding], problems: list[str]) -> list[ParsedHolding]:

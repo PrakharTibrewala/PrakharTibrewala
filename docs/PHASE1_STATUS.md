@@ -1,24 +1,24 @@
-# Phase 1 status (generated 2026-12-05)
+# Phase 1 status (generated 2026-12-06)
 
-Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,269,478; distinct ISINs: 12,168.
+Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,292,606; distinct ISINs: 12,182.
 
 | AMC | live A+B schemes | months loaded /12 | snapshots | pass | fail (QA) | A+B scheme-months passing | open QA | adapter / note |
 |---|---|---|---|---|---|---|---|---|
-| ICICI Prudential Asset Management Company Limited | 49 | 12 | 1598 | 1562 | 36 | 478 | 1804 | json_list |
+| ICICI Prudential Asset Management Company Limited | 49 | 12 | 1598 | 1573 | 25 | 489 | 1793 | json_list |
 | SBI Funds Management Limited | 36 | 12 | 1485 | 1335 | 150 | 419 | 185 | link_page |
 | Aditya Birla Sun Life AMC Limited | 34 | 12 | 1286 | 1220 | 66 | 404 | 217 | link_page |
 | Kotak Mahindra Asset Management Company Limited. | 31 | 0 | 0 | 0 | 0 | 0 | 379 | manual_drop: Site is behind Radware + hCaptcha even from an Indian IP; we do not bypass bot checks. Download the monthly portfolio from https://www.kotakmf.com/Information/forms-and-downloads by hand into <raw_dir>/manua |
 | HDFC Asset Management Company Limited | 30 | 12 | 1307 | 1205 | 102 | 356 | 176 | hdfc_api |
-| Tata Asset Management Private Limited | 27 | 10 | 645 | 574 | 71 | 232 | 2050 | link_page |
+| Tata Asset Management Private Limited | 27 | 10 | 645 | 592 | 53 | 235 | 366 | link_page |
 | Nippon Life India Asset Management Limited | 26 | 12 | 1305 | 1190 | 115 | 312 | 163 | link_page |
 | Baroda BNP Paribas Asset Management India Private Limited | 26 | 12 | 569 | 511 | 58 | 298 | 92 | link_page |
 | UTI Asset Mgmt. Co. Ltd. | 26 | 12 | 1017 | 892 | 125 | 296 | 2327 | uti_api |
+| Axis Asset Management Co. Ltd. | 25 | 12 | 1046 | 955 | 91 | 299 | 147 | axis_api |
 | quant Money Managers Limited | 25 | 12 | 355 | 351 | 4 | 298 | 390 | quant_api |
-| Axis Asset Management Co. Ltd. | 25 | 12 | 1046 | 943 | 103 | 287 | 159 | axis_api |
+| LIC Mutual Fund Asset Management Limited | 22 | 12 | 514 | 465 | 49 | 248 | 77 | form_post_html |
 | Motilal Oswal Asset Management Company Limited | 22 | 12 | 1018 | 998 | 20 | 245 | 60 | link_page |
-| LIC Mutual Fund Asset Management Limited | 22 | 12 | 514 | 453 | 61 | 236 | 89 | form_post_html |
 | Bandhan AMC Limited | 22 | 12 | 258 | 241 | 17 | 232 | 114 | bandhan_ui |
-| Invesco Asset Management (India) Private Limited | 22 | 10 | 184 | 184 | 0 | 172 | 148 | link_page |
+| Invesco Asset Management (India) Private Limited | 22 | 12 | 233 | 233 | 0 | 213 | 162 | invesco_api |
 | Franklin Templeton Asset Management (India) Private Limited | 20 | 12 | 451 | 383 | 68 | 239 | 154 | link_page |
 | Sundaram Asset Management Company Ltd | 20 | 12 | 482 | 446 | 36 | 238 | 87 | link_page |
 | Union Asset Management Company Private Limited | 19 | 12 | 386 | 354 | 32 | 227 | 47 | regex_page |
@@ -33,10 +33,10 @@ Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,269,478; dis
 | Bank of India Investment Managers Private Limited | 15 | 12 | 574 | 478 | 96 | 160 | 109 | link_page |
 | PGIM India Asset Management Private Limite | 13 | 12 | 288 | 259 | 29 | 156 | 518 | pgim_api |
 | Bajaj Finserv Asset Management Limited | 12 | 12 | 288 | 271 | 17 | 139 | 38 | bajaj_ajax |
-| Samco Asset Management Private Limited | 12 | 12 | 34 | 34 | 0 | 22 | 126 | link_page |
+| Samco Asset Management Private Limited | 12 | 12 | 155 | 154 | 1 | 120 | 21 | link_page |
 | JM Financial Asset Management Limited | 10 | 12 | 196 | 159 | 37 | 111 | 40 | link_page |
-| Groww Asset Management Limited | 8 | 12 | 589 | 551 | 38 | 61 | 924 | link_page |
-| Wealth Company Asset Management Holdings Private Limited | 8 | 12 | 81 | 65 | 16 | 29 | 111 | regex_page |
+| Groww Asset Management Limited | 8 | 12 | 737 | 714 | 23 | 94 | 945 | link_page |
+| Wealth Company Asset Management Holdings Private Limited | 8 | 12 | 81 | 80 | 1 | 44 | 96 | regex_page |
 | Taurus Asset Management Company Limited | 7 | 12 | 96 | 96 | 0 | 84 | 0 | select_filter_page |
 | Quantum Asset Management Company Private Limited | 7 | 12 | 158 | 151 | 7 | 74 | 21 | link_page |
 | Shriram Asset Management Co. Ltd. | 6 | 12 | 120 | 120 | 0 | 72 | 308 | regex_page |
@@ -67,36 +67,36 @@ Window: 2025-11-30 → 2026-10-31 (12 month-ends). Holdings rows: 1,269,478; dis
 
 | check | severity | open |
 |---|---|---|
-| parse_problem | warning | 4825 |
-| duplicate_isin | warning | 1925 |
-| scheme_unmapped | error | 1533 |
-| isin_checksum | warning | 1489 |
-| scheme_month_absent | error | 1201 |
-| duplicate_snapshot | warning | 1025 |
+| parse_problem | warning | 4969 |
+| isin_checksum | warning | 1515 |
+| scheme_unmapped | error | 1491 |
+| duplicate_snapshot | warning | 1062 |
+| scheme_month_absent | error | 1014 |
 | as_of_mismatch | warning | 795 |
-| weights_sum | error | 205 |
-| month_missing | error | 93 |
-| fetch_or_load_error | error | 44 |
-| unsupported_format | error | 24 |
+| duplicate_isin | warning | 172 |
+| weights_sum | error | 157 |
+| month_missing | error | 92 |
+| unsupported_format | error | 68 |
+| fetch_or_load_error | error | 57 |
 | cap_list_duplicate_isin | warning | 4 |
 | printed_total | warning | 3 |
 
 ## `mflens coverage` (live open-ended Tier A+B scheme-months, 12 months)
 
 ```
-icici        total  544  pass  478  fail(QA)    6  missing(QA)   60  UNEXPLAINED    0
+icici        total  544  pass  489  fail(QA)    6  missing(QA)   49  UNEXPLAINED    0
 sbi          total  421  pass  419  fail(QA)    0  missing(QA)    2  UNEXPLAINED    0
 absl         total  408  pass  404  fail(QA)    4  missing(QA)    0  UNEXPLAINED    0
 kotak        total  367  pass    0  fail(QA)    0  missing(QA)  367  UNEXPLAINED    0
 hdfc         total  360  pass  356  fail(QA)    3  missing(QA)    1  UNEXPLAINED    0
-tata         total  324  pass  232  fail(QA)   20  missing(QA)   72  UNEXPLAINED    0
+tata         total  324  pass  235  fail(QA)   17  missing(QA)   72  UNEXPLAINED    0
 nippon       total  312  pass  312  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
 uti          total  303  pass  296  fail(QA)    0  missing(QA)    7  UNEXPLAINED    0
 barodabnp    total  301  pass  298  fail(QA)    1  missing(QA)    2  UNEXPLAINED    0
 quant        total  300  pass  298  fail(QA)    2  missing(QA)    0  UNEXPLAINED    0
-axis         total  300  pass  287  fail(QA)    1  missing(QA)   12  UNEXPLAINED    0
-lic          total  261  pass  236  fail(QA)    0  missing(QA)   25  UNEXPLAINED    0
-invesco      total  255  pass  172  fail(QA)    0  missing(QA)   83  UNEXPLAINED    0
+axis         total  300  pass  299  fail(QA)    1  missing(QA)    0  UNEXPLAINED    0
+lic          total  261  pass  248  fail(QA)    0  missing(QA)   13  UNEXPLAINED    0
+invesco      total  255  pass  213  fail(QA)    0  missing(QA)   42  UNEXPLAINED    0
 bandhan      total  255  pass  232  fail(QA)   17  missing(QA)    6  UNEXPLAINED    0
 motilal      total  247  pass  245  fail(QA)    0  missing(QA)    2  UNEXPLAINED    0
 franklin     total  240  pass  239  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
@@ -113,14 +113,14 @@ boi          total  169  pass  160  fail(QA)    0  missing(QA)    9  UNEXPLAINED
 iti          total  168  pass  166  fail(QA)    0  missing(QA)    2  UNEXPLAINED    0
 pgim         total  156  pass  156  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
 bajaj        total  144  pass  139  fail(QA)    4  missing(QA)    1  UNEXPLAINED    0
-samco        total  131  pass   22  fail(QA)    0  missing(QA)  109  UNEXPLAINED    0
+samco        total  131  pass  120  fail(QA)    1  missing(QA)   10  UNEXPLAINED    0
 jm           total  113  pass  111  fail(QA)    1  missing(QA)    1  UNEXPLAINED    0
-groww        total   94  pass   61  fail(QA)   11  missing(QA)   22  UNEXPLAINED    0
+groww        total   94  pass   94  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
 taurus       total   84  pass   84  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
 quantum      total   75  pass   74  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
 shriram      total   72  pass   72  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
 helios       total   72  pass   66  fail(QA)    0  missing(QA)    6  UNEXPLAINED    0
-wealthco     total   67  pass   29  fail(QA)    0  missing(QA)   38  UNEXPLAINED    0
+wealthco     total   67  pass   44  fail(QA)    0  missing(QA)   23  UNEXPLAINED    0
 360one       total   60  pass   60  fail(QA)    0  missing(QA)    0  UNEXPLAINED    0
 trust        total   49  pass   48  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
 navi         total   48  pass   46  fail(QA)    1  missing(QA)    1  UNEXPLAINED    0
@@ -135,5 +135,7 @@ zerodha      total   13  pass   10  fail(QA)    0  missing(QA)    3  UNEXPLAINED
 alphagrep    total    8  pass    4  fail(QA)    3  missing(QA)    1  UNEXPLAINED    0
 carnelian    total    1  pass    0  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
 choice       total    1  pass    0  fail(QA)    0  missing(QA)    1  UNEXPLAINED    0
-ALL {'total': 8855, 'pass': 7653, 'fail_in_qa': 82, 'missing_in_qa': 1120} unexplained 0
+ALL {'total': 8855, 'pass': 7878, 'fail_in_qa': 69, 'missing_in_qa': 908} unexplained 0
 ```
+
+Alias proposals for unmapped sheet titles (for human review; nothing applied): [`docs/alias_proposals.csv`](alias_proposals.csv).
