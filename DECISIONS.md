@@ -191,6 +191,26 @@ Tata's config.
 | lic | LIC MF UNIT LINKED INSURANCE SCHEME | 100325 | LIC MF Unit Linked Insurance Scheme (ULIS) | 2026-12-06 |
 Proposals for the remaining unmapped titles are in `docs/alias_proposals.csv` (`approve` column).
 
+## Phase 2 decisions
+
+**D-29 · PROPOSED · Meeting Brief definitions (first cut, 2026-12-08, for your review).**
+- *Months used:* only reconciled snapshots (`v_portfolio`). A month without one shows as missing; nothing is carried over.
+- *Equity:* rows typed `equity`, gross. Derivatives, REITs/InvITs and MF units are separate lines in the asset mix. Where an
+  AMC prints its hedges in a table after the grand total (ICICI), they are not loaded yet, so net equity is not shown;
+  the brief says so for hybrid schemes.
+- *Sector:* the industry the AMC prints on each row (trailing footnote marks such as "##" removed for grouping). One
+  industry list across AMCs needs a security-master sector, which is not loaded.
+- *Market cap:* AMFI's half-yearly list with the latest period end on or before the portfolio date (e.g. Oct-2026 uses the
+  30-Jun-2026 list). Equity not on the list is "Not on AMFI list" (mostly foreign shares).
+- *Concentration:* top 5 / top 10 as % of NAV; HHI on weights normalised to the equity sleeve (0–10,000); effective
+  number of stocks = 10,000 / HHI. Same-ISIN lines are summed.
+- *Month-on-month:* per ISIN. New / Exit by presence; Added / Trimmed / Unchanged from the share count, because weights
+  also move with price. If a quantity is missing on either side the weight decides, and the row says so.
+- *Not loaded yet, shown as such:* benchmark, fund managers, AMC-disclosed AUM. Net assets come from the portfolio file's
+  own total.
+- *Output:* `mflens brief <scheme_id | name>` writes `~/Desktop/mflens_briefs/Brief_<scheme>_<YYYY-MM>.xlsx` with sheets
+  Brief, Changes, Holdings (every row with its source row), Trend (12 months) and Sources (file, sheet, URL, parser).
+
 ## OPEN
 
 

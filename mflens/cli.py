@@ -8,6 +8,7 @@
   mflens reparse [--amc sbi]        re-parse stored files with the current parser (no network)
   mflens qa [--check X]             summarise the open QA queue
   mflens coverage                   acceptance report: scheme-months loaded vs in QA
+  mflens brief 122639 [--as-of 2026-10-31] [--out DIR]   Meeting Brief workbook for one scheme (Phase 2)
 """
 from __future__ import annotations
 import json, logging
@@ -166,6 +167,28 @@ def coverage(months: int = 12, tiers: str = "A,B"):
         unexplained = r["total"] - r["pass"] - r["fail_in_qa"] - r["missing_in_qa"]
         print(f"{r['short_code']:<12} total {r['total']:>4}  pass {r['pass']:>4}  fail(QA) {r['fail_in_qa']:>4}  missing(QA) {r['missing_in_qa']:>4}  UNEXPLAINED {unexplained:>4}")
     print("ALL", tot, "unexplained", tot["total"] - tot["pass"] - tot["fail_in_qa"] - tot["missing_in_qa"])
+
+
+@app.command()
+def brief(scheme: str, as_of: str = None, out: str = None):
+    """Meeting Brief workbook for one scheme: SCHEME is an AMFI scheme_id or part of its name."""
+    from pathlib import Path
+    from . import brief_xlsx
+    with db.connect() as c:
+        if scheme.isdigit():
+            sid = int(scheme)
+        else:
+            hits = c.execute("""SELECT scheme_id, scheme_name FROM scheme WHERE is_live AND scheme_name ILIKE %s
+                                AND EXISTS (SELECT 1 FROM v_portfolio v WHERE v.scheme_id=scheme.scheme_id)
+                                ORDER BY scheme_name""", (f"%{scheme}%",)).fetchall()
+            if len(hits) != 1:
+                for h in hits[:20]:
+                    print(h["scheme_id"], h["scheme_name"])
+                raise typer.Exit(f"{len(hits)} schemes match {scheme!r}; pass a scheme_id")
+            sid = hits[0]["scheme_id"]
+        out_dir = Path(out).expanduser() if out else Path.home() / "Desktop" / "mflens_briefs"
+        path = brief_xlsx.write(c, sid, date.fromisoformat(as_of) if as_of else None, out_dir)
+    print(path)
 
 
 if __name__ == "__main__":
