@@ -182,9 +182,33 @@ def changes(prev: Snapshot, cur: Snapshot) -> list[dict]:
             row["basis"] = "weight (quantity not disclosed)"
             row["action"] = "Added" if row["pct_change"] > 0 else "Trimmed" if row["pct_change"] < 0 else "Unchanged"
         out.append(row)
-    rank = {"New": 0, "Added": 1, "Trimmed": 2, "Exit": 3, "Unchanged": 4}
+    out = pair_isin_changes(out, "New", "Exit", ("pct_prev", "rows_prev", "qty_prev"))
+    rank = {"New": 0, "Added": 1, "Trimmed": 2, "Exit": 3, "ISIN changed": 4, "Unchanged": 5}
     out.sort(key=lambda r: (rank[r["action"]], -abs(r["pct_change"])))
     return out
+
+
+def pair_isin_changes(rows: list[dict], new: str, exit_: str, carry: tuple[str, ...]) -> list[dict]:
+    """An exit and a new entry with the same Indian issuer + equity series (first 9 ISIN characters, 'INExxxx01') are
+    one holding whose ISIN changed (face-value split, etc.), not a sale and a purchase. They become one row,
+    action 'ISIN changed', compared by value only (share counts are not comparable across a split). Only a unique
+    one-to-one pair is merged."""
+    exits = [r for r in rows if r["action"] == exit_ and (r["isin"] or "")[:2] == "IN" and (r["isin"] or "")[7:9] == "01"]
+    news = [r for r in rows if r["action"] == new and (r["isin"] or "")[:2] == "IN" and (r["isin"] or "")[7:9] == "01"]
+    drop = set()
+    for e in exits:
+        m = [n for n in news if n["isin"][:9] == e["isin"][:9]]
+        if len(m) == 1 and sum(1 for x in exits if x["isin"][:9] == e["isin"][:9]) == 1:
+            n = m[0]
+            for k in carry:
+                n[k] = e[k]
+            n["action"] = "ISIN changed"
+            n["basis"] = f"value; ISIN {e['isin']} → {n['isin']} (shares not comparable)"
+            n.pop("qty_change_pct", None)
+            if "pct_cur" in n:
+                n["pct_change"] = n["pct_cur"] - n["pct_prev"]
+            drop.add(id(e))
+    return [r for r in rows if id(r) not in drop]
 
 
 def trend(conn, scheme_id: int, months: list[date]) -> list[dict]:

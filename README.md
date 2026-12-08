@@ -11,7 +11,7 @@ and month-on-month changes.
 |---|---|---|
 | 0 Discovery | Sources, AMC table, scheme universe, SEBI 2026 rules with citations | Done ([report](docs/phase0/PHASE0_REPORT.md)) |
 | 1 Holdings pipeline | Adapters for all AMCs, 12 months, security master, reconciliation, QA queue | Done (90% of in-scope scheme-months pass; the rest are in the QA queue), see [`docs/PHASE1_STATUS.md`](docs/PHASE1_STATUS.md) |
-| 2 Meeting Brief | Scheme profile, concentration, MoM, AMC roll-up, Excel export | **In progress**: scheme brief (`mflens brief`) done; AMC roll-up next |
+| 2 Meeting Brief | Scheme profile, concentration, MoM, AMC roll-up, Excel export | **First cut done**: `mflens brief`, `mflens briefs`, `mflens rollup` (definitions D-29/D-30 await review) |
 | 3 Risk | NAV/TRI/prices, three beta views, risk metrics | Not started |
 | 4 Mandate and sizing | Rules table, SID extraction and review, constraint and sizing engines | Not started |
 | 5 Rollout | Scheduling, PDF, MCP server | Not started |

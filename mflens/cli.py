@@ -9,6 +9,8 @@
   mflens qa [--check X]             summarise the open QA queue
   mflens coverage                   acceptance report: scheme-months loaded vs in QA
   mflens brief 122639 [--as-of 2026-10-31] [--out DIR]   Meeting Brief workbook for one scheme (Phase 2)
+  mflens briefs sbi [--tiers A,B]   a Meeting Brief for every in-scope scheme of one AMC
+  mflens rollup sbi [--tiers A,B]   AMC roll-up workbook: combined holdings, MoM, overlap
 """
 from __future__ import annotations
 import json, logging
@@ -186,9 +188,39 @@ def brief(scheme: str, as_of: str = None, out: str = None):
                     print(h["scheme_id"], h["scheme_name"])
                 raise typer.Exit(f"{len(hits)} schemes match {scheme!r}; pass a scheme_id")
             sid = hits[0]["scheme_id"]
-        out_dir = Path(out).expanduser() if out else Path.home() / "Desktop" / "mflens_briefs"
-        path = brief_xlsx.write(c, sid, date.fromisoformat(as_of) if as_of else None, out_dir)
+        path = brief_xlsx.write(c, sid, date.fromisoformat(as_of) if as_of else None, _out_dir(out))
     print(path)
+
+
+def _out_dir(out):
+    from pathlib import Path
+    return Path(out).expanduser() if out else Path.home() / "Desktop" / "mflens_briefs"
+
+
+@app.command()
+def briefs(amc: str, as_of: str = None, tiers: str = "A,B", out: str = None):
+    """A Meeting Brief for every live in-scope scheme of one AMC (schemes with no reconciled month are skipped and listed)."""
+    from . import brief_xlsx, rollup
+    with db.connect() as c:
+        _, rows = rollup.schemes(c, amc, tiers.split(","))
+        done, skipped = 0, []
+        for r in rows:
+            try:
+                print(brief_xlsx.write(c, r["scheme_id"], date.fromisoformat(as_of) if as_of else None, _out_dir(out)))
+                done += 1
+            except ValueError as e:
+                skipped.append(f"{r['scheme_name']}: {e}")
+    print(f"{done} briefs written; {len(skipped)} skipped")
+    for s_ in skipped:
+        print("  skipped", s_)
+
+
+@app.command()
+def rollup(amc: str, as_of: str = None, tiers: str = "A,B", out: str = None):
+    """AMC roll-up workbook for one month (default: the latest month with a reconciled portfolio)."""
+    from . import rollup_xlsx
+    with db.connect() as c:
+        print(rollup_xlsx.write(c, amc, date.fromisoformat(as_of) if as_of else None, _out_dir(out), tiers.split(",")))
 
 
 if __name__ == "__main__":

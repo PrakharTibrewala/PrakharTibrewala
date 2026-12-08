@@ -130,8 +130,8 @@ def write(conn, scheme_id: int, as_of: date | None, out_dir: Path) -> Path:
     r2 = max(rl, rr)
     ws.cell(r2, 1, f"Month-on-month: {prev.as_of:%b-%Y} → {cur.as_of:%b-%Y}" if prev else "Month-on-month: no earlier month").font = SEC
     if ch:
-        cnt = {a: sum(1 for c in ch if c["action"] == a) for a in ("New", "Added", "Trimmed", "Exit", "Unchanged")}
-        r2 = _table(ws, r2 + 1, list(cnt), [list(cnt.values())], [NUM] * 5)
+        cnt = {a: sum(1 for c in ch if c["action"] == a) for a in ("New", "Added", "Trimmed", "Exit", "ISIN changed", "Unchanged")}
+        r2 = _table(ws, r2 + 1, list(cnt), [list(cnt.values())], [NUM] * 6)
         buys = sorted([c for c in ch if c["action"] in ("New", "Added")], key=lambda c: -c["pct_change"])[:8]
         sells = sorted([c for c in ch if c["action"] in ("Exit", "Trimmed")], key=lambda c: c["pct_change"])[:8]
         rb = _table(ws, r2, ["Biggest buys", "Action", "Δ % NAV"], [[c["name"], c["action"], c["pct_change"]] for c in buys],

@@ -210,6 +210,22 @@ Proposals for the remaining unmapped titles are in `docs/alias_proposals.csv` (`
   own total.
 - *Output:* `mflens brief <scheme_id | name>` writes `~/Desktop/mflens_briefs/Brief_<scheme>_<YYYY-MM>.xlsx` with sheets
   Brief, Changes, Holdings (every row with its source row), Trend (12 months) and Sources (file, sheet, URL, parser).
+- *ISIN changes:* an exit and a new entry with the same Indian issuer and equity series (first 9 ISIN characters,
+  `INExxxx01`) are one holding whose ISIN changed (face-value split etc.; e.g. JSW Dulux INE133A01011 → INE133A01029,
+  3.4M → 36.7M shares). They show as one row, "ISIN changed", compared by value only. Only a unique one-to-one pair is merged.
+
+**D-30 · PROPOSED · AMC roll-up definitions (2026-12-08, for your review).**
+- *Schemes:* the AMC's live open-ended schemes in the scope tiers (default A+B, `--tiers`). A scheme with no reconciled
+  portfolio for the month is listed as missing on the Schemes sheet and left out of every total.
+- *Combined holdings:* rupee market values summed across schemes (₹ cr); weights are shares of the included schemes'
+  combined net assets, and of combined equity. Lines without a market value are counted and reported, not estimated.
+- *Sector / market-cap mix:* by rupee value, same sources as D-29.
+- *Month-on-month:* only schemes reconciled in both months are compared (the others are named), so a scheme entering or
+  leaving the data never reads as buying or selling. Buy/sell from total shares across schemes; same ISIN-change rule.
+- *Overlap:* for each pair of schemes, the sum over shared stocks of the smaller weight, weights normalised to each
+  scheme's equity sleeve (0–100).
+- *Output:* `mflens rollup <amc>` → `Rollup_<amc>_<YYYY-MM>.xlsx` (Summary, Schemes, Holdings, Changes, Overlap, Notes);
+  `mflens briefs <amc>` writes a scheme brief for every in-scope scheme.
 
 ## OPEN
 
